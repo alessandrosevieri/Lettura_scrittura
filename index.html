@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Parole in Pratica</title><meta name="description" content="Allenamento alle parole per ragazzi delle medie e delle superiori. Prototipo: le doppie.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d5a45'/%3E%3Ctext x='16' y='23' font-size='20' font-family='Verdana' font-weight='700' text-anchor='middle' fill='%23f5c62f'%3Ell%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#e6ebe8;--carta:#fdfefd;--ink:#15211c;--sec:#4a5a53;--riga:#c3cec8;--ver:#0d5a45;--vert:#fff;--soft:#dbe8e2;--gia:#f5c62f;--giat:#15211c;--av:#8a4b0b;--fs:19px;--ls:0em;--ws:0em;--lh:1.6;--ff:Verdana,"DejaVu Sans",sans-serif}
+[data-sf=crema]{--bg:#efe6cf;--carta:#fbf5e4;--riga:#d8caa6;--soft:#ebe2c4}
+[data-sf=grigio]{--bg:#d3d6d8;--carta:#e6e8e9;--riga:#aeb5b8;--soft:#d2dcd8}
+[data-sf=azzurro]{--bg:#cfdfea;--carta:#e5f0f7;--riga:#a5bccb;--soft:#cfe3e0}
+[data-sf=scuro]{--bg:#0f1614;--carta:#19221f;--ink:#e7eeea;--sec:#a9b9b1;--riga:#3a4a44;--ver:#7cd1b3;--vert:#0b1a14;--soft:#22352e;--gia:#f5c62f;--av:#f0b277}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--ff);font-size:var(--fs);letter-spacing:var(--ls);word-spacing:var(--ws);line-height:var(--lh)}
+button,input,select,textarea{font:inherit;letter-spacing:inherit;word-spacing:inherit;color:inherit}
+h1,h2,h3{line-height:1.25;margin:0;text-wrap:balance}
+h1{font-size:1.5em}h2{font-size:1.25em}h3{font-size:1.02em}
+p{margin:.35em 0;max-width:34em}
+.top{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;max-width:860px;margin:0 auto;padding:14px 16px 10px}
+.marca{font-weight:700;font-size:1.05em;margin-right:auto;background:none;border:0;padding:8px 0;cursor:pointer;text-align:left}
+.marca u{text-decoration:none;background:linear-gradient(transparent 62%,var(--gia) 62%)}
+[data-sf=scuro] .marca u{color:var(--giat);background:var(--gia)}
+main{max-width:860px;margin:0 auto;padding:0 16px 60px}
+.foglio{background:var(--carta);border:1px solid var(--riga);border-radius:6px;padding:clamp(16px,3.5vw,30px);margin-bottom:16px}
+.b{min-height:46px;padding:9px 16px;border-radius:5px;border:1.5px solid var(--riga);background:var(--carta);cursor:pointer;line-height:1.3;text-align:left}
+body{overflow-wrap:break-word}.b,.parole button,.grad .b span,.grad .b small,h1,h2,h3{overflow-wrap:anywhere;max-width:100%;min-width:0}.txt{overflow-wrap:anywhere}.parole{max-width:100%}
+.b:hover{border-color:var(--ver)}
+.b.p{background:var(--ver);border-color:var(--ver);color:var(--vert);font-weight:700}
+.b.on{border-color:var(--ver);background:var(--soft);box-shadow:inset 0 0 0 1.5px var(--ver);font-weight:700}
+.b.l{border-color:transparent;background:none;text-decoration:underline;text-underline-offset:4px;padding-inline:6px}
+:focus-visible{outline:3px solid var(--ver);outline-offset:3px}
+.fila{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 0}
+.mini{font-size:.82em;color:var(--sec)}
+.scena{display:block;width:100%;height:auto;border-radius:5px;overflow:hidden}
+.sp{display:inline-grid;place-items:center;width:44px;height:44px;flex:none;border-radius:50%;border:1.5px solid var(--riga);background:var(--carta);cursor:pointer;vertical-align:middle}
+.sp:hover{border-color:var(--ver)}.sp svg{width:22px;height:22px;fill:var(--ver)}
+.par{display:flex;gap:12px;align-items:flex-start}.par>div{flex:1;min-width:0}
+/* casa */
+.turno{padding:0;overflow:hidden}.turno .scena{border-radius:0}.turno .in{padding:clamp(16px,3.5vw,28px)}
+.voci{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.voce{display:block;width:100%;text-align:left;cursor:pointer;margin:0}
+.voce:hover{border-color:var(--ver)}
+.avv{border-left:6px solid var(--gia);padding:10px 14px;background:var(--carta);margin-bottom:16px;border-radius:3px}
+/* cornici realistiche */
+.cor{margin:14px 0;position:relative}
+.et{font-size:.76em;color:var(--sec);margin-bottom:4px}
+.txt{font-size:1.18em;line-height:1.75;overflow-wrap:break-word}
+.cor.c .txt,.cor.c li{background:var(--soft);border-radius:4px 18px 18px 18px;padding:12px 18px;width:fit-content;max-width:100%}
+.cor.m .txt{border-block:3px double var(--sec);padding:16px 8px;text-align:center;font-weight:600}
+.cor.s .txt{background:#f4c51f;color:#161616;border:4px solid #161616;border-radius:10px;padding:16px 20px;font-weight:700;text-align:center}
+.cor.n .txt{background:#fffbe0;color:#1d2a4d;padding:22px 20px 18px 42px;box-shadow:0 3px 8px #0003;background-image:linear-gradient(90deg,transparent 30px,#e2887f 30px 32px,transparent 32px)}
+.cor.e .txt{border:1px solid var(--riga);border-top:26px solid var(--riga);padding:16px 18px;border-radius:6px}
+.cor.a .txt{border:2px dashed var(--sec);padding:16px 18px}
+.cor.f .txt{border:1px solid var(--sec);border-left-width:12px;padding:14px 18px;background:repeating-linear-gradient(transparent 0 calc(1.75em - 1px),var(--riga) calc(1.75em - 1px) 1.75em)}
+.cor ul{list-style:none;margin:0;padding:0}
+.cor.lista:not(.c) ul{padding:16px 20px;border:1px solid var(--riga);border-radius:6px}
+.cor.lista.s ul{background:#f4c51f;color:#161616;border:4px solid #161616;border-radius:10px;font-weight:600}
+.cor.lista.n ul{background:#fffbe0;color:#1d2a4d;box-shadow:0 3px 8px #0003}
+.cor.lista.m ul{border:0;border-block:3px double var(--sec);border-radius:0}
+.cor.lista li+li{margin-top:.5em}
+.buco{display:inline-block;min-width:4.500em;border-bottom:3px solid currentColor;text-align:center;line-height:1.1}
+.sl{display:inline-block;min-width:1.500em;border:2px dashed currentColor;border-radius:4px;text-align:center;line-height:1.25;margin:0 2px;font-weight:700}
+.sl.pieno{border-style:solid;background:var(--gia);color:var(--giat)}
+.grande{font-size:1.800em;font-weight:700;letter-spacing:.04em;overflow-wrap:anywhere;line-height:1.35}
+mark{background:var(--gia);color:var(--giat);border-radius:2px;padding:0 .06em;text-decoration:underline;text-underline-offset:.18em}
+.opz{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin:12px 0}
+.opz .b{font-size:1.12em;font-weight:600;text-align:center;min-height:54px}
+.opz.lun{grid-template-columns:1fr}.opz.lun .b{font-size:1em;text-align:left;font-weight:400}
+.slo{display:flex;flex-wrap:wrap;gap:16px;margin:12px 0}.slo>div{display:flex;gap:8px;align-items:center}
+.slo .b{font-size:1.250em;min-width:62px;text-align:center;font-weight:700}
+.inp{width:100%;max-width:20em;min-height:58px;font-size:1.350em;font-weight:600;padding:8px 14px;border:2px solid var(--sec);border-radius:5px;background:var(--carta)}
+.msg{margin:14px 0 0;padding:12px 16px;border-left:6px solid var(--av);background:var(--soft);border-radius:3px}
+.fatto{border:2px solid var(--ver);border-radius:6px;padding:14px 18px;margin-top:14px}
+.fatto .et{color:var(--ver);font-weight:700}
+.punti{display:flex;gap:6px;margin:0 0 12px;flex-wrap:wrap}.punti i{width:22px;height:8px;border-radius:2px;background:var(--riga)}.punti i.f{background:var(--ver)}.punti i.q{background:var(--gia);outline:1px solid var(--sec)}
+.parole{display:flex;flex-wrap:wrap;gap:6px;font-size:1.150em}
+.parole button{border:1px solid transparent;border-bottom-color:var(--riga);background:none;padding:8px 6px;min-height:46px;cursor:pointer;border-radius:4px}
+.parole button:hover{background:var(--soft)}.parole button.on{border:2px solid var(--av);background:var(--soft)}
+.pezzi .b{border-style:dashed}.riga{min-height:64px;border-bottom:3px solid var(--sec);padding:6px 0;display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.tab{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.grad{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:8px;margin:8px 0 16px}
+.grad .b{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:start}.grad .b b{grid-row:span 2;font-size:1.300em;line-height:1.1}.grad small{color:var(--sec);font-weight:400;font-size:.76em}
+details{border:1px solid var(--riga);border-radius:6px;padding:4px 16px;margin-bottom:16px;background:var(--carta)}summary{cursor:pointer;padding:10px 0;font-weight:700}details[open]{padding-bottom:16px}
+.cod{width:100%;font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.02em;padding:10px;border:1.500px solid var(--sec);border-radius:5px;background:var(--carta);overflow-wrap:anywhere;resize:vertical}
+.sett{display:grid;gap:16px}.sett fieldset{border:0;padding:0;margin:0}.sett legend{font-weight:700;padding:0;margin-bottom:6px}
+.sett .tab{margin:0}
+.tavola{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.88em}td,th{text-align:left;padding:8px 10px;border-bottom:1px solid var(--riga);vertical-align:top}
+.cart{display:inline-block;background:#e9d9b0;color:#2a2114;padding:14px 20px 14px 44px;border-radius:22px 4px 4px 22px;position:relative;max-width:100%}
+.cart:before{content:"";position:absolute;left:16px;top:50%;width:13px;height:13px;margin-top:-7px;border-radius:50%;background:var(--carta);box-shadow:inset 0 0 0 2px #7a6233}
+.pie{font-size:.82em;color:var(--sec);padding:4px 2px}
+#stampa{display:none}
+@keyframes osc{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(3deg)}}
+@keyframes tra{0%,100%{transform:translateX(0) rotate(-1deg)}50%{transform:translateX(7px) rotate(1.500deg)}}
+@keyframes sce{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(180px,120px) scale(.66,.7) rotate(8deg)}}
+@keyframes ves{0%,100%{translate:0 0}33%{translate:12px -9px}66%{translate:-9px 7px}}
+@keyframes fum{0%,100%{opacity:.2}50%{opacity:.8}}
+@media (prefers-reduced-motion:no-preference){.oscilla{animation:osc 2.600s ease-in-out infinite}.traballa{animation:tra 1.900s ease-in-out infinite}.vespa{animation:ves 1.400s linear infinite}.fumo{animation:fum 2.200s infinite}}
+.slo .b small{display:block;font-size:.55em;font-weight:400}
+@media(max-width:560px){.top .b{font-size:.8em;padding:6px 10px}.top{gap:6px 8px}.top .marca{width:100%;padding:2px 0}.voci{grid-template-columns:1fr}.top{padding:10px 12px}main{padding:0 10px 50px}.cor.n .txt{padding-left:40px}.b.largo{width:100%;text-align:center}}
+@media print{body{background:#fff;color:#000}body>*:not(#stampa){display:none!important}#stampa{display:block;font-size:14pt;line-height:1.9}#stampa .sol{break-before:page}#stampa li{break-inside:avoid;margin-bottom:.500em}#stampa .rg{display:block;border-bottom:1px solid #555;height:2.100em}}
+</style></head><body>
+<div id="def"></div><header class="top" id="top"></header><main id="main"></main><div id="stampa"></div>
+<noscript>Per usare Parole in Pratica serve JavaScript.</noscript>
+<script>
+"use strict";
+/* ======================= ARCHIVIO DELLE PAROLE =======================
+   Una riga = una parola controllata, con la sua frase.
+   contesto|parola|frase        contesti: c chat, m menu, s cartello, n biglietto, e email, a annuncio, f modulo
+   Tra parentesi quadre c'e' il punto da decidere: [t] una sola, [tt] doppia.
+   Gradini 1 e 6: coppie di parole vere, contesto|singola/doppia|frase della prima|frase della seconda
+   Gradino 5: contesto|parola|pezzi|frase                                                        */
+const ARCH = [
+`c|pala/palla|Per togliere la neve serve una pala.|Il portiere ha parato la palla.
+c|nono/nonno|Abito al nono piano.|Mio nonno ha ottant'anni.
+m|capello/cappello|Cameriere, c'è un capello nella minestra!|Fuori c'è il sole: metti il cappello.
+c|casa/cassa|Dopo la scuola torno a casa.|Al supermercato si paga alla cassa.
+n|pena/penna|Il viaggio è lungo, ma vale la pena.|Per firmare mi serve una penna.
+c|note/notte|La canzone comincia con tre note di pianoforte.|Stanotte il cane ha abbaiato tutta la notte.
+c|sete/sette|Ho corso un'ora e ho molta sete.|La settimana ha sette giorni.
+s|rosa/rossa|Il fioraio mi ha dato una rosa.|Fermati, la luce del semaforo è rossa.
+c|tuta/tutta|In palestra metto la tuta.|Hai mangiato la torta tutta da solo?
+a|caro/carro|Questo telefono è troppo caro.|Il trattore tira un carro di fieno.
+s|pani/panni|Il fornaio ha sfornato cento pani.|Stendi i panni sul balcone.
+n|camino/cammino|D'inverno accendiamo il camino.|La montagna è a tre ore di cammino.
+c|sono/sonno|Aspettami, sono in ritardo.|È tardi e ho sonno.
+f|copia/coppia|Serve una copia del documento.|Quei due ballano in coppia.
+n|dita/ditta|Una mano ha cinque dita.|Mia zia lavora in una ditta di trasporti.
+c|lego/leggo|Mi lego le scarpe e arrivo.|Prima di dormire leggo un fumetto.
+m|tono/tonno|Non parlarmi con quel tono.|Vorrei un panino con il tonno.
+s|papa/pappa|A Roma abbiamo visto il papa.|Il bambino ha finito la pappa.
+c|sera/serra|Ci vediamo domani sera.|I pomodori crescono nella serra.
+m|cola/colla|Una cola con ghiaccio, per favore.|Il vaso rotto si aggiusta con la colla.
+c|speso/spesso|Ho speso venti euro.|Vado spesso al cinema.
+m|polo/pollo|Ho comprato una polo blu a maniche corte.|Oggi c'è pollo arrosto con patate.
+s|eco/ecco|In montagna si sente l'eco.|Cercavi le chiavi? Ecco le chiavi!
+m|faro/farro|Il faro guida le navi nel porto.|Vorrei la zuppa di farro.
+c|moto/motto|Mio fratello va al lavoro in moto.|Il motto della squadra è: mai mollare.`,
+`n|le[tt]era|È arrivata una lettera dal condominio.
+c|ga[tt]o|Il mio gatto dorme sul computer.
+c|le[tt]o|Sono ancora a letto, arrivo.
+n|la[tt]e|Compra un litro di latte.
+m|bi[rr]a|Al tavolo sei hanno ordinato una birra.
+c|fre[tt]a|Non posso parlare, ho fretta.
+m|biste[cc]a|Per me una bistecca ben cotta.
+m|pa[nn]a|Fragole con panna, tre euro.
+n|bu[rr]o|Manca il burro per la torta.
+n|zu[cc]hero|Il caffè lo prendo senza zucchero.
+c|forche[tt]a|Mi è caduta la forchetta.
+s|colte[ll]o|Attenzione, il coltello taglia.
+c|bi[cc]hiere|Mi passi un bicchiere pulito?
+n|bo[tt]iglia|Rimetti la bottiglia in frigo.
+m|pia[tt]o|Il piatto del giorno costa nove euro.
+e|rice[tt]a|Mi mandi la ricetta del tiramisù?
+s|biglie[tt]o|Conservare il biglietto fino all'uscita.
+c|ombre[ll]o|Prendi l'ombrello, sta piovendo.
+a|gia[cc]a|Vendo una giacca di pelle, come nuova.
+a|go[nn]a|Vendo una gonna nera, taglia media.
+a|maglie[tt]a|Regalo una maglietta della nazionale.
+c|me[ss]a[gg]io|Hai letto il mio messaggio?
+c|ba[tt]eria|Ti chiamo dopo, ho la batteria scarica.
+s|spia[gg]ia|La spiaggia chiude alle otto.
+a|a[ff]i[tt]o|Cerco una stanza in affitto vicino alla stazione.
+e|ma[tt]ina|Ci vediamo lunedì mattina alle nove.
+s|se[tt]imana|Chiuso per una settimana.
+s|o[gg]i|Il negozio oggi chiude prima.
+f|do[nn]a|La donna al telefono parlava piano.
+c|fre[dd]o|Copriti, fuori fa freddo.
+s|pio[gg]ia|In caso di pioggia la partita si gioca domani.
+e|do[tt]ore|Il dottore riceve solo su appuntamento.
+c|fe[bb]re|Resto a casa, ho la febbre.
+c|to[ss]e|Ho la tosse da tre giorni.
+s|go[mm]a|Non buttare la gomma per terra.
+c|ma[pp]a|Apri la mappa e guarda dove siamo.
+n|ta[pp]o|Chi ha perso il tappo del dentifricio?
+m|zu[pp]a|La zuppa è molto calda.
+c|do[cc]ia|Faccio una doccia e scendo.
+n|rubine[tt]o|Chiudi bene il rubinetto.
+m|cu[cc]hiaio|La minestra si mangia con il cucchiaio.
+a|ma[cc]hina|Vendo una macchina usata a buon prezzo.
+c|a[ll]enatore|L'allenatore ci aspetta al campo.
+n|ta[pp]eto|Il cane ha morso il tappeto.
+a|cu[ff]ia|In piscina serve la cuffia.
+s|gia[ll]o|Per il museo seguire il cartello giallo.
+c|spa[ll]a|Sono caduto e mi fa male la spalla.
+e|gino[cc]hio|Non gioco, mi sono fatto male al ginocchio.
+f|pe[ll]e|Questa crema protegge la pelle dal sole.
+s|fre[cc]ia|Per l'uscita seguire la freccia.`,
+`m|ca[pp]u[cc]ino|Un cappuccino e una brioche, grazie.
+n|ma[tt]are[ll]o|Il cuoco cerca il mattarello.
+c|sco[mm]e[ss]a|Hai perso la scommessa, paghi tu.
+e|co[mm]i[ss]ione|Devo fare una commissione in centro.
+c|pa[ss]e[gg]iata|Facciamo una passeggiata sul lungomare?
+s|pa[ss]e[gg]ero|Ogni passeggero può portare una borsa.
+m|pa[nn]o[cc]hia|Una pannocchia alla griglia costa due euro.
+a|a[cc]a[pp]atoio|Vendo un accappatoio mai usato.
+c|a[tt]a[cc]apa[nn]i|Appendi il cappotto all'attaccapanni.
+a|a[tt]re[zz]atura|Affitto attrezzatura da sci per ragazzi.
+n|ca[ss]e[tt]o|Le chiavi sono nel primo cassetto.
+e|bo[ll]e[tt]a|La bolletta della luce scade venerdì.
+c|ro[ss]e[tt]o|Hai del rossetto sui denti.
+c|fa[zz]ole[tt]o|Hai un fazzoletto di carta?
+s|pa[cc]he[tt]o|Un pacchetto è rimasto in portineria.
+c|su[cc]e[ss]o|Che cosa è successo ieri sera?
+c|co[nn]e[ss]ione|La connessione non funziona, ti sento male.
+s|pa[rr]u[cc]hiere|Il parrucchiere è chiuso il lunedì.
+m|mo[zz]are[ll]a|Una pizza con doppia mozzarella.
+n|a[ff]e[tt]atrice|Non toccare l'affettatrice quando è accesa.
+n|ca[ff]e[tt]iera|La caffettiera borbotta da un'ora.
+a|ta[pp]e[zz]eria|La tappezzeria del divano è da rifare.
+c|a[mm]a[cc]atura|La macchina nuova ha già un'ammaccatura.
+e|co[rr]e[tt]ore|Il correttore del telefono cambia le parole.
+n|so[tt]ote[tt]o|Le valigie sono nel sottotetto.
+c|profe[ss]ore[ss]a|La professoressa oggi non c'è.
+a|asciugacape[ll]i|Vendo un asciugacapelli da viaggio.
+e|a[ss]icurazione|L'assicurazione del motorino scade a giugno.
+s|a[ss]emblea|L'assemblea comincia alle dieci.
+c|te[rr]emoto|Hai sentito il terremoto stanotte?
+e|ele[tt]ricista|L'elettricista passa domani mattina.
+f|a[bb]onamento|Il tuo abbonamento scade tra due giorni.
+a|a[pp]artamento|Affitto un appartamento con due camere.
+e|a[pp]untamento|Confermo l'appuntamento di martedì.
+c|a[cc]endino|Per le candeline serve un accendino.
+s|a[gg]iornamento|È pronto un nuovo aggiornamento del telefono.
+s|ra[cc]omandata|Ritirare la raccomandata alla posta.
+s|taba[cc]heria|I biglietti si comprano in tabaccheria.
+m|marme[ll]ata|Pane, burro e marmellata di ciliegie.
+m|tagliate[ll]e|Le tagliatelle al ragù sono finite.
+n|fru[ll]atore|Metti il coperchio prima di accendere il frullatore.
+e|gra[tt]acielo|Il nostro ufficio è in un grattacielo.
+n|spa[zz]olino|In valigia manca lo spazzolino.
+a|bicicle[tt]a|Cerco una bicicletta usata, anche vecchia.
+n|a[mm]orbidente|Ho versato l'ammorbidente nel posto sbagliato.
+c|pa[ll]oncino|Il palloncino è volato sopra il tetto.
+s|so[ll]evamento|Vietato fermarsi sotto il carrello di sollevamento.
+s|a[cc]e[ss]o|Accesso vietato ai non addetti.
+a|tra[tt]oria|La trattoria cerca un cameriere.
+c|te[rr]a[zz]a|La festa è in terrazza, al quinto piano.`,
+`s|sta[z]ione|La stazione è in fondo alla strada.
+m|cola[z]ione|La colazione si serve dalle sette.
+s|informa[z]ione|Per ogni informazione chiedere allo sportello.
+e|prenota[z]ione|La sua prenotazione è confermata.
+c|le[z]ione|Oggi la lezione finisce prima.
+s|dire[z]ione|Per il lago prendere l'altra direzione.
+s|atten[z]ione|Fare attenzione al gradino.
+f|iscri[z]ione|Compilare il modulo di iscrizione.
+e|spedi[z]ione|La spedizione arriva in tre giorni.
+c|emo[z]ione|Che emozione, ho segnato all'ultimo minuto!
+c|posi[z]ione|Mandami la tua posizione sul telefono.
+e|situa[z]ione|Le spiego subito la situazione.
+c|conversa[z]ione|Ho cancellato per sbaglio la nostra conversazione.
+s|destina[z]ione|Il treno è arrivato a destinazione.
+s|sta[g]ione|Saldi di fine stagione.
+c|ra[g]ione|Va bene, hai ragione tu.
+s|pri[g]ione|La vecchia prigione adesso è un museo.
+e|re[g]ione|In questa regione si mangia bene.
+a|carna[g]ione|Questa crema è adatta alla carnagione chiara.
+c|possi[b]ile|È possibile cambiare orario?
+c|impossi[b]ile|È impossibile parcheggiare qui.
+e|responsa[b]ile|Vorrei parlare con il responsabile.
+c|incredi[b]ile|È successa una cosa incredibile!
+c|terri[b]ile|Ho fatto un sogno terribile.
+c|proba[b]ile|È probabile che piova.
+a|disponi[b]ile|Il monolocale è disponibile da settembre.
+a|mo[b]ile|Regalo un mobile da cucina.
+s|automo[b]ile|Rimuovere l'automobile dal passaggio.
+c|visi[b]ile|Il cartello non è visibile da qui.
+s|gra[z]ie|Chiudere la porta, grazie.
+m|servi[z]io|Il servizio è compreso nel prezzo.
+s|spa[z]io|Lasciare libero lo spazio davanti al cancello.
+s|nego[z]io|Il negozio apre alle nove e mezza.
+s|poli[z]ia|Per denunciare un furto chiamare la polizia.
+m|pi[zz]a|La pizza più ordinata è la margherita.
+s|pia[zz]a|Il mercato è in piazza ogni sabato.
+c|raga[zz]o|Chi è quel ragazzo con la chitarra?
+s|pala[zz]o|Nel palazzo non funziona l'ascensore.
+c|pa[zz]o|Guidi come un pazzo, rallenta.
+c|ma[zz]o|Porta un mazzo di carte.
+c|pu[zz]a|Che puzza, è bruciato qualcosa!
+c|pe[zz]o|Mi lasci un pezzo di torta?
+m|forma[gg]io|Panino con prosciutto e formaggio.
+e|via[gg]io|Il viaggio dura quattro ore.
+c|cora[gg]io|Ci vuole coraggio per tuffarsi da lì.
+s|ma[gg]io|Il parco apre a maggio.
+c|pe[gg]io|Poteva andare peggio, poteva piovere.
+s|ne[bb]ia|Rallentare in caso di nebbia.
+c|sa[bb]ia|Ho la sabbia nelle scarpe.
+c|ra[bb]ia|Quel cartello storto mi fa rabbia.`,
+`c|sopra[tt]u[tt]o|sopra + tutto|Mi piace il mare, soprattutto d'inverno.
+e|sopra[ll]uogo|sopra + luogo|Il tecnico farà un sopralluogo in cantina.
+c|sopra[nn]ome|sopra + nome|Il suo soprannome è Fulmine.
+c|sopra[vv]ivere|sopra + vivere|Come si fa a sopravvivere senza telefono?
+a|sopra[mm]obile|sopra + mobile|Vendo un soprammobile a forma di pesce.
+c|contra[dd]ire|contra + dire|Scusa se ti devo contraddire.
+e|contra[tt]empo|contra + tempo|Arriverò tardi per un contrattempo.
+c|contra[cc]olpo|contra + colpo|L'autobus ha frenato e ho sentito il contraccolpo.
+n|contra[pp]eso|contra + peso|Senza contrappeso la gru si rovescia.
+c|a[cc]o[rr]ere|a + correre|Il rumore ha fatto accorrere tutti.
+n|a[bb]a[ss]are|a + basso|Per favore, abbassare il volume.
+a|a[ll]ungare|a + lungo|Un tavolo che si può allungare.
+s|a[ll]argare|a + largo|Stanno lavorando per allargare la strada.
+n|a[mm]orbidire|a + morbido|Lascia il burro fuori ad ammorbidire.
+c|a[rr]i[cc]hire|a + ricco|Con questo lavoro nessuno si può arricchire.
+c|a[rr]o[ss]ire|a + rosso|I complimenti mi fanno arrossire.
+s|a[vv]icinare|a + vicino|Non avvicinare le mani alla griglia.
+a|a[cc]orciare|a + corto|Qui si possono accorciare i pantaloni.
+m|a[dd]olcire|a + dolce|Un po' di miele per addolcire il tè.
+c|a[ff]ondare|a + fondo|La barca di carta sta per affondare.
+n|a[nn]erire|a + nero|Il fumo ha fatto annerire il soffitto.
+e|a[pp]esantire|a + pesante|Troppe foto possono appesantire l'email.
+s|ra[cc]ogliere|ra + cogliere|Vietato raccogliere i fiori.
+c|ra[dd]o[pp]iare|ra + doppio|Se siamo in otto, bisogna raddoppiare la dose.
+s|ra[ll]entare|ra + lento|Rallentare davanti alla scuola.
+n|ra[ff]re[dd]are|ra + freddo|Lasciare raffreddare la torta.
+n|ra[ff]orzare|ra + forza|Bisogna rafforzare quella sedia prima che cada.
+c|ra[ss]icurare|ra + sicuro|Devo rassicurare la nonna: sto bene.
+c|ra[gg]iungere|ra + giungere|Provo a raggiungere gli altri alla fermata.
+c|ra[tt]ristare|ra + triste|Quel film fa rattristare tutti.
+c|o[pp]ure|o + pure|Vieni in treno oppure in macchina?
+c|e[pp]ure|e + pure|Dice di no, eppure è vero.
+c|ne[pp]ure|ne + pure|Non ho mangiato neppure un panino.
+c|da[vv]ero|da + vero|Questa storia è davvero strana.
+n|da[pp]rima|da + prima|Dapprima cuocere la cipolla, poi il resto.
+c|cosi[dd]e[tt]o|così + detto|Ecco il cosiddetto esperto di computer.
+e|si[cc]ome|sì + come|Siccome piove, la gita è rimandata.
+c|ne[mm]eno|ne + meno|Non mi ha nemmeno salutato.
+c|e[bb]ene|e + bene|Hai aperto il pacco? Ebbene, che cosa c'è dentro?
+c|a[pp]ena|a + pena|Ti scrivo appena arrivo.
+c|a[bb]astanza|a + bastanza|Il film era abbastanza lungo.
+c|a[pp]osta|a + posta|Scusa, non l'ho fatto apposta.
+c|a[dd]o[ss]o|a + dosso|Mi sono rovesciato il caffè addosso.
+c|a[ff]a[tt]o|a + fatto|Non sono affatto stanco.
+s|a[cc]anto|a + canto|L'ufficio è accanto alla farmacia.
+s|i[ll]egale|in + legale|È illegale guidare senza patente.
+c|i[rr]egolare|in + regolare|Il pavimento è irregolare e si inciampa.
+c|i[mm]obile|in + mobile|Il gatto resta immobile davanti al frigo.
+c|i[mm]aturo|in + maturo|È grande, ma ogni tanto fa l'immaturo.
+c|i[nn]amorare|in + amore|Quel cucciolo fa innamorare tutti.`,
+`c|vorremo/vorremmo|Dopo la gara vorremo solo dormire.|Buonasera, vorremmo un tavolo per quattro.
+c|potremo/potremmo|Da domani potremo usare la palestra.|Se fossimo di più, potremmo giocare a calcetto.
+c|dovremo/dovremmo|Domani dovremo alzarci alle sei.|Secondo me dovremmo chiedere scusa.
+c|avremo/avremmo|Tra un mese avremo la casa nuova.|Senza traffico avremmo più tempo libero.
+c|saremo/saremmo|Domani a quest'ora saremo al mare.|Se tu venissi, saremmo contenti.
+c|faremo/faremmo|Sabato prossimo faremo una festa.|Per un gelato faremmo qualunque cosa.
+n|daremo/daremmo|Domani daremo le chiavi al vicino.|Se le avessimo, ti daremmo le chiavi.
+c|staremo/staremmo|Domenica prossima staremo a casa.|Se non piovesse, staremmo in giardino.
+c|andremo/andremmo|Domani andremo dal dentista.|Se avessimo i soldi, andremmo in Giappone.
+e|verremo/verremmo|Domani verremo a prendere il pacco.|Verremmo volentieri, ma siamo malati.
+c|vedremo/vedremmo|Stasera vedremo la finale.|Se ci fosse luce, vedremmo meglio.
+c|sapremo/sapremmo|Domani sapremo il risultato.|Senza mappa non sapremmo dove andare.
+m|prenderemo/prenderemmo|Domani prenderemo il treno delle otto.|Se non costasse tanto, prenderemmo il pesce.
+n|metteremo/metteremmo|Domani metteremo a posto la cantina.|Se fosse nostro, metteremmo il divano qui.
+c|partiremo/partiremmo|Lunedì partiremo alle nove.|Se la macchina andasse, partiremmo subito.
+c|finiremo/finiremmo|Domani finiremo di dipingere.|Se tu ci aiutassi, finiremmo prima.
+s|apriremo/apriremmo|Il mese prossimo apriremo un nuovo negozio.|Se avessimo la chiave, apriremmo la porta.
+c|chiameremo/chiameremmo|Domani chiameremo l'idraulico.|Se il telefono andasse, chiameremmo aiuto.
+c|mangeremo/mangeremmo|Stasera mangeremo alle otto.|Se fosse cotto, lo mangeremmo volentieri.
+c|compreremo/compreremmo|Domani compreremo il regalo.|Se costasse meno, compreremmo quel motorino.
+e|parleremo/parleremmo|Ne parleremo domani in riunione.|Se tu stessi zitto, parleremmo anche noi.
+c|lavoreremo/lavoreremmo|Domani lavoreremo fino a tardi.|Con meno rumore lavoreremmo meglio.
+c|aiuteremo/aiuteremmo|Domani ti aiuteremo con il trasloco.|Se potessimo, ti aiuteremmo subito.
+c|dormiremo/dormiremmo|Stanotte dormiremo in tenda.|Senza quel cane dormiremmo benissimo.
+e|scriveremo/scriveremmo|Domani scriveremo al proprietario.|Se avessimo l'indirizzo, gli scriveremmo.`,
+`m|prosciu[tt]o|Antipasto di prosciutto e melone.
+m|cotole[tt]a|Cotoletta con patatine, dodici euro.
+m|gno[cc]hi|Giovedì gnocchi al pomodoro.
+m|polpe[tt]e|Le polpette della casa sono piccanti.
+m|cro[cc]he[tt]e|Sei crocchette di patate.
+m|la[tt]uga|Insalata di lattuga e carote.
+m|cipo[ll]a|Vorrei il panino senza cipolla.
+m|pise[ll]i|Riso con piselli freschi.
+m|rico[tt]a|Ravioli di ricotta e spinaci.
+m|pance[tt]a|Pasta con uova e pancetta.
+m|salsi[cc]ia|Salsiccia alla griglia con fagioli.
+m|sorbe[tt]o|Per finire, sorbetto al limone.
+m|cio[cc]olato|Torta al cioccolato con pere.
+m|espre[ss]o|Un caffè espresso e il conto, grazie.
+f|indiri[zz]o|Scrivere l'indirizzo in stampatello.
+f|ci[tt]adinanza|Indicare la cittadinanza nel modulo.
+f|profe[ss]ione|Alla voce professione scrivi studente.
+f|te[ss]era|La tessera della biblioteca è gratuita.
+e|a[ll]egato|Trova il modulo in allegato.
+f|a[cc]e[tt]are|Leggere tutto prima di accettare.
+c|co[mm]ento|Ho lasciato un commento sotto il video.
+s|sca[ff]ale|Rimettere i libri sullo scaffale.
+s|o[ff]erta|Offerta valida fino a domenica.
+a|a[rr]edato|Affitto monolocale arredato.
+a|a[mm]obiliato|Cerco appartamento ammobiliato in centro.
+a|te[rr]a[zz]o|Casa con terrazzo e vista sul parco.
+a|so[ff]i[tt]a|Vendo casa con cantina e soffitta.
+a|fa[tt]orino|Cercasi fattorino con patente.
+a|co[mm]e[ss]o|Il negozio di scarpe cerca un commesso.
+a|a[pp]rendista|Officina cerca apprendista.
+s|ingre[ss]o|L'ingresso è gratuito fino a dodici anni.
+s|a[tt]raversamento|Attraversamento pedonale a cento metri.
+s|pa[ss]a[gg]io|Non lasciare le bici nel passaggio.
+s|ga[ll]eria|Accendere i fari in galleria.
+s|co[rr]idoio|Il bagno è in fondo al corridoio.
+s|pro[ss]ima|La prossima corsa è alle undici.
+s|a[ff]o[ll]ato|L'autobus delle otto è sempre affollato.
+e|co[rr]iere|Il corriere non ha trovato nessuno in casa.
+e|pa[cc]o|Il pacco è in consegna.
+f|so[tt]oscri[tt]o|Il sottoscritto chiede un rimborso.
+e|so[ll]ecito|Questo è il secondo sollecito di pagamento.
+f|co[rr]ente|Inserire il numero del conto corrente.
+e|di[ff]erenza|Rimborsiamo la differenza di prezzo.
+s|a[ll]arme|In caso di allarme usare le scale.
+f|a[ss]enza|Motivo dell'assenza: visita medica.
+a|co[ll]oquio|Le fissiamo un colloquio per giovedì.
+s|a[tt]esa|Prendere un numero e restare in attesa.
+f|tra[tt]amento|Autorizzo il trattamento dei dati personali.
+a|o[cc]asione|Vera occasione: motorino quasi nuovo.
+s|ca[ss]one[tt]o|Il vetro va nel cassonetto verde.`,
+`c|a[cc]e[l]erare|Non accelerare, c'è il semaforo.
+c|esa[g]erare|Con il peperoncino non esagerare.
+c|e[cc]e[z]ionale|Il concerto è stato eccezionale.
+c|pu[bb]lico|Il parco è pubblico e gratuito.
+c|du[bb]io|Ho un dubbio sull'orario.
+f|repu[bb]lica|Il due giugno è la festa della Repubblica.
+c|co[m]odo|Questo divano è molto comodo.
+f|co[m]une|Il certificato si chiede in comune.
+e|di[m]inuire|Bisogna diminuire le spese.
+s|ca[m]era|La camera è pronta dalle due.
+m|ca[m]eriere|Il cameriere non parla mai.
+c|do[m]ani|Ci sentiamo domani.
+c|ca[r]ame[ll]a|Vuoi una caramella alla menta?
+c|a[b]itudine|Ho l'abitudine di alzarmi presto.
+a|a[b]ito|Vendo un abito da sposa mai usato.
+c|ro[b]a|Di chi è tutta questa roba?
+c|su[b]ito|Vieni subito, è urgente!
+s|sa[b]ato|Il sabato si chiude all'una.
+c|de[b]ito|Ho un debito di cinque euro con te.
+s|li[b]ero|Questo posto è libero?
+m|fa[g]ioli|Pasta e fagioli come la fa la nonna.
+s|vali[g]ia|Non lasciare la valigia da sola.
+c|cu[g]ino|Mio cugino suona la batteria.
+f|pa[g]ina|Firmare in fondo alla pagina.
+c|disa[g]io|Quella domanda mi ha messo a disagio.
+a|orolo[g]io|Vendo un orologio che va indietro.
+c|cilie[g]ia|Sulla torta è rimasta una ciliegia.
+e|co[ll]aborare|Ci piacerebbe collaborare con voi.
+c|co[mm]uovere|Quel finale fa commuovere anche i muri.
+c|to[ll]e[r]are|Non posso tollerare questo rumore.
+c|inte[rr]ompere|Scusa se ti devo interrompere.
+s|ini[z]io|L'inizio del film è alle nove.
+n|eserci[z]io|Salire le scale è un buon esercizio.
+s|a[nn]iversario|Oggi è il loro anniversario.
+c|proba[b]ilmente|Probabilmente arrivo tardi.
+c|velo[c]e|Fai presto, sii veloce.
+s|gra[t]is|La seconda pizza è gratis.
+e|a[ll]egria|La sua email mi ha messo allegria.
+c|e[l]egante|Al matrimonio devi essere elegante.
+c|so[ff]iare|Prima di soffiare esprimi un desiderio.
+s|so[tt]e[rr]aneo|Il parcheggio sotterraneo è pieno.
+c|a[ff]e[tt]o|Ti abbraccio con affetto.
+c|di[ff]i[c]ile|Il livello otto è difficile.
+c|fa[c]ile|Sembrava un gioco facile, invece no.
+f|u[ff]i[c]io|L'ufficio chiude a mezzogiorno.
+c|i[mm]a[g]ine|L'immagine è venuta sfocata.
+c|ra[g]a[zz]a|La ragazza al banco è gentile.
+c|a[pp]lauso|Facciamo un applauso al cuoco.
+c|a[pp]etito|Buon appetito a tutti.
+c|a[tt]e[rr]are|L'aereo sta per atterrare.`];
+/* ---- testi da capire: [gradino minimo, tipo, titolo, righe, domanda, [giusta, sbagliata, sbagliata], dove si trova] ---- */
+const CAP = [
+[2,'s','Piscina comunale',['Lunedì chiuso.','Da martedì a sabato: dalle 9 alle 20.','Domenica: dalle 9 alle 13.'],'È domenica, sono le 15. Che cosa trovi?',['La piscina chiusa','La piscina aperta','Solo la cassa aperta'],'La domenica si chiude alle 13. Le 15 vengono dopo.'],
+[2,'c','Marta',['Ciao! Il film è alle 21.','Ci troviamo mezz\'ora prima davanti al cinema.','Porta tu i soldi, poi facciamo i conti.'],'A che ora devi essere davanti al cinema?',['Alle 20 e 30','Alle 21','Alle 21 e 30'],'Il film è alle 21. Mezz\'ora prima vuol dire 20 e 30.'],
+[2,'m','Trattoria: menu del giorno',['Un primo, un secondo e acqua: 12 euro.','Il dolce si paga a parte: 4 euro.','Il caffè è offerto.'],'Prendi il menu del giorno, il dolce e il caffè. Quanto paghi?',['16 euro','12 euro','17 euro'],'12 euro di menu più 4 di dolce. Il caffè è offerto, cioè gratis.'],
+[2,'s','Avviso in ascensore',['L\'ascensore è fermo per lavori.','Torna in funzione giovedì mattina.','Usare le scale.'],'È mercoledì. Come sali al quarto piano?',['A piedi','In ascensore','Aspetto dieci minuti'],'L\'ascensore riparte giovedì. Mercoledì si usano le scale.'],
+[3,'a','Vendo bicicletta',['Bici da città, tre anni, freni nuovi.','Una gomma da cambiare.','80 euro, non si tratta. Solo ritiro a mano.'],'Che cosa vuol dire "non si tratta"?',['Il prezzo non si può abbassare','La bici non è in vendita','La bici non si può provare'],'Trattare, qui, vuol dire discutere il prezzo.'],
+[3,'a','Vendo bicicletta',['Bici da città, tre anni, freni nuovi.','Una gomma da cambiare.','80 euro, non si tratta. Solo ritiro a mano.'],'Quale spesa in più devi aspettarti?',['Una gomma','I freni','La spedizione'],'I freni sono nuovi. La gomma invece è da cambiare.'],
+[3,'c','Papà',['Sono in riunione fino alle 18.','Le chiavi sono dalla vicina.','Il forno si spegne da solo, tu non toccarlo.'],'Arrivi a casa e la porta è chiusa. Che cosa fai?',['Suono alla vicina','Telefono al papà','Aspetto le 18 sulle scale'],'Le chiavi sono dalla vicina.'],
+[3,'s','Biblioteca',['Ogni libro si tiene 30 giorni.','Si può prolungare una volta sola.','Chi è in ritardo non può prendere altri libri.'],'Hai un libro in ritardo e ne vuoi un altro. Che cosa fai prima?',['Riporto il libro in ritardo','Prendo l\'altro libro','Prolungo due volte'],'Finché sei in ritardo non puoi prendere altri libri.'],
+[4,'e','La tua prenotazione',['Gentile cliente, il tavolo è confermato per sabato alle 20.','Dopo 15 minuti di ritardo il tavolo passa ad altri.','Per disdire basta rispondere a questa email.'],'Arrivi alle 20 e 30. Che cosa rischi?',['Di non avere più il tavolo','Di pagare una multa','Di dover disdire'],'Dopo 15 minuti il tavolo viene dato ad altri.'],
+[4,'e','Pacco in arrivo',['Il corriere passa domani tra le 9 e le 12.','Se non c\'è nessuno, lascia un avviso.','Il pacco va poi ritirato in tabaccheria entro 5 giorni.'],'Domani sei fuori tutto il giorno. Dove trovi il pacco?',['In tabaccheria','Davanti alla porta','Dal corriere, di sera'],'Se non c\'è nessuno, il pacco si ritira in tabaccheria.'],
+[4,'s','Stazione',['Il treno delle 8.10 oggi parte dal binario 4.','Il treno delle 8.40 è cancellato.','Il treno delle 9.10 è in orario.'],'Sono le 8 e 20. Qual è il primo treno che puoi prendere?',['Quello delle 9.10','Quello delle 8.40','Quello delle 8.10'],'Quello delle 8.10 è già partito. Quello delle 8.40 è cancellato.'],
+[5,'c','Gruppo calcetto',['Luca: io non ci sono, ho la febbre.','Sara: io arrivo, ma dieci minuti dopo.','Omar: allora siamo in nove. Ne manca uno!'],'Perché manca un giocatore?',['Luca è malato','Sara è in ritardo','Omar non viene'],'Luca ha scritto che ha la febbre. Sara arriva, solo più tardi.'],
+[5,'a','Cercasi cameriere',['Trattoria cerca cameriere per il fine settimana.','Anche senza esperienza.','È necessario saper portare più di un piatto alla volta.'],'Che cosa serve per forza?',['Saper portare più piatti','Avere esperienza','Lavorare tutti i giorni'],'"È necessario" vuol dire che serve per forza.'],
+[5,'e','Rimborso',['Abbiamo ricevuto la sua richiesta.','La giacca può essere cambiata, ma non rimborsata.','Il cambio è possibile fino al 30 aprile.'],'Rivuoi i soldi della giacca. Che cosa ti rispondono?',['No, puoi solo cambiarla','Sì, entro il 30 aprile','Sì, ma senza scontrino'],'"Cambiata, ma non rimborsata": niente soldi, un\'altra giacca.'],
+[6,'c','Zia Pina',['Se domani non piove, passo a prendervi alle 10.','Se piove, vi aspetto a casa mia per pranzo.'],'Domani piove. Che cosa fate?',['Andiamo a pranzo dalla zia','Aspettiamo la zia alle 10','Restiamo senza pranzo'],'Se piove, vale la seconda frase.'],
+[6,'n','Biglietto sul frigo',['Ho comprato tutto tranne il pane.','La torta è per stasera: non toccarla.','Il gatto ha già mangiato, anche se dice di no.'],'Che cosa manca da comprare?',['Il pane','La torta','Il cibo del gatto'],'"Tutto tranne il pane": il pane è l\'unica cosa che manca.'],
+[6,'n','Biglietto sul frigo',['Ho comprato tutto tranne il pane.','La torta è per stasera: non toccarla.','Il gatto ha già mangiato, anche se dice di no.'],'Il gatto miagola davanti alla ciotola. Che cosa fai?',['Niente, ha già mangiato','Gli do la torta','Esco a comprare il suo cibo'],'Il biglietto avvisa: il gatto fa finta.'],
+[7,'f','Iscrizione al torneo',['Il modulo va consegnato entro venerdì.','Per i minorenni serve la firma di un genitore.','La quota si versa il giorno della gara.'],'Hai 15 anni. Che cosa serve entro venerdì?',['Il modulo con la firma di un genitore','Il modulo e la quota','Solo la quota'],'La quota si versa dopo, il giorno della gara.'],
+[7,'m','Allergie',['I piatti con la stella contengono noci.','Pesto*, insalata della casa*, torta di mele.','Chiedete sempre al personale.'],'Un tuo amico è allergico alle noci. Che cosa fa prima di ordinare la torta di mele?',['Chiede al personale','La ordina senza chiedere','Prende il pesto'],'La torta non ha la stella, ma il menu dice di chiedere sempre.'],
+[8,'e','Riunione di condominio',['La riunione di lunedì è spostata a mercoledì, stessa ora.','Il luogo cambia: non più in cantina, ma in terrazza.','In caso di pioggia si torna in cantina.'],'Mercoledì piove. Dove si fa la riunione?',['In cantina','In terrazza','Non si fa'],'Con la pioggia si torna in cantina.'],
+[8,'a','Stanza in affitto',['Stanza singola, 300 euro al mese.','Le spese non sono comprese: circa 50 euro.','Si chiedono due mesi in anticipo.'],'Quanto spendi circa ogni mese, in tutto?',['350 euro','300 euro','600 euro'],'300 di affitto più circa 50 di spese.'],
+[8,'c','Elena',['Mi dispiace per ieri, ho letto solo adesso.','Certo che vengo alla festa!','Porto io la musica, tu pensa alle sedie.'],'Che cosa devi procurare tu?',['Le sedie','La musica','Le scuse'],'"Tu pensa alle sedie" vuol dire: le porti tu.']
+];
+/* ---- frasi da rimettere in piedi: [gradino minimo, pezzi in ordine, altri ordini giusti] ---- */
+const ORD = [
+[2,['Il gatto','ha mangiato','la bistecca','del vicino.']],
+[2,['Mi passi','il bicchiere','che è','sul tavolo?']],
+[2,['La mia giacca','è rimasta','sul treno.']],
+[3,['L\'elettricista','ha riparato la luce,','ma adesso','suona il citofono.']],
+[3,['Prendo l\'ombrello','perché','fuori piove.']],
+[3,['Il cuoco','cerca','il mattarello','che ha in mano.']],
+[4,['La prenotazione','non era a mio nome,','quindi','siamo tornati a casa.']],
+[4,['Quando arrivi','alla stazione,','mandami un messaggio.']],
+[4,['Il negozio','che vendeva ombrelli','ha chiuso','per la pioggia.']],
+[5,['Mi piace la montagna,','soprattutto','quando','qualcuno guida.']],
+[5,['Siccome','il forno era spento,','la torta','è rimasta cruda.']],
+[5,['Ho chiamato','il tecnico','che','aveva aggiustato la caldaia.']],
+[6,['Se avessimo','le chiavi,','non saremmo','sul balcone.']],
+[6,['Prima di','uscire,','spegni','la luce.']],
+[6,['Domani partiremo','presto,','così','eviteremo il traffico.']],
+[7,['Gentile dottore,','le scrivo','per spostare','l\'appuntamento di lunedì.']],
+[7,['Il pacco','che ho ordinato','non è','ancora arrivato.']],
+[7,['Vorrei','sapere','se','la stanza è ancora libera.']],
+[8,['Anche se','aveva fretta,','Ernesto','ha piegato tutti i tovaglioli.']],
+[8,['Il cliente','a cui','ho portato il conto','era già uscito.']],
+[8,['Non ti ho risposto','perché','il telefono','era caduto nella zuppa.']],
+[8,['Dopo','aver letto il menu,','la signora','ha ordinato un\'insalata.']]
+];
+/* ---- biglietti di Ernesto: contesto|testo con {sbagliata>giusta}|che cosa e' successo ---- quasi sempre parole vere ---- */
+const ERN = [
+`e|Ordine: dodici {pale>palle} da ping pong.|Sono arrivate dodici pale. Il ping pong adesso è molto faticoso.
+s|Lasciare il {capello>cappello} all'ingresso.|Un signore calvo è rimasto fuori, offeso.
+m|Oggi: {polo>pollo} arrosto con patate.|Il cuoco ha infornato una maglietta. Le patate erano buone.
+n|Aggiustare la sedia con la {cola>colla}.|Il cliente si è seduto. La sedia no, è rimasta sdraiata.
+m|Panino con {tono>tonno} e pomodoro.|Ernesto ha servito il panino con tono severo.
+n|Il tavolo {sete>sette} aspetta da un'ora.|Ernesto ha portato acqua a tutti. Il tavolo aspetta ancora.
+s|Si paga alla {casa>cassa}.|Tre clienti sono andati a pagare a casa di Ernesto.
+n|Lavare i {pani>panni} e stenderli al sole.|Sul filo ci sono sei pagnotte e due mollette per ciascuna.`,
+`m|Specialità: fragole con {pana>panna}.|Ernesto ha montato la panna. E poi anche lo scaffale, già che c'era.
+n|Chiudere il {tapo>tappo} dello spumante.|Il tappo è partito. Ernesto ha preso il lampadario, senza volerlo.
+m|Per finire, frutta e {biscoti>biscotti}.|Ernesto li ha portati in pila. La pila ha fatto da sola.
+c|Metti la {spala>spalla} contro la porta e spingi.|Ernesto ha spalato davanti alla porta per un'ora.
+n|Regalare un fiore a ogni {dona>donna}.|Ernesto ha donato i fiori a un attaccapanni.
+n|Il tavolo due vuole il {late>latte} caldo.|Il latte è salito. Poi è salito Ernesto, sulla sedia.
+s|Vietato lasciare {gome>gomme} sotto i tavoli.|Ernesto ha controllato a quattro zampe. Un cane lo ha imitato.
+n|Portare il {leto>letto} pieghevole in cantina.|Il letto si è piegato. Con Ernesto dentro.`,
+`n|Il {matarello>mattarello} è sparito.|Era sotto il piede di Ernesto. Adesso Ernesto è sotto il tavolo.
+e|Ho perso la {scomessa>scommessa} con il postino.|Per una settimana Ernesto consegna la posta. Al vassoio.
+m|{Tagliatele>Tagliatelle} al ragù.|Il cuoco ha obbedito: ha tagliato la tovaglia.
+c|Il {parucchiere>parrucchiere} ha cambiato numero.|Ernesto ha chiamato l'idraulico. Taglio molto lineare.
+s|{Acesso>Accesso} vietato alla cucina.|Il cuoco si è vietato da solo ed è rimasto fuori.
+n|Pulire la {cafetiera>caffettiera} grande.|Ernesto l'ha aperta mentre bolliva. Il soffitto è marrone.
+a|Vendo {bicicleta>bicicletta} con cestino.|La bici è partita in discesa. Il cestino è rimasto.
+n|Appendere i cappotti all'{atacapanni>attaccapanni}.|L'attaccapanni è caduto. Ernesto ha tenuto i cappotti a braccia larghe fino a sera.`,
+`s|{Attenzzione>Attenzione} al gradino.|Tutti hanno guardato il cartello. Nessuno ha guardato il gradino.
+e|La sua {prenotazzione>prenotazione} è confermata.|Il cliente ha contato le zeta ed è arrivato tardi.
+s|Chiudere la porta, {grazzie>grazie}.|La porta è chiusa. Ernesto è dalla parte sbagliata.
+n|È {possibbile>possibile} spostare il pianoforte?|È possibile. È passato sul piede di Ernesto.
+m|{Colazzione>Colazione} dalle sette alle dieci.|Ernesto ha dormito in piedi, col vassoio dritto.
+n|Saldi di fine {staggione>stagione}.|Ernesto ha venduto la sua sedia. Ora serve in ginocchio.
+m|{Piza>Pizza} al taglio.|Il cuoco ha tagliato il tavolo. Preciso, però.
+s|Fuori c'è {nebia>nebbia}: tenersi alla corda.|La corda finiva nella fontana.`,
+`n|Lucidare {sopratutto>soprattutto} le maniglie.|Le porte sono così lucide che nessuno riesce ad aprirle.
+n|Lasciare {rafreddare>raffreddare} la zuppa.|Ernesto l'ha messa davanti al ventilatore. Zuppa per tutti.
+s|{Ralentare>Rallentare} in corridoio.|Ernesto ha frenato. Il carrello dei dolci no.
+n|{Abassare>Abbassare} la tenda del locale.|La tenda è scesa. Ernesto era in piedi sotto.
+c|Il tavolo è {acanto>accanto} alla finestra.|Il cliente ha cercato una pianta di acanto per mezz'ora.
+c|Non l'ho fatto {aposta>apposta}.|Ernesto lo mostra ogni volta. Ormai il foglio è consumato.
+n|Bisogna {raforzare>rafforzare} lo scaffale.|Lo scaffale ha tenuto. È caduto il muro.
+m|Tè {opure>oppure} caffè.|Nel dubbio li ha versati nella stessa tazza.`,
+`e|Se possibile, {vorremo>vorremmo} due sedie in più.|"Vorremo" è un giorno futuro. Le sedie arriveranno, un giorno.
+c|Domani {andremmo>andremo} al mercato alle cinque.|"Andremmo" vuol dire forse. Al mercato c'era solo Ernesto.
+s|Da lunedì {apriremmo>apriremo} alle sette.|I clienti hanno chiesto: "Apriremmo, se...?" La porta è rimasta zitta.
+e|Se venisse il sindaco, {saremo>saremmo} contenti.|Il sindaco è venuto. Ernesto era contento. Non si è notato.
+n|Stasera {serviremmo>serviremo} il pesce.|Il pesce ha aspettato una decisione fino a mezzanotte.
+c|Se avessimo un tavolo, vi {faremo>faremmo} sedere.|Venti persone sedute per terra, molto fiduciose.
+n|Domani {laveremmo>laveremo} i vetri.|Forse. Intanto Ernesto ha salutato la sua impronta.
+c|Senza Ernesto non {sapremo>sapremmo} che cosa fare.|Con Ernesto, nemmeno.`,
+`m|Risotto con {piseli>piselli} freschi.|Ne è caduto uno solo. Ernesto ci è scivolato sopra.
+a|Cercasi {comesso>commesso} con esperienza.|Si è presentato un signore. Aveva molta esperienza di divani.
+f|Scrivere l'{indirizo>indirizzo} in stampatello.|La torta è arrivata a un altro matrimonio. È piaciuta.
+s|Prendere un numero e restare in {atesa>attesa}.|Ernesto ha preso il 98. Servivano il 3. Ha aspettato.
+m|{Gnochi>Gnocchi} al pomodoro.|Uno è rotolato giù. Ernesto lo ha inseguito fino al parco.
+s|Il bagno è in fondo al {coridoio>corridoio}.|In fondo al corridoio c'è una finestra. Era aperta.
+e|Il {paco>pacco} è in consegna.|È arrivato un signore di nome Paco. Molto puntuale.
+s|In caso di {alarme>allarme} usare le scale.|Ernesto ha usato le scale. Tutte insieme, sdraiato.`,
+`c|Vieni {subbito>subito}, la cucina è allagata.|Ernesto è arrivato con un cucchiaio e ha cominciato a svuotare.
+s|Questo posto è {libbero>libero}.|Si è seduto un piccione. Ha ordinato il pane.
+n|Di chi è questa {robba>roba} in cantina?|Era un cliente. Dormiva dal martedì.
+s|Non lasciare la {valiggia>valigia} sulle scale.|La valigia è scesa da sola. Ernesto era due gradini sotto.
+m|Pasta e {faggioli>fagioli}.|Sopra la zuppa è arrivata una foglia di faggio.
+c|Ci vediamo {sabbato>sabato} sera.|Sono venuti tutti. Anche quelli di venerdì.
+a|Vendo {orologgio>orologio} da parete.|Il cucù è uscito e ha colpito Ernesto. Puntuale, per una volta.
+e|Il parco è {publico>pubblico} e gratuito.|Ernesto ha tagliato il prato al posto sbagliato. Era un tappeto.`];
+/* ======================= SPIEGAZIONI DEI GRADINI ======================= */
+const SEZ=[['Sentire la doppia',0,3],['Regole che aiutano',3,6],['Nella vita vera',6,8]];
+const LEZ=[
+ {t:'Pala o palla',s:'Una lettera in più e cambia tutto.',tr:'Ascolta la vocale prima. Se è lunga, la lettera è una sola. Se è corta, è doppia.',
+  c:[['Due parole diverse',['Una pala serve per scavare.','Una palla serve per giocare.','Cambia una sola lettera.'],['pa[l]a','pa[ll]a']],
+     ['Che cosa ascoltare',['Prova a dire "paaala". Funziona.','Ora prova "paaalla". Suona strano.','Prima di una doppia la vocale è corta.'],['ca[s]a','ca[ss]a']],
+     ['Se non la senti',['Capita a tanti. In alcune zone d\'Italia le doppie si sentono poco.','Allora usa il senso della frase.','"Ho molta ___": una sete, non un sette.'],['se[t]e','se[tt]e']]]},
+ {t:'Una doppia',s:'Parole di tutti i giorni.',tr:'Dividi la parola in sillabe. La doppia si spezza: let-te-ra.',
+  c:[['La doppia si spezza',['Per scrivere bene, dividi la parola.','La doppia si divide in due sillabe.','Una lettera di qua, una di là.'],['le[tt]era','ga[tt]o']],
+     ['Batti le mani',['Di\' la parola piano, una sillaba alla volta.','Fai una piccola pausa sulla doppia.','In quella pausa la bocca resta ferma.'],['pia[tt]o','bi[rr]a']],
+     ['Cerca la famiglia',['Se conosci una parola, ne conosci tante.','Freddo, freddezza, raffreddore: la doppia resta.'],['fre[dd]o','ra[ff]re[dd]ore']]]},
+ {t:'Due doppie',s:'Parole lunghe, un pezzo per volta.',tr:'Non scrivere tutta la parola in un colpo. Un pezzo, poi il pezzo dopo.',
+  c:[['Un pezzo alla volta',['Le parole lunghe fanno paura solo da intere.','Dividile. Poi controlla ogni pezzo.'],['ma[tt]are[ll]o','ca[pp]u[cc]ino']],
+     ['Attento alla seconda',['Molti mettono la prima doppia e dimenticano la seconda.','Oppure il contrario.','Alla fine torna indietro e conta.'],['sco[mm]e[ss]a','fa[zz]ole[tt]o']],
+     ['Trova la parola dentro',['Dentro "sottotetto" ci sono "sotto" e "tetto".','Le parole piccole aiutano quelle grandi.'],['so[tt]ote[tt]o','a[tt]a[cc]apa[nn]i']]]},
+ {t:'Dove la doppia non va',s:'Tre finali sicuri: -zione, -gione, -bile.',tr:'Guarda la fine della parola. Con -zione, -gione e -bile la lettera è una sola.',
+  c:[['Tre finali sicuri',['Le parole in -zione hanno una zeta sola.','Le parole in -gione hanno una g sola.','Le parole in -bile hanno una b sola.','Sempre.'],['sta[z]ione','sta[g]ione','possi[b]ile']],
+     ['Anche se la senti forte',['In "stazione" la zeta si sente forte.','Si scrive lo stesso con una lettera sola.','Qui l\'orecchio inganna: fidati della regola.'],['atten[z]ione','gra[z]ie']],
+     ['Le altre possono averla',['Pizza e piazza non finiscono in -zione.','Viaggio e formaggio non finiscono in -gione.','La regola vale solo per quei finali.'],['pi[zz]a','via[gg]io']]]},
+ {t:'Pezzi che raddoppiano',s:'Sopra + tutto fa soprattutto.',tr:'Cerca i due pezzi. Nel punto in cui si attaccano nasce spesso una doppia.',
+  c:[['Quando due pezzi si attaccano',['Sopra e tutto diventano soprattutto.','Contra e dire diventano contraddire.','La doppia nasce nel punto di unione.'],['sopra[tt]u[tt]o','contra[dd]ire']],
+     ['Verbi con a- e ra-',['Lungo diventa allungare.','Freddo diventa raffreddare.','Il pezzo davanti fa raddoppiare.'],['a[ll]ungare','ra[ff]re[dd]are']],
+     ['Con ri- e pre- di solito no',['Fare diventa rifare: una f sola.','Vedere diventa prevedere: una v sola.','Non tutti i pezzi si comportano uguale.'],['ri[f]are','pre[v]edere']]]},
+ {t:'Vorremo o vorremmo',s:'Una emme è un piano, due sono un forse.',tr:'Prova con "domani": se funziona, una emme. Prova con "se": allora due.',
+  c:[['Una emme: succederà',['"Domani andremo al mare."','È deciso. È il futuro.','Una emme sola.'],['andre[m]o']],
+     ['Due emme: forse, se...',['"Se avessimo i soldi, andremmo al mare."','Non è sicuro. Dipende da qualcosa.','Due emme.'],['andre[mm]o']],
+     ['Per chiedere con gentilezza',['Al ristorante si dice "vorremmo un tavolo".','È un modo gentile di chiedere.','Quindi due emme.'],['vo[rr]e[mm]o']]]},
+ {t:'Menu, moduli, cartelli',s:'Le doppie dove servono davvero.',tr:'Quando la parola è importante, controllala da sola, staccata dal resto.',
+  c:[['Scrivere per qualcuno',['Un modulo o un annuncio lo legge un\'altra persona.','Prima scrivi. Poi rileggi solo le doppie.'],['indiri[zz]o','a[ll]egato']],
+     ['Capire prima di rispondere',['Leggi prima la domanda, poi il testo.','Cerca le parole che contano: orari, prezzi, "non", "solo", "entro".'],['ingre[ss]o','o[ff]erta']],
+     ['Il correttore aiuta, ma non vede tutto',['Se scrivi "casa" e volevi "cassa", il correttore tace.','Sono parole vere tutte e due.','Quel controllo spetta a te.'],['ca[s]a','ca[ss]a']]]},
+ {t:'Rileggere',s:'Trovare l\'errore prima degli altri.',tr:'Rileggi tre volte: per il senso, per le doppie, per la punteggiatura. Una cosa alla volta.',
+  c:[['Una cosa alla volta',['Prima leggi per il senso.','Poi rileggi e guarda solo le doppie.','Poi guarda solo i punti e le virgole.'],['pu[bb]lico','du[bb]io']],
+     ['Le doppie di troppo',['A volte ne mettiamo una che non c\'è.','Subito, sabato, roba, libero: una b sola.','Fagioli, valigia, orologio: una g sola.'],['su[b]ito','ro[b]a','vali[g]ia']],
+     ['Fatti leggere dal telefono',['Fai leggere il tuo testo alla voce.','Se suona strano, lì c\'è qualcosa da sistemare.'],['co[m]odo','e[cc]e[z]ionale']]]}
+];
+const FASI=['Da dove partiamo','Capire','Insieme','Da solo','Correggi Ernesto'];
+const CTX={c:'Messaggio',m:'Menu',s:'Cartello',n:'Biglietto',e:'Email',a:'Annuncio',f:'Modulo'};
+/* ======================= TURNO ======================= */
+const ARRIVI=['Ernesto porge il biglietto. Una lettera è caduta nel sugo.','Il cliente aspetta. Ernesto anche. Nessuno sa chi comincia.','Ernesto ha scritto l\'ordine camminando all\'indietro.','Il cliente ha già il tovagliolo al collo. È quello di un altro.','Ernesto posa il blocco. La penna rotola sotto il tavolo.','Due ordini insieme. Ernesto li tiene uno per mano, molto dritto.','La signora parla piano. Ernesto si avvicina e urta il lampadario.','Ernesto porta l\'ordine e il tavolo. Tutti e due.','Il cliente indica il menu. Il menu sta bruciando un po\'.','Ernesto si inchina. I piatti che porta si inchinano con lui.','Il signore del tavolo tre ha fretta. La sua sedia no.','Ernesto apre la porta della cucina. La cucina apre la porta di Ernesto.','Un bambino fissa Ernesto. Ernesto fissa il bambino. Vince la zuppa.','Il foglio è bagnato. Ernesto lo asciuga con il cappello di un cliente.','Ernesto arriva puntuale, nel locale accanto.'];
+const GAG=['Ernesto annuisce. Il vassoio annuisce di più.','Ordine giusto. Ernesto fa un passo indietro e scende in cantina.','Il cliente applaude. Ernesto si inchina e resta incastrato.','Tutto bene. Ernesto chiude il blocco, con dentro la cravatta.','Servito! Il piatto arriva al tavolo. Ernesto arriva poco dopo.','Perfetto. Ernesto si appoggia al muro. Era una tenda.','Ernesto sistema la tovaglia. Il resto si sistema da solo, per terra.','Il cliente è contento. La pianta che ha ricevuto l\'acqua anche.','Ernesto alza il coperchio. Sotto c\'è un altro coperchio.','Ottimo. Ernesto esce di scena dalla porta girevole. Tre volte.','Il cuoco suona il campanello. Il campanello risponde.','Ernesto spazza via le briciole, e una forchetta, e il conto.'];
+const OGG=['Una pala da neve. Avevano chiesto una palla.','Una parrucca grigia, consegnata al posto di un cappello.','Una maglietta polo, leggermente arrosto.','Dodici metri di festone alla cola.','Una sedia pieghevole che non si è più aperta.','Un cartello: "Cartello in arrivo".','Il coperchio di una pentola mai vista.','Un ombrello usato come vassoio. O viceversa.','Una scarpa sinistra, numero 45, lucidissima.','La chiave di una porta che si tira.','Un pesce di ceramica, molto offeso.','Un campanello che suona quando vuole.','Mezzo pianoforte. L\'altra metà è al piano di sopra.','Una cravatta con dentro ancora il blocco degli ordini.','Tre candeline e un estintore.','Un orologio a cucù. Il cucù è in ferie.','Una valigia piena di altre valigie.','Una mappa del corridoio.','Il numero 98 della sala d\'attesa.','Un tappeto tagliato come un prato.'];
+/* ======================= STORIA: LA FESTA ======================= */
+const STORIA={t:'La festa del signor Bruno',nodi:[
+ {sc:'sala',t:['Il signor Bruno compie sessant\'anni.','La festa è alla trattoria. Ci saranno trenta persone e otto bambini.','Ernesto deve scrivere tutto. Ernesto non parla: scrive soltanto.']},
+ {sc:'sala',t:['Primo biglietto: i giochi per i bambini.','Ernesto si ferma con la penna in aria. Decidi tu.'],q:['Ci servono dodici ___ per giocare in cortile.','palle','pale'],
+  ok:['palle',['Arrivano dodici palle colorate.','Ernesto le porta tutte insieme. Per quattro passi.']],
+  ko:['pale',['Arrivano dodici pale. I bambini sono felicissimi.','In dieci minuti il cortile ha sette buche. In una c\'è Ernesto. Il vassoio è salvo.'],'Per rimediare serve un ordine nuovo.','Le palle arrivano di corsa. Le pale restano in un angolo: non si sa mai.','pale']},
+ {sc:'ingresso',t:['Secondo biglietto: il cartello per l\'ingresso.','Fuori c\'è il sole. Arrivano tutti con qualcosa in testa.'],q:['Lasciate qui i vostri ___.','cappelli','capelli'],
+  ok:['cappelli',['I cappelli sono tutti in fila, appesi.','Ernesto li ordina per altezza. Poi per tristezza.']],
+  ko:['capelli',['Il signor Aldo legge, sospira e consegna la parrucca.','Ernesto la appende con cura, e le dà il numero 14.'],'Il cartello va corretto, prima che arrivi il barbiere.','Il signor Aldo riprende la parrucca. La numero 14 gli sta meglio di prima.','parrucca']},
+ {sc:'cucina',t:['Terzo biglietto: il piatto principale.','Il cuoco non discute mai. Cucina quello che legge.'],q:['Per trenta persone: ___ al forno con patate.','pollo','polo'],
+  ok:['pollo',['Il pollo è dorato e profuma.','Ernesto lo solleva sopra la testa. Il lampadario adesso sa di rosmarino.']],
+  ko:['polo',['Dal forno esce una polo a maniche corte. Taglia media, ben cotta.','Il cuoco la assaggia. Dice che manca il sale.'],'Il cuoco aspetta un biglietto nuovo. Con le braccia conserte.','Arriva il pollo. La polo la compra uno zio: era la sua taglia.','polo']},
+ {sc:'cortile',t:['Il festone deve stare appeso sopra il tavolo.','Ernesto è già sulla scala. Manca una cosa.'],q:['Portatemi un barattolo di ___, presto.','colla','cola'],
+  ok:['festone',['Il festone tiene.','Tiene anche la mano di Ernesto. Per scendere ci vuole mezz\'ora.']],
+  ko:['cola',['Il festone è attaccato con la cola. Resiste sei secondi.','Poi scende su Ernesto, con calma. Arrivano anche tre vespe.'],'Serve il barattolo giusto.','Il festone risale. Le vespe restano per la torta.','vespe']},
+ {sc:'torta',t:['È arrivata la torta. È alta un metro.','Ernesto deve portarla al tavolo. Ci sono due strade.'],b:[['Passare dalla cucina',f=>'tcucina',f=>['La porta della cucina è alta un metro e novanta. Ernesto più la torta fanno due metri e dieci.',f.polo?'Il cuoco taglia il pezzo di troppo. Lo serve come antipasto.':'Il cuoco apre la finestra. La torta esce. Ernesto resta incorniciato.']],
+   ['Passare dal cortile',f=>f.pale?'tbuca':'tpalla',f=>f.pale?['Nel cortile ci sono ancora sette buche.','Ernesto le evita tutte. Poi si gira a guardarle con orgoglio, e trova l\'ottava.']:['Il cortile è libero. È quasi troppo facile.','Ernesto si insospettisce, rallenta, e si siede su una palla.']]]},
+ {sc:'cortile',t:['La torta è un po\' più bassa, ma c\'è.','Il signor Bruno vuole ringraziare tutti. Ernesto scrive il discorso. Finisci tu.'],q:['Grazie a tutti, e ___ grazie a Ernesto.','soprattutto','',1],
+  ok:['fine',['Tutti applaudono. Anche il signor Bruno, che ha scritto metà del discorso con gli occhi.']],
+  ko:['fine',['Il signor Bruno si ferma a metà e guarda il foglio.','Gli invitati aspettano. Una candelina si spegne da sola.'],'Sopra più tutto. Riprova: la frase ti aspetta.','Applauso lunghissimo. Nessuno ha notato la pausa.','pausa']},
+ {sc:'fine',fine:1}
+]};
+/* ======================= DISEGNI ======================= */
+const DEFS=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gPelle" x1="0" x2="1"><stop offset="0" stop-color="#e9b893"/><stop offset=".6" stop-color="#d99f78"/><stop offset="1" stop-color="#b97c58"/></linearGradient>
+<linearGradient id="gGil" x1="0" x2="1"><stop offset="0" stop-color="#2d3338"/><stop offset=".5" stop-color="#1c2125"/><stop offset="1" stop-color="#0e1113"/></linearGradient>
+<linearGradient id="gCam" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#cfd6da"/></linearGradient>
+<linearGradient id="gGre" x1="0" x2="1"><stop offset="0" stop-color="#fbfaf6"/><stop offset="1" stop-color="#d3d4cf"/></linearGradient>
+<linearGradient id="gMuro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcd2b6"/><stop offset="1" stop-color="#c7ba98"/></linearGradient>
+<linearGradient id="gBois" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b5648"/><stop offset="1" stop-color="#1b3a30"/></linearGradient>
+<linearGradient id="gPav" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7c5a40"/><stop offset="1" stop-color="#5a3e2b"/></linearGradient>
+<linearGradient id="gCielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5f86a3"/><stop offset=".7" stop-color="#c9b9a0"/><stop offset="1" stop-color="#e2bb86"/></linearGradient>
+<linearGradient id="gSelc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a59a8b"/><stop offset="1" stop-color="#786e62"/></linearGradient>
+<linearGradient id="gAcc" x1="0" x2="1"><stop offset="0" stop-color="#eef2f4"/><stop offset=".45" stop-color="#a9b3ba"/><stop offset="1" stop-color="#6f7b83"/></linearGradient>
+<linearGradient id="gLeg" x1="0" x2="1"><stop offset="0" stop-color="#b98652"/><stop offset="1" stop-color="#7d5430"/></linearGradient>
+<radialGradient id="gRos" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#f58a6f"/><stop offset=".5" stop-color="#cf3f2e"/><stop offset="1" stop-color="#7f1c15"/></radialGradient>
+<radialGradient id="gBlu" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#8fc3e6"/><stop offset=".5" stop-color="#2f74a8"/><stop offset="1" stop-color="#153f63"/></radialGradient>
+<radialGradient id="gGia" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffe9a0"/><stop offset=".5" stop-color="#e9b21c"/><stop offset="1" stop-color="#8f6605"/></radialGradient>
+<radialGradient id="gArr" cx=".4" cy=".25" r=".85"><stop offset="0" stop-color="#f0b061"/><stop offset=".55" stop-color="#bd6f27"/><stop offset="1" stop-color="#713a10"/></radialGradient>
+<radialGradient id="gLuce" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#fff3c9" stop-opacity=".75"/><stop offset="1" stop-color="#fff3c9" stop-opacity="0"/></radialGradient>
+<pattern id="pQua" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="#f6f1e6"/><rect width="11" height="22" fill="#b5322a" opacity=".5"/><rect width="22" height="11" fill="#b5322a" opacity=".5"/></pattern>
+<pattern id="pMat" width="44" height="22" patternUnits="userSpaceOnUse"><rect width="44" height="22" fill="#a4614a"/><path d="M0 .5H44M0 11.5H44M11 0V11M33 11V22" stroke="#c98f76" stroke-width="1.4"/></pattern>
+</defs></svg>`;
+const om=(x,y,rx,o=.28)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${rx*.13}" fill="#000" opacity="${o}"/>`;
+/* Ernesto: alto circa 270, i piedi stanno in (0,0). braccio: giu, vassoio, avanti, alto, scrive */
+function ern(x,y,o={}){ const b=o.b||'vassoio', k=o.k||1, B={giu:'M31 -190 C44 -165 45 -140 41 -118',vassoio:'M31 -190 C50 -172 60 -165 66 -186 L68 -204',avanti:'M31 -190 C46 -172 60 -164 86 -166',alto:'M31 -190 C48 -205 54 -232 56 -262',scrive:'M31 -190 C46 -168 40 -152 14 -150'}[b], M={giu:[41,-113],vassoio:[68,-210],avanti:[91,-166],alto:[56,-268],scrive:[8,-151]}[b];
+ return `<g transform="translate(${x} ${y}) rotate(${o.r||0}) scale(${(o.g||1)*k} ${k})">${o.om===0?'':om(4,1,46)}<g class="${o.cl||''}">
+ <path d="M-20 -108 L-17 -8 L-2 -8 L2 -96 L6 -8 L21 -8 L24 -108Z" fill="#23282c"/><path d="M-20 -8 h19 v7 h-28 q-2 -6 9 -7Z M5 -8 h17 q14 1 13 7 h-30Z" fill="#0d0f10"/><path d="M-26 -4 h22 M8 -4 h22" stroke="#4b5358" stroke-width="1"/>
+ <path d="M-31 -190 C-44 -166 -46 -142 -40 -118" stroke="url(#gCam)" stroke-width="17" fill="none" stroke-linecap="round"/><ellipse cx="-40" cy="-110" rx="7.5" ry="9.5" fill="url(#gPelle)"/><path d="M-48 -121 l16 -2" stroke="#fff" stroke-width="6"/>
+ <path d="M-33 -196 Q0 -208 33 -196 L30 -104 H-28Z" fill="url(#gCam)"/><path d="M-32 -195 L-10 -201 L1 -150 L12 -201 L33 -195 L30 -104 H-28Z" fill="url(#gGil)"/><path d="M1 -148 V-106" stroke="#444c52" stroke-width="1.2"/><circle cx="6" cy="-138" r="1.8" fill="#c8a24a"/><circle cx="6" cy="-124" r="1.8" fill="#c8a24a"/>
+ <path d="M-30 -116 H31 L35 -34 Q2 -26 -33 -34Z" fill="url(#gGre)"/><path d="M-30 -116 H31 v7 H-30Z" fill="#e9e8e2"/><path d="M-14 -108 L-18 -34 M14 -108 L19 -34" stroke="#b9bab4" stroke-width="1.2" fill="none"/>
+ <path d="M-8 -214 h18 v16 q-9 7 -18 0Z" fill="#c78c66"/><path d="M-13 -200 L1 -194 L15 -200 L12 -190 L1 -195 L-10 -190Z" fill="#fff"/><path d="M1 -193 l-14 -7 v14Z M1 -193 l14 -7 v14Z" fill="#8c1d18"/><rect x="-2" y="-197" width="6" height="8" rx="2" fill="#6a120e"/>
+ <path d="M-20 -246 C-21 -222 -12 -207 2 -207 C16 -207 24 -222 23 -246 C22 -268 -19 -268 -20 -246Z" fill="url(#gPelle)"/><ellipse cx="-20" cy="-236" rx="4" ry="7" fill="#d59a73"/><ellipse cx="23" cy="-236" rx="3.5" ry="7" fill="#b47855"/>
+ <path d="M-21 -240 C-26 -272 -6 -279 6 -277 C25 -275 28 -256 24 -239 C22 -250 18 -258 6 -259 C-8 -259 -18 -254 -21 -240Z" fill="#17191b"/><path d="M-12 -268 Q4 -275 18 -265" stroke="#59636a" stroke-width="2" fill="none"/>
+ <path d="M-14 -245 l12 1 M7 -244 l12 -1" stroke="#17191b" stroke-width="3.4" stroke-linecap="round"/><ellipse cx="-7" cy="-237" rx="4.6" ry="3" fill="#fff"/><ellipse cx="13" cy="-237" rx="4.6" ry="3" fill="#fff"/><circle cx="${-6+(o.sg||0)}" cy="-236.6" r="2.3" fill="#1c1c1c"/><circle cx="${14+(o.sg||0)}" cy="-236.6" r="2.3" fill="#1c1c1c"/><path d="M-13 -239 q6 -3.4 12 0 M7 -239 q6 -3.4 12 0" stroke="#a56b49" stroke-width="2.2" fill="none"/>
+ <path d="M4 -238 C8 -230 10 -226 5 -224 q-4 1 -5 -1" stroke="#a9683f" stroke-width="2" fill="none"/><path d="M-11 -217 Q-4 -224 4 -220 Q12 -224 19 -217 Q11 -215 4 -217 Q-3 -215 -11 -217Z" fill="#17191b"/><path d="M-2 -212.500 h12" stroke="#7d3f2c" stroke-width="1.8" stroke-linecap="round"/>
+ <path d="${B}" stroke="url(#gCam)" stroke-width="17" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${M[0]}" cy="${M[1]}" r="8.500" fill="url(#gPelle)"/>
+ ${b==='vassoio'?`<g class="${o.vc||''}" style="transform-origin:68px -218px"><ellipse cx="68" cy="-220" rx="52" ry="7" fill="url(#gAcc)"/><ellipse cx="68" cy="-222" rx="46" ry="4.500" fill="#dfe5e8"/>${o.su||''}</g>`:o.su?`<g transform="translate(${M[0]} ${M[1]})">${o.su}</g>`:''}</g></g>`; }
+const O={
+ palla:(x,y,r=17,c='gRos')=>`${om(x,y+r,r)}<circle cx="${x}" cy="${y}" r="${r}" fill="url(#${c})"/><path d="M${x-r} ${y} Q${x} ${y+r*.55} ${x+r} ${y}" stroke="#fff" stroke-width="${r*.14}" fill="none" opacity=".75"/>`,
+ pala:(x,y,r=0,k=1)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${k})"><rect x="-3.500" y="-112" width="7" height="84" fill="url(#gLeg)"/><path d="M-13 -119 h26 v9 h-7 v-3 h-12 v3 h-7Z" fill="#33383c"/><path d="M-17 -32 H17 L15 -8 Q9 4 0 8 Q-9 4 -15 -8Z" fill="url(#gAcc)"/><path d="M0 -30 V2" stroke="#66727a" stroke-width="2"/></g>`,
+ capp:(x,y,c='#6d4a33',k=1)=>`<g transform="translate(${x} ${y}) scale(${k})"><ellipse rx="27" ry="6.500" fill="${c}"/><path d="M-16 -2 C-17 -24 -9 -27 0 -23 C9 -27 17 -24 16 -2Z" fill="${c}"/><path d="M-16.500 -7 Q0 -2 16.500 -7 V-1 Q0 4 -16.500 -1Z" fill="#1b1b1b" opacity=".75"/><path d="M-10 -21 q8 -4 17 0" stroke="#fff" opacity=".25" stroke-width="2" fill="none"/></g>`,
+ parr:(x,y,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M-22 14 C-32 -18 -14 -32 2 -30 C24 -30 30 -10 22 15 C17 4 16 -4 6 -8 C-6 -8 -16 0 -22 14Z" fill="#8f8a83"/><path d="M-18 4 C-20 -14 -8 -24 2 -24 M-10 -4 C-6 -16 4 -20 12 -17 M20 6 C21 -8 16 -18 8 -23" stroke="#c9c5bf" stroke-width="2" fill="none"/></g>`,
+ piatto:(x,y,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})"><ellipse cy="4" rx="66" ry="12" fill="#000" opacity=".22"/><ellipse rx="66" ry="13" fill="#f7f5ef"/><ellipse cy="-1" rx="48" ry="8" fill="#e3e0d6"/></g>`,
+ pollo:(x,y,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})">${O.piatto(0,0)}${[-46,-34,38,49].map((a,i)=>`<ellipse cx="${a}" cy="${-6-(i%2)*3}" rx="9" ry="6.500" fill="#e5b64f" stroke="#a87820"/>`).join('')}<path d="M-34 -4 C-40 -34 -10 -48 12 -44 C36 -40 40 -14 30 -4Z" fill="url(#gArr)"/><path d="M20 -14 C40 -22 50 -36 58 -44 q8 -4 8 4 q6 4 -2 9 C52 -24 42 -8 24 -4Z" fill="url(#gArr)"/><path d="M-20 -26 Q-2 -40 18 -33" stroke="#ffe0a6" stroke-width="3" fill="none" opacity=".7"/><path d="M-52 -8 q-10 -12 -2 -20 M-50 -10 q-2 -9 5 -13" stroke="#4d7a3a" stroke-width="2.500" fill="none"/></g>`,
+ polo:(x,y,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})">${O.piatto(0,0)}${[-52,52].map(a=>`<ellipse cx="${a}" cy="-6" rx="9" ry="6.500" fill="#e5b64f" stroke="#a87820"/>`).join('')}<path d="M-14 -62 L-40 -52 L-50 -30 L-34 -24 L-28 -34 L-29 -3 H29 L28 -34 L34 -24 L50 -30 L40 -52 L14 -62 Q0 -52 -14 -62Z" fill="#345f86"/><path d="M-29 -10 L-29 -3 H29 L29 -10 Q0 -16 -29 -10Z M-50 -30 L-34 -24 L-31 -29 L-47 -36Z M50 -30 L34 -24 L31 -29 L47 -36Z" fill="#5b3716" opacity=".7"/><path d="M-14 -62 Q0 -50 14 -62 L8 -46 L0 -51 L-8 -46Z" fill="#dfe7ee"/><path d="M0 -51 V-36" stroke="#dfe7ee" stroke-width="3"/><path d="M-20 -74 q5 -7 0 -14 M0 -76 q5 -7 0 -14 M20 -74 q5 -7 0 -14" stroke="#fff" stroke-width="2.500" fill="none" opacity=".6" class="fumo"/></g>`,
+ torta:(x,y,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})"><ellipse rx="52" ry="8" fill="url(#gAcc)"/>${[[46,0,34],[34,-32,30],[22,-60,26]].map(([w,h,a])=>`<path d="M${-w} ${h-2} V${h-a} Q0 ${h-a-9} ${w} ${h-a} V${h-2} Q0 ${h+7} ${-w} ${h-2}Z" fill="#f6ead6"/><path d="M${-w} ${h-a} Q0 ${h-a-9} ${w} ${h-a} q-3 13 -9 5 q-6 12 -13 3 q-7 12 -14 2 q-8 11 -15 0 q-6 11 -12 2 q-6 7 ${-(2*w-63)} -12Z" fill="#a83a3f"/>`).join('')}<path d="M0 -88 v-16" stroke="#e9dfc4" stroke-width="4"/><path d="M0 -104 q-5 -6 0 -13 q5 7 0 13Z" fill="#f4a72b"/></g>`,
+ fest:(d,cl='')=>`<g class="${cl}"><path d="${d}" fill="none" stroke="#f2efe6" stroke-width="3"/>${[...Array(12)].map((_,i)=>{ const t=(i+.5)/12,x=70+500*t,y=62+4*46*t*(1-t); return `<path d="M${x-15} ${y} h30 l-15 27Z" fill="${['#b5322a','#e6b32a','#2f6f8f','#f2efe6'][i%4]}" stroke="#00000022"/>`; }).join('')}</g>`,
+ vespa:(x,y)=>`<g transform="translate(${x} ${y})" class="vespa"><ellipse rx="6" ry="3.500" fill="#e9b21c"/><path d="M-2 -3 v6 M2 -3 v6" stroke="#1b1b1b" stroke-width="1.800"/><ellipse cx="-1" cy="-5" rx="4" ry="2.500" fill="#fff" opacity=".8"/></g>`,
+ scala:(x,y)=>`<g transform="translate(${x} ${y})"><path d="M-22 0 L-9 -170 M34 0 L21 -170" stroke="#9b6d3f" stroke-width="7"/>${[...Array(7)].map((_,i)=>`<path d="M${-20+i*1.700} ${-22-i*22} H${32-i*1.700}" stroke="#7d5430" stroke-width="5"/>`).join('')}</g>`,
+ tavolo:(x,y,w)=>`${om(x+w/2,y+74,w*.55)}<path d="M${x+10} ${y} V${y+72} M${x+w-10} ${y} V${y+72}" stroke="#4a3220" stroke-width="8"/><path d="M${x-8} ${y-6} H${x+w+8} L${x+w+2} ${y+42} q-${w/8} 10 -${w/4} 0 t-${w/4} 0 t-${w/4} 0 t-${w/4-6} 0Z" fill="url(#pQua)"/><rect x="${x-8}" y="${y-8}" width="${w+16}" height="7" rx="3" fill="#efe7d8"/>`,
+ buca:(x,y,r)=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.28}" fill="#2a1d12"/><path d="M${x-r} ${y} a${r} ${r*.28} 0 0 0 ${2*r} 0" fill="none" stroke="#8a6340" stroke-width="5"/><ellipse cx="${x+r*1.250}" cy="${y-3}" rx="${r*.55}" ry="${r*.24}" fill="#6d4a2c"/>`,
+ lamp:(x)=>`<path d="M${x} 0 V46" stroke="#1b1b1b" stroke-width="2"/><path d="M${x-26} 68 Q${x-22} 46 ${x} 45 Q${x+22} 46 ${x+26} 68Z" fill="#1d3c33"/><ellipse cx="${x}" cy="68" rx="26" ry="5" fill="#ffe9a8"/><path d="M${x-26} 70 L${x-110} 300 H${x+110} L${x+26} 70Z" fill="url(#gLuce)"/>`
+};
+const SF={
+ sala:`<rect width="640" height="250" fill="url(#gMuro)"/><rect y="150" width="640" height="112" fill="url(#gBois)"/><path d="M0 150 H640" stroke="#0f2a22" stroke-width="5"/>${[...Array(9)].map((_,i)=>`<rect x="${12+i*71}" y="166" width="54" height="78" fill="none" stroke="#3d6e5e" stroke-width="2"/>`).join('')}<rect y="258" width="640" height="102" fill="url(#gPav)"/><path d="M0 284H640M0 318H640M90 258L40 360M230 258L200 360M400 258L420 360M540 258L600 360" stroke="#4a3322" stroke-width="1.500" opacity=".7"/><rect x="40" y="26" width="112" height="106" fill="#8fb0bd" stroke="#4e3825" stroke-width="7"/><path d="M96 26 V132 M40 78 H152" stroke="#4e3825" stroke-width="4"/><path d="M34 20 H158 V46 Q140 60 126 46 Q110 60 96 46 Q80 60 66 46 Q50 60 34 46Z" fill="#8c1d18"/>${O.lamp(320)}`,
+ cortile:`<rect width="640" height="200" fill="url(#gCielo)"/><path d="M0 104 H640 V256 H0Z" fill="url(#pMat)"/><path d="M0 104 H640" stroke="#6b3b2b" stroke-width="8"/><path d="M0 256H640V360H0Z" fill="url(#gSelc)"/><path d="M0 286H640M0 322H640M70 256L10 360M200 256L170 360M330 256V360M460 256L490 360M570 256L630 360" stroke="#6a6055" stroke-width="1.500" opacity=".6"/><path d="M590 256 V96" stroke="#4d3523" stroke-width="12"/><g fill="#48663c"><circle cx="590" cy="74" r="44"/><circle cx="556" cy="92" r="30"/><circle cx="622" cy="98" r="32"/></g><g fill="#5f8050" opacity=".8"><circle cx="578" cy="60" r="22"/><circle cx="548" cy="86" r="13"/></g>`,
+ cucina:`<rect width="640" height="260" fill="#d9ddd8"/><path d="${[...Array(8)].map((_,i)=>`M0 ${i*32}H640`).join('')}${[...Array(20)].map((_,i)=>`M${i*32} 0V256`).join('')}" stroke="#bcc3bd" stroke-width="1.500"/><rect y="258" width="640" height="102" fill="#8b8f8b"/><rect x="30" y="120" width="190" height="150" rx="5" fill="url(#gAcc)"/><rect x="50" y="160" width="150" height="82" rx="5" fill="#241a14"/><rect x="58" y="168" width="134" height="66" fill="#e08a2c" opacity=".55"/><path d="M50 148 H200" stroke="#4d575e" stroke-width="6" stroke-linecap="round"/>${[60,95,130,165].map(x=>`<circle cx="${x}" cy="133" r="5" fill="#2b3135"/>`).join('')}<path d="M300 40 H600" stroke="#5d686f" stroke-width="5"/>${[330,390,450,520].map((x,i)=>`<path d="M${x} 40 V62" stroke="#5d686f" stroke-width="3"/><path d="M${x-20-i} 62 H${x+20+i} L${x+16} 90 H${x-16}Z" fill="${i%2?'#a85c35':'#59646b'}"/>`).join('')}`
+};
+const attacca=(cosa)=>`<path d="M330 84 H596" stroke="#4e3825" stroke-width="10"/>${[360,410,460,510,560].map((x,i)=>`<path d="M${x} 84 v14 q0 8 9 6" stroke="#c8a24a" stroke-width="4" fill="none"/>${cosa(x,i)}`).join('')}`;
+const SCENE={
+ sala:()=>SF.sala+O.tavolo(330,238,210)+ern(210,338,{b:'scrive',su:'<rect x="-16" y="-14" width="22" height="28" fill="#fffdf3" stroke="#999"/><path d="M-11 -7h12M-11 -1h12" stroke="#567" stroke-width="1.500"/>'}),
+ palle:()=>SF.cortile+ern(230,334,{cl:'traballa',su:[[-28,-14,'gRos'],[2,-14,'gBlu'],[32,-14,'gGia'],[-12,-40,'gGia'],[18,-40,'gRos'],[3,-66,'gBlu']].map(([a,b,c])=>O.palla(68+a,-222+b,15,c).replace(/<ellipse.*?\/>/,'')).join('')})+O.palla(420,322,17,'gRos')+O.palla(486,300,14,'gBlu')+O.palla(380,290,12,'gGia'),
+ pale:()=>SF.cortile+O.buca(90,300,40)+O.buca(470,336,48)+O.buca(560,292,34)+[380,404,428,452].map((x,i)=>O.pala(x,262,-6+i*4)).join('')+`<defs><clipPath id="clB"><path d="M100 0H400V318Q270 344 140 318H100Z"/></clipPath></defs><ellipse cx="260" cy="316" rx="72" ry="19" fill="#2a1d12"/><g clip-path="url(#clB)">${ern(250,440,{om:0,vc:'oscilla',su:'<path d="M50 -224 q4 -22 18 -22 q14 0 18 22Z" fill="url(#gAcc)"/><circle cx="68" cy="-249" r="3.500" fill="#8b969d"/>'})}</g><path d="M188 316 a72 19 0 0 0 144 0" fill="none" stroke="#8a6340" stroke-width="8"/>`,
+ ingresso:()=>SF.sala.replace(O.lamp(320),'')+attacca(()=>'')+ern(210,338,{b:'avanti',su:'<rect x="-2" y="-34" width="66" height="44" rx="2" fill="#fffdf3" stroke="#8b7a55" stroke-width="2"/><path d="M8 -20h46M8 -8h30" stroke="#3c4a52" stroke-width="3"/>'}),
+ cappelli:()=>SF.sala.replace(O.lamp(320),'')+attacca((x,i)=>O.capp(x+2,122+i*3,['#6d4a33','#27394a','#8b7b52','#3a3a3a','#7a2f2a'][i],.88))+ern(210,338,{b:'alto',su:O.capp(6,-2,'#b99b62')}),
+ capelli:()=>SF.sala.replace(O.lamp(320),'')+attacca((x,i)=>i===2?O.parr(x,130)+`<rect x="${x-13}" y="152" width="28" height="18" fill="#fffdf3" stroke="#777"/><text x="${x+1}" y="166" font-size="13" text-anchor="middle" fill="#222" font-weight="700">14</text>`:'')+ern(210,338,{b:'avanti',sg:1.500}),
+ cucina:()=>SF.cucina+ern(300,338,{b:'scrive',su:'<rect x="-16" y="-14" width="22" height="28" fill="#fffdf3" stroke="#999"/>'})+O.tavolo(400,244,190),
+ pollo:()=>SF.cucina+ern(330,340,{cl:'traballa',su:`<g transform="translate(68 -226) scale(.72)">${O.pollo(0,0)}</g>`})+O.tavolo(440,250,150),
+ polo:()=>SF.cucina+ern(300,340,{b:'giu',sg:2})+O.tavolo(400,250,200)+O.polo(500,238,1.150),
+ cortile:()=>SF.cortile+O.tavolo(90,246,300)+O.scala(470,340)+ern(474,262,{b:'vassoio',om:0,k:.8,su:O.fest('M70 62 Q320 154 570 62').replace('<g class="">','<g transform="translate(34 -262) scale(.11 .4)">')}),
+ festone:()=>SF.cortile+O.fest('M70 62 Q320 154 570 62')+O.tavolo(60,250,240)+O.scala(420,340)+ern(424,262,{b:'alto',om:0,k:.8}),
+ cola:()=>SF.cortile+O.tavolo(60,250,220)+O.scala(490,338)+ern(390,340,{b:'giu'})+`<g transform="translate(180 120) scale(.66 .7) rotate(8 320 100)" class="scende">${O.fest('M70 62 Q320 154 570 62')}</g><path d="M372 92 q-3 20 2 34 M398 96 q4 16 0 28" stroke="#4a2412" stroke-width="5" stroke-linecap="round" fill="none"/>`+O.vespa(330,80)+O.vespa(450,70)+O.vespa(416,46),
+ torta:()=>SF.cortile+O.tavolo(420,250,180)+ern(210,338,{cl:'traballa',su:`<g transform="translate(68 -224) scale(.92)">${O.torta(0,0)}</g>`}),
+ fine:()=>SF.cortile+O.fest('M70 62 Q320 154 570 62')+O.tavolo(300,250,270)+O.torta(430,244,.8)+O.piatto(350,244,.5)+O.piatto(520,244,.5)+ern(190,338,{b:'giu'}),
+ tcucina:()=>SF.cucina+ern(330,340,{cl:'traballa',su:`<g transform="translate(68 -224) scale(.92)">${O.torta(0,0)}</g>`})+O.tavolo(440,250,150),
+ tbuca:()=>SCENE.pale().replace(/<path d="M50 -224 q4[^>]*>/,`<g transform="translate(68 -224) scale(.9)">${O.torta(0,0)}</g>`).replace(/<circle cx="68" cy="-249"[^>]*>/,''),
+ tpalla:()=>SF.cortile+O.tavolo(420,250,180)+O.palla(196,322,20,'gBlu')+ern(206,332,{r:-14,om:0,vc:'oscilla',su:`<g transform="translate(68 -224) scale(.92)">${O.torta(0,0)}</g>`}),
+ pausa:()=>SCENE.fine(),
+ home:()=>SF.sala+O.tavolo(400,246,190)+O.piatto(450,238,.5)+`<path d="M520 238 v-22 M510 192 q0 24 10 24 q10 0 10 -24Z" stroke="#cfd8dc" stroke-width="3" fill="#ffffff55"/>`+ern(250,340,{vc:'oscilla',su:[...Array(7)].map((_,i)=>`<ellipse cx="${68+(i%2?2:-2)}" cy="${-229-i*6}" rx="30" ry="4.500" fill="#fbfaf6" stroke="#aab2b5"/>`).join('')+'<path d="M52 -272 q16 -18 32 0Z" fill="url(#gRos)"/>'})
+};
+const ALT={sala:'Ernesto, cameriere serissimo, scrive su un blocco.',palle:'Ernesto porta una pila di palle sul vassoio.',pale:'Ernesto è dentro una buca, il vassoio è in salvo. Intorno, quattro pale.',ingresso:'Ernesto mostra un cartello accanto agli appendini.',cappelli:'Cappelli appesi in fila.',capelli:'Una parrucca appesa con il numero 14.',cucina:'La cucina della trattoria.',pollo:'Ernesto porta il pollo arrosto.',polo:'Una maglietta polo arrosto, su un piatto.',cortile:'Il cortile con il tavolo e una scala.',festone:'Il festone è appeso. Ernesto è sulla scala.',cola:'Il festone è caduto addosso a Ernesto. Volano tre vespe.',torta:'Ernesto porta una torta molto alta.',tcucina:'Ernesto entra in cucina con la torta.',tbuca:'Ernesto è in una buca. La torta sul vassoio è intera.',tpalla:'Ernesto scivola su una palla, con la torta sul vassoio.',fine:'La festa: torta, festone e Ernesto sull\'attenti.',pausa:'La festa si è fermata un momento.',home:'Ernesto in sala, con una pila di piatti sul vassoio.'};
+const scena=n=>`<svg class="scena" viewBox="0 0 640 360" role="img" aria-label="${ALT[n]}">${SCENE[n]()}</svg>`;
+/* ======================= ARCHIVIO: LETTURA ======================= */
+const $=id=>document.getElementById(id), esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const W=[]; /* tutte le parole: la posizione (gradino*50+k) e' il loro numero nei salvataggi, quindi si aggiunge solo in fondo a un gradino nuovo */
+const segm=p=>p.split(/(\[.+?\])/).filter(Boolean).map(x=>x[0]==='['?{x:x.slice(1,-1)}:{t:x});
+const intera=S=>S.map(s=>s.t??s.x).join('');
+ARCH.forEach((b,g)=>{ let k=0; b.split('\n').forEach(l=>{ const p=l.split('|');
+  if(p[1].includes('/')){ const [a,z]=p[1].split('/'); let j=0; while(a[j]===z[j]) j++; const pre=a.slice(0,j-1), L=a[j-1], post=a.slice(j);
+    [[a,L,p[2],z],[z,L+L,p[3],a]].forEach(([w,x,f,al])=>{ W.push({i:g*50+k++,g,c:p[0],w,S:[{t:pre},{x},{t:post}],f,al}); }); }
+  else { const S=segm(p[1]); W.push({i:g*50+k++,g,c:p[0],w:intera(S),S,f:p[p.length-1],pz:g===4?p[2]:''}); } }); });
+/* sillabe italiane: la doppia si spezza, s + consonante va avanti */
+function sillabe(w){ if(/(ria|polizia)$/.test(w)) return [...sillabe(w.slice(0,-1)),'a']; const V='aeiouàèéìíòóùú', forti='aeoàèéòóìù', v=c=>V.includes(c), out=[]; let cur='', i=0; const n=w.length;
+  while(i<n){ while(i<n&&!v(w[i])) cur+=w[i++];
+    if(i<n){ cur+=w[i++]; while(i<n&&v(w[i])&&!(forti.includes(w[i])&&forti.includes(w[i-1]))&&!('iu'.includes(w[i])&&forti.includes(w[i-1])&&i+1<n&&v(w[i+1]))) cur+=w[i++]; }
+    if(i<n&&v(w[i])){ out.push(cur); cur=''; continue; }
+    let j=i; while(j<n&&!v(w[j])) j++; const C=w.slice(i,j);
+    if(j>=n){ cur+=C; out.push(cur); cur=''; break; }
+    let k=0; if(C.length>1){ if(C[0]===C[1]||(C[0]==='c'&&C[1]==='q')) k=1; else if(C[0]==='s') k=0; else if('lmnr'.includes(C[0])) k=1; else if('lr'.includes(C[1])||['ch','gh','gn','gl'].includes(C.slice(0,2))) k=0; else k=1; }
+    cur+=C.slice(0,k); out.push(cur); cur=''; i+=k; }
+  if(cur) out.push(cur); return out; }
+const evid=o=>o.S.map(s=>s.t!==undefined?esc(s.t):`<mark>${s.x}</mark>`).join('');
+const nodoppie=t=>t.replace(/([bcdfghlmnpqrstvz])\1+/g,'$1');
+const norm=t=>String(t||'').trim().toLowerCase().replace(/[’`]/g,"'").replace(/\s+/g,' ').replace(/[.,;!?]+$/,'');
+function diagnosi(t,w){ t=norm(t); w=norm(w); if(t===w) return 'ok'; if(nodoppie(t)===nodoppie(w)) return t.length<w.length?'manca':t.length>w.length?'troppa':'altro'; return 'altro'; }
+/* ======================= DATI SALVATI ======================= */
+const SAVE='parole-in-pratica-v1', VER=1, IV=[1,3,7,16,35], SET0={ff:0,fs:1,sp:0,sf:'chiaro',vel:1,voce:''};
+const oggi=()=>{ const d=new Date(); return Math.floor((d.getTime()-d.getTimezoneOffset()*60000)/864e5); };
+const data=n=>new Date(n*864e5).toLocaleDateString('it-IT',{day:'numeric',month:'long',timeZone:'UTC'});
+const nuovoAl=()=>({m:{},g:{},x:{},di:[],tu:0,gg:{},att:0,comp:null,st:null,stf:0,lez:null,tn:null,set:{...SET0}});
+const nI=(v,a,b,d=0)=>Number.isFinite(+v)?Math.max(a,Math.min(b,Math.round(+v))):d, st=(v,n)=>String(v??'').slice(0,n), ob=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{};
+/* ogni dato letto da fuori (salvataggio o codice) passa di qui: valori strani non entrano */
+function pulisciAl(o){ o=ob(o); const a=nuovoAl(), BIG=1e6; for(const [k,v] of Object.entries(ob(o.m))) if(W[k]&&Array.isArray(v)) a.m[+k]=[nI(v[0],0,5),nI(v[1],0,BIG),nI(v[2],0,BIG)];
+  for(const [k,v] of Object.entries(ob(o.g))) if(LEZ[k]) a.g[+k]={t:nI(ob(v).t,0,BIG),o:nI(ob(v).o,0,BIG),d:(Array.isArray(ob(v).d)?v.d:[]).slice(0,9).map(z=>nI(z,0,BIG)),e:[0,1,2].map(i=>nI((ob(v).e||[])[i],0,BIG)),u:v.u===undefined?undefined:nI(v.u,0,10)};
+  for(const [k,v] of Object.entries(ob(o.x))) if(/^[coe]\d{1,2}$/.test(k)) a.x[k]=nI(v,0,BIG);
+  a.di=(Array.isArray(o.di)?o.di:[]).slice(-200).map(d=>{ d=ob(d); return {d:nI(d.d,0,BIG),k:st(d.k,8),t:st(d.t,600),n:st(d.n,500)}; });
+  a.tu=nI(o.tu,0,BIG); for(const [k,v] of Object.entries(ob(o.gg)).slice(-400)) a.gg[nI(k,0,BIG)]=nI(v,0,999); a.att=nI(o.att,0,7); a.stf=nI(o.stf,0,999);
+  if(o.comp){ const c=ob(o.comp), G=(Array.isArray(c.g)?c.g:[]).map(z=>nI(z,0,7)); if(G.length) a.comp={g:[...new Set(G)],d:nI(c.d,1,3,1),id:st(c.id,4).replace(/\W/g,''),r:Object.fromEntries(G.map(z=>[z,[nI((ob(c.r)[z]||[])[0],0,999),nI((ob(c.r)[z]||[])[1],0,999)]])),e:[0,1,2].map(i=>nI((c.e||[])[i],0,999)),tu:nI(c.tu,0,999)}; }
+  const s=ob(o.set); a.set={ff:nI(s.ff,0,4),fs:nI(s.fs,0,4,1),sp:nI(s.sp,0,3),sf:['chiaro','crema','grigio','azzurro','scuro'].includes(s.sf)?s.sf:'chiaro',vel:nI(s.vel,0,2,1),voce:st(s.voce,120)}; return a; }
+/* se un giorno cambia il formato: qui si convertono i salvataggi vecchi, un gradino di versione alla volta */
+function migra(o){ o=ob(o); const s={v:VER,cur:'Io',al:{}}; for(const [k,v] of Object.entries(ob(o.al))){ const n=nomeOk(k); if(!n) continue; s.al[n]=pulisciAl(v); s.al[n].lez=ob(v).lez||null; s.al[n].tn=ob(v).tn||null; s.al[n].st=ob(v).st||null; } if(!Object.keys(s.al).length) s.al.Io=nuovoAl(); s.cur=s.al[o.cur]?o.cur:Object.keys(s.al)[0]; return s; }
+const nomeOk=t=>{ const n=st(t,60).replace(/[<>&"'`\\]/g,'').trim().slice(0,20); return ['__proto__','constructor','prototype'].includes(n)?'':n; };
+let D, salvaKo=false, A;
+function carica(){ let o=null; try{ o=JSON.parse(localStorage.getItem(SAVE)); }catch(e){} D=migra(o); A=D.al[D.cur]; }
+function salva(){ try{ localStorage.setItem(SAVE,JSON.stringify(D)); salvaKo=false; }catch(e){ salvaKo=true; } }
+/* ======================= VOCE ======================= */
+let VOCI=[], voceNota=false; const TTS='speechSynthesis' in window;
+function voci(){ if(!TTS){ voceNota=true; return; } const p=VOCI.length; VOCI=speechSynthesis.getVoices().filter(v=>/^it([-_]|$)/i.test(v.lang)); if(VOCI.length) voceNota=true; if(VOCI.length!==p) disegna(1); }
+const haVoce=()=>TTS&&VOCI.length>0;
+let dice=0;
+function parla(t,piano){ if(!haVoce()) return; const io=++dice; speechSynthesis.cancel(); const L=(Array.isArray(t)?t:[t]).filter(Boolean); const v=VOCI.find(x=>x.voiceURI===A.set.voce)||VOCI.find(x=>x.localService)||VOCI[0];
+  const via=i=>{ if(i>=L.length||io!==dice) return; const u=new SpeechSynthesisUtterance(L[i].replace(/___+/g,'…')); u.voice=v; u.lang=v.lang; u.rate=[.7,.9,1.1][A.set.vel]*(piano?.65:1); u.onend=()=>setTimeout(()=>via(i+1),300); window.__voce=u; speechSynthesis.speak(u); }; via(0); }
+const zitto=()=>{ dice++; if(TTS) speechSynthesis.cancel(); };
+const ICO='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm12.500-1.500v9a4.500 4.500 0 000-9zM15 3.500v2.100a6.500 6.500 0 010 12.800v2.100a8.600 8.600 0 000-17z"/></svg>';
+let DET=[]; const spk=(t,l='Ascolta')=>haVoce()?`<button class="sp noread" data-a="dici" data-v="${DET.push(t)-1}" aria-label="${l}" title="${l}">${ICO}</button>`:'';
+const spkT=(t,l)=>haVoce()?`<span class="par noread" style="align-items:center;gap:8px">${spk(t,l)}<span class="mini">${l}</span></span>`:'';
+const par=(righe,cl='')=>`<div class="par ${cl}"><div>${righe.map(r=>`<p>${esc(r)}</p>`).join('')}</div>${spk(righe)}</div>`;
+function leggiSchermo(){ const L=[]; document.querySelectorAll('#main h1,#main h2,#main h3,#main p,#main li,#main .txt,#main .opz .b,#main .grande,#main .msg,#main summary').forEach(e=>{ if(e.closest('.noread')||e.offsetParent===null||e.parentElement.closest('.msg,.txt,.opz .b')) return; const c=e.cloneNode(true); c.querySelectorAll('.noread').forEach(x=>x.remove()); c.querySelectorAll('.buco,.sl:not(.pieno)').forEach(x=>x.textContent=' … '); const t=c.textContent.trim(); if(t) L.push(t); }); parla(L); }
+/* ======================= SCELTA DELLE PAROLE ======================= */
+const rnd=n=>Math.floor(Math.random()*n), pick=a=>a[rnd(a.length)], mix=a=>{ a=[...a]; for(let i=a.length-1;i>0;i--){ const j=rnd(i+1); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+const vista=i=>A.m[i]?A.m[i][2]:0;
+/* prima le parole mai viste, poi quelle viste da piu' tempo; mai insieme le due parole di una coppia */
+function scegli(gs,n,no=[]){ const usate=new Set(no), out=[]; const P=mix(W.filter(o=>gs.includes(o.g)&&!usate.has(o.i))).sort((a,b)=>vista(a.i)-vista(b.i));
+  const prendi=(o,forza)=>{ if(out.length>=n||usate.has(o.i)) return; if(!forza&&o.al&&out.some(z=>W[z].w===o.al)) return; usate.add(o.i); out.push(o.i); };
+  P.forEach(o=>prendi(o)); P.forEach(o=>prendi(o,1)); return out; }
+const progr=()=>{ let m=0; for(const k in A.m) if(A.m[k][2]>m) m=A.m[k][2]; return m+1; }; /* contatore: dice in che ordine sono state viste */
+const vediW=i=>{ const n=progr(); A.m[i]=A.m[i]?[A.m[i][0],A.m[i][1],n]:[0,0,n]; };
+function scegliX(t,n,filtro){ const L=t==='c'?CAP:ORD; return mix(L.map((_,i)=>i).filter(i=>filtro(L[i]))).sort((a,b)=>(A.x[t+a]||0)-(A.x[t+b]||0)).slice(0,n); }
+const vediX=k=>{ A.x[k]=1+Math.max(0,...Object.values(A.x)); };
+const livello=g=>{ const s=A.g[g]; return !s?1:s.o>=20&&s.d.length>=4?3:s.o>=8&&s.d.length>=2?2:1; };
+const LIV=['facile','medio','difficile'];
+function segna(g,i,ok,err,comp){ const s=A.g[g]||(A.g[g]={t:0,o:0,d:[],e:[0,0,0]}), j=['manca','troppa','altro'].indexOf(err); s.t++; if(ok){ s.o++; if(!s.d.includes(oggi())&&s.d.length<9) s.d.push(oggi()); } else if(j>=0) s.e[j]++;
+  if(i!==null){ const m=A.m[i]||[0,0,progr()], b=ok?Math.min(5,m[0]+1):0; A.m[i]=[b,oggi()+IV[ok?Math.min(4,b):0],m[2]]; }
+  if(comp&&A.comp&&A.comp.r[g]){ const c=A.comp.r[g]; c[0]++; if(ok) c[1]++; else if(j>=0) A.comp.e[j]++; }
+  while(A.att<7&&livello(A.att)>=2) A.att++; }
+/* ======================= ESERCIZI =======================
+   x.t: w parola (m 1 scegli, 2 completa, 3 dettato, 0 insieme), c capire, o ordinare, e Ernesto, s storia */
+const nX=(o)=>({n:0,ok:0,fin:0,msg:'',txt:'',...o}); /* n = tentativi sbagliati */
+const xW=(i,m)=>{ vediW(i); return nX({t:'w',i,m,pk:[],cop:0,p:0}); };
+const xC=i=>{ vediX('c'+i); return nX({t:'c',i,or:mix([0,1,2]),pk:null}); };
+const xO=i=>{ vediX('o'+i); const n=ORD[i][1].length; let or; do or=mix([...Array(n).keys()]); while(or.every((z,j)=>z===j)); return nX({t:'o',i,or,pk:[]}); };
+const ERNP=ERN.map(b=>b.split('\n').map(l=>{ const p=l.split('|'), m=p[1].match(/^(.*)\{(.+?)>(.+?)\}(.*)$/); return {c:p[0],a:m[1],no:m[2],si:m[3],z:m[4],d:p[2]}; }));
+const xE=(g,k)=>{ vediX('e'+(g*8+k)); return nX({t:'e',g,k,st:0}); };
+const cornice=(c,h,lista)=>`<div class="cor ${c}${lista?' lista':''}"><div class="et noread">${CTX[c]||''}</div>${h}</div>`;
+const posto=(f,w)=>{ const m=new RegExp('(^|[^a-zàèéìòùA-ZÀÈ])('+w+')(?![a-zàèéìòù])','i').exec(f); const s=m.index+m[1].length; return [f.slice(0,s),f.slice(s,s+w.length),f.slice(s+w.length)]; };
+function fatto(o,extra=''){ return `<div class="fatto"><div class="et noread">Si scrive così</div><div class="par"><div><div class="grande">${evid(o)}</div><p class="mini noread">${sillabe(o.w).join(' · ')}</p></div>${spk(o.w)}</div>${extra}</div>`; }
+const campo=(x,l='Scrivi qui')=>`<input class="inp" id="inp" data-i="txt" value="${esc(x.txt)}" aria-label="${l}" placeholder="${l}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done">`;
+const messaggio=x=>`<div aria-live="polite">${x.msg?`<div class="msg">${esc(x.msg)}</div>`:''}</div>`;
+const pulsV=(t='Controlla')=>`<button class="b p largo" data-a="ver">${t}</button>`;
+function tip(g){ return LEZ[g].tr; }
+const leggoIo=()=>vista_==='lezione'&&A.lez&&A.lez.io;
+function htmlW(x){ const o=W[x.i], [a,b,z]=posto(o.f,o.w), frase=h=>cornice(o.c,`<div class="txt">${esc(a)}${h}${esc(z)}</div>`), vo=haVoce(), io=leggoIo();
+  const asc=`<div class="fila noread">${vo?`${spk([o.f,o.w],'Ascolta la frase e la parola')}<span class="mini">frase</span>${spk(o.w,'Ascolta solo la parola')}<span class="mini">parola</span><button class="b l" data-a="piano">Più piano</button>`:''}${io?`<details style="margin:0"><summary>Solo per chi detta</summary><p>${esc(o.f)}</p><p class="grande">${evid(o)}</p></details>`:''}</div>`;
+  if(x.fin) return frase(`<b>${esc(b)}</b>`)+fatto(o,x.n>=3||x.sol?`<p>${esc(tip(o.g))}</p>`:'');
+  if(x.m===0){ const passi=['Guarda','Decidi','Scrivi']; const cap=`<p class="mini noread">${passi.map((p,i)=>i===x.p?`<b>${i+1}. ${p}</b>`:`${i+1}. ${p}`).join(' &nbsp; ')}</p>`;
+    if(x.p===0) return cap+frase(`<b>${esc(b)}</b>`)+`<div class="fatto"><div class="grande">${evid(o)}</div><p>${sillabe(o.w).join(' · ')}</p></div>${asc}<p>Ascolta, poi dilla piano anche tu. Dove si ferma la bocca?</p><div class="fila"><button class="b p largo" data-a="passo">Ho guardato bene</button></div>`;
+    if(x.p===1) return cap+scelta(x,o,frase,asc); return cap+scrivi(x,o,frase,asc,1); }
+  if(x.m===1) return scelta(x,o,frase,asc);
+  if(!vo&&!io&&!x.cop) return `<h3>Guarda la parola. Poi la copri e la scrivi.</h3>${frase(`<b>${esc(b)}</b>`)}<div class="grande">${evid(o)}</div><div class="fila"><button class="b p largo" data-a="copri">Copri e scrivi</button></div>${messaggio(x)}`;
+  return scrivi(x,o,frase,asc,x.m===2||!vo&&!io); }
+function scelta(x,o,frase,asc){ if(o.al){ const c=[o.w,o.al].sort((a,b)=>a.length-b.length); return `<h3>Quale parola ci vuole?</h3>${frase('<span class="buco">&nbsp;</span>')}${asc}<div class="opz">${c.map(w=>`<button class="b ${x.pk[0]===w?'on':''}" data-a="opz" data-v="${w}" aria-pressed="${x.pk[0]===w}">${w}</button>`).join('')}</div>${messaggio(x)}<div class="fila">${pulsV()}</div>`; }
+  let n=-1; const parola=o.S.map(s=>{ if(s.t!==undefined) return esc(s.t); n++; return `<span class="sl ${x.pk[n]?'pieno':''}">${x.pk[n]?s.x[0].repeat(x.pk[n]):'?'}</span>`; }).join(''); n=-1; const Q=o.S.filter(s=>s.x);
+  return `<h3>${Q.length>1?'Una lettera o due, in ogni punto?':'Una lettera o due?'}</h3>${o.pz?`<p>${esc(o.pz)}</p>`:''}${frase('<span class="buco">&nbsp;</span>')}<div class="grande">${parola}</div>${asc}<div class="slo">${Q.map((s,i)=>`<div role="group" aria-label="Punto ${i+1}">${[1,2].map(k=>`<button class="b ${x.pk[i]===k?'on':''}" data-a="slot" data-v="${i}.${k}" aria-pressed="${x.pk[i]===k}">${s.x[0].repeat(k)}<small>${k===1?'una':'doppia'}</small></button>`).join('')}</div>`).join('')}</div>${messaggio(x)}<div class="fila">${pulsV()}</div>`; }
+function scrivi(x,o,frase,asc,vede){ const vo=haVoce(); return `<h3>${vede?'Scrivi la parola che manca.':'Ascolta la frase. Poi scrivi la parola ripetuta alla fine.'}</h3>${o.pz&&x.m!==3?`<p>${esc(o.pz)}</p>`:''}${vede?frase('<span class="buco">&nbsp;</span>'):''}${asc}<div class="fila">${campo(x)}</div>${messaggio(x)}<div class="fila">${pulsV()}${!vo&&x.m?'<button class="b" data-a="copri">Guarda di nuovo</button>':''}</div>`; }
+function htmlC(x){ const [,c,t,r,q,op,sp]=CAP[x.i]; return `${cornice(c,`<h3>${esc(t)}</h3><ul>${r.map(z=>`<li>${esc(z)}</li>`).join('')}</ul>`,1)}<div class="fila noread">${spkT([t,...r],'Ascolta il testo')}</div><div class="par"><div><h3>${esc(q)}</h3></div>${spk(q,'Ascolta la domanda')}</div>${x.fin?`<div class="fatto"><b>${esc(op[0])}</b><p>${esc(sp)}</p></div>`:`<div class="opz lun">${x.or.map(k=>`<button class="b ${x.pk===k?'on':''}" data-a="cap" data-v="${k}" aria-pressed="${x.pk===k}">${esc(op[k])}</button>`).join('')}</div>${messaggio(x)}<div class="fila">${pulsV()}</div>`}`; }
+function htmlO(x){ const P=ORD[x.i][1]; if(x.fin) return `<h3>Adesso la frase sta in piedi</h3><div class="fatto"><div class="par"><div><p class="txt">${esc(P.join(' '))}</p></div>${spk(P.join(' '))}</div></div>`;
+  return `<h3>La frase è caduta dal vassoio. Rimetti i pezzi in ordine.</h3><div class="riga" aria-label="La tua frase">${x.pk.map((k,i)=>`<button class="b" data-a="togli" data-v="${i}">${esc(P[k])}</button>`).join('')}</div><div class="fila pezzi">${x.or.filter(k=>!x.pk.includes(k)).map(k=>`<button class="b" data-a="metti" data-v="${k}">${esc(P[k])}</button>`).join('')}</div><p class="mini">Tocca un pezzo per metterlo. Toccalo di nuovo per toglierlo.</p>${messaggio(x)}<div class="fila">${pulsV()}${x.pk.length?spkT(x.pk.map(k=>P[k]).join(' '),'Ascolta la tua frase'):''}</div>`; }
+function htmlE(x){ const e=ERNP[x.g][x.k]; if(x.fin){ const o=trovaO(e.si); return `${cornice(e.c,`<div class="txt">${esc(e.a)}<b>${esc(e.si)}</b>${esc(e.z)}</div>`)}<div class="fatto"><div class="et noread">Si scrive così</div><div class="par"><div><div class="grande">${o}</div></div>${spk(e.a+e.si+e.z)}</div></div>`; }
+  const guaio=`<div class="par"><div><p>${esc(e.d)}</p></div>${spk(e.d)}</div>`;
+  if(x.st===1) return `<h3>Trovata. Come doveva scriverla?</h3>${cornice(e.c,`<div class="txt">${esc(e.a)}<span class="buco">&nbsp;</span>${esc(e.z)}</div>`)}${guaio}<div class="fila">${spkT(e.a+e.si+e.z,'Ascolta la frase giusta')}${campo(x)}</div>${messaggio(x)}<div class="fila">${pulsV()}</div>`;
+  const parole=(e.a+e.no+e.z).split(' '), k=(e.a.match(/ /g)||[]).length; return `<h3>Ernesto ha scritto questo. Una parola non va: toccala.</h3><div class="cor ${e.c}"><div class="et noread">${CTX[e.c]}</div><div class="txt"><span class="parole" style="justify-content:${'ms'.includes(e.c)?'center':'flex-start'}">${parole.map((p,i)=>`<button data-a="tocca" data-v="${i===k?1:0}">${esc(p)}</button>`).join('')}</span></div></div><h3>Che cosa è successo</h3>${guaio}<div class="fila">${spkT(e.a+e.no+e.z,'Ascolta quello che ha scritto')}</div>${messaggio(x)}`; }
+const trovaO=w=>{ const o=W.find(z=>z.w===w.toLowerCase()); if(o) return evid(o); return esc(w).replace(/([bcdfglmnprstvz])\1/gi,'<mark>$&</mark>'); };
+function htmlS(x){ const o=trovaO(x.w); if(x.fin) return ''; return `${cornice('n',`<div class="txt">${esc(x.f).replace('___','<span class="buco">&nbsp;</span>')}</div>`)}<div class="fila noread">${spkT(x.scr?x.f.replace('___',x.w):x.f,'Ascolta la frase')}</div>${x.scr?(!haVoce()&&!x.cop?`<div class="grande">${o}</div><div class="fila"><button class="b p largo" data-a="copri">Copri e scrivi</button></div>`:`<div class="fila">${campo(x)}</div>${messaggio(x)}<div class="fila">${pulsV('Consegna il biglietto')}</div>`):`<div class="opz">${[x.w,x.no].sort((a,b)=>a.length-b.length).map(w=>`<button class="b" data-a="sto" data-v="${w}">${w}</button>`).join('')}</div>`}`; }
+const htmlX=x=>({w:htmlW,c:htmlC,o:htmlO,e:htmlE,s:htmlS}[x.t](x));
+/* controllo: restituisce true quando l'esercizio e' finito */
+const AIUTO={manca:'Quasi. Una lettera va raddoppiata. Riascolta e dividi la parola in sillabe.',troppa:'Quasi. C\'è una lettera doppia di troppo.',altro:'C\'è una lettera diversa. Riascolta la parola, un pezzo alla volta.'};
+function chiudi(x,sol){ x.fin=1; x.sol=sol?1:0; x.ok=!x.n&&!sol?1:0; x.msg=''; x.txt=''; if(x.dopo) return; const c=x.comp; if(x.t==='w') segna(W[x.i].g,x.i,x.ok,x.err,c); }
+function verifica(x){ const sbaglia=(m,e)=>{ x.n++; if(e&&!x.err) x.err=e; if(x.n>=(x.uno?1:3)) return chiudi(x,1); x.msg=m; };
+  if(x.t==='w'){ const o=W[x.i], sc=x.m===1||(x.m===0&&x.p===1);
+    if(sc&&o.al){ if(!x.pk[0]){ x.msg='Prima scegli una parola.'; return; } if(x.pk[0]===o.w) return x.m===0?(x.p=2,x.msg=''):chiudi(x); const e=o.w.length>o.al.length?'manca':'troppa'; x.pk=[]; return sbaglia(x.n?tip(o.g):'Rileggi tutta la frase. Il senso torna?',e); }
+    if(sc){ const Q=o.S.filter(s=>s.x); if(Q.some((_,i)=>!x.pk[i])){ x.msg='Scegli una lettera o due in ogni punto.'; return; } const ko=Q.map((s,i)=>x.pk[i]===s.x.length); if(ko.every(Boolean)) return x.m===0?(x.p=2,x.msg=''):chiudi(x); const j=ko.indexOf(false), e=Q[j].x.length===2?'manca':'troppa'; x.pk=x.pk.map((v,i)=>ko[i]?v:0); return sbaglia(x.n?tip(o.g):'Un punto non torna. Di\' la parola piano: lì la voce si ferma o corre?',e); }
+    if(!norm(x.txt)){ x.msg='Prima scrivi la parola.'; return; } const tt=norm(x.txt), d=diagnosi(tt,o.w); if(d==='ok') return chiudi(x); x.txt=''; return sbaglia(x.n?tip(o.g):o.al&&tt===o.al?'Rileggi tutta la frase. Il senso torna?':AIUTO[d],d); }
+  if(x.t==='c'){ if(x.pk===null){ x.msg='Prima scegli una risposta.'; return; } if(x.pk===0) return chiudi(x); x.or=x.or.filter(k=>k!==x.pk); x.pk=null; x.n++; if(x.or.length<2) return chiudi(x,1); x.msg='Non è questa. Torna al testo e cerca la riga che risponde.'; return; }
+  if(x.t==='o'){ const P=ORD[x.i][1]; if(x.pk.length<P.length){ x.msg='Manca ancora qualche pezzo.'; return; } if(x.pk.every((k,i)=>k===i)) return chiudi(x); let j=0; while(x.pk[j]===j) j++; x.pk=x.pk.slice(0,j); return sbaglia(x.n?'Chi fa l\'azione? Comincia da lì, poi che cosa fa.':j?'Fin qui va bene. Continua da questo punto.':'Cerca il pezzo con la maiuscola: è il primo.'); }
+  if(x.t==='e'){ const e=ERNP[x.g][x.k]; if(!norm(x.txt)){ x.msg='Prima scrivi la parola.'; return; } const d=diagnosi(x.txt,e.si); if(d==='ok') return chiudi(x); x.txt=''; return sbaglia(AIUTO[d],d); }
+  if(x.t==='s'){ if(!norm(x.txt)){ x.msg='Prima scrivi la parola.'; return; } const d=diagnosi(x.txt,x.w); x.txt=''; return storiaRisposta(d==='ok'); } }
+document.getElementById('def').innerHTML=DEFS;
+/* ======================= CODICI ======================= */
+const LET='ABCDEFGHJKMNPQRSTUVWXYZ', contr=t=>{ let h=7; for(const c of t) h=(h*31+c.charCodeAt(0))%100003; return LET[h%23]+LET[Math.floor(h/23)%23]; };
+const chiudiCod=t=>t+'-'+contr(t);
+const codCompiti=(gs,d)=>chiudiCod(`DOP-C-${gs.map(g=>g+1).join('')}-${d}`);
+const codRitorno=c=>chiudiCod(`DOP-R-${c.id}-${c.g.map(g=>[g+1,...c.r[g]].join('.')).join('-')}-E${c.e.join('.')}-T${c.tu}`);
+const b64=t=>{ const b=new TextEncoder().encode(t); let s=''; for(let i=0;i<b.length;i+=8192) s+=String.fromCharCode(...b.subarray(i,i+8192)); return btoa(s); }, d64=t=>new TextDecoder().decode(Uint8Array.from(atob(t),c=>c.charCodeAt(0)));
+const codProgressi=()=>{ const {lez,tn,st:s,...r}=A, t='PIP1.'+b64(JSON.stringify({n:D.cur,a:r})); return t+'.'+contr(t); };
+/* legge un codice qualsiasi. Restituisce {tipo,...} oppure {errore} */
+function leggiCodice(t){ t=String(t||'').replace(/\s+/g,''); const KO={errore:'Questo codice non torna. Controlla di averlo copiato tutto.'}; if(!t) return {errore:'Prima incolla o scrivi un codice.'};
+  if(/^PIP1\./i.test(t)){ const p=t.split('.'); if(p.length!==3||contr(p[0].toUpperCase()+'.'+p[1])!==p[2].toUpperCase()) return KO; try{ const o=JSON.parse(d64(p[1])), n=nomeOk(o.n); return n?{tipo:'P',n,a:pulisciAl(o.a)}:KO; }catch(e){ return KO; } }
+  t=t.toUpperCase(); const k=t.lastIndexOf('-'); if(k<0||contr(t.slice(0,k))!==t.slice(k+1)) return KO; const c=t.slice(0,k); let m;
+  if(m=/^DOP-C-([1-8]{1,8})-([123])$/.exec(c)) return {tipo:'C',g:[...new Set([...m[1]].map(z=>z-1))].sort(),d:+m[2]};
+  if(m=/^DOP-R-([A-Z0-9]{4})-((?:[1-8]\.\d{1,3}\.\d{1,3}-)+)E(\d{1,3})\.(\d{1,3})\.(\d{1,3})-T(\d{1,3})$/.exec(c)) return {tipo:'R',id:m[1],r:m[2].slice(0,-1).split('-').map(z=>z.split('.').map(Number)),e:[+m[3],+m[4],+m[5]],tu:+m[6]};
+  return KO; }
+const righeErr=e=>[['doppie dimenticate',e[0]],['doppie di troppo',e[1]],['altre lettere',e[2]]].filter(z=>z[1]).map(z=>`${z[0]}: ${z[1]}`).join(', ');
+const NC=10; const compFatti=c=>c&&c.g.every(g=>c.r[g][0]>=NC);
+function usaCodice(t){ const c=leggiCodice(t); if(c.errore) return c.errore;
+  if(c.tipo==='C'){ A.comp={g:c.g,d:c.d,id:[...Array(4)].map(()=>LET[rnd(23)]).join(''),r:Object.fromEntries(c.g.map(g=>[g,[0,0]])),e:[0,0,0],tu:0}; A.tn=null; salva(); return `Compiti ricevuti: ${c.g.map(g=>LEZ[g].t).join(', ')}. Li trovi nel turno di oggi.`; }
+  if(c.tipo==='R'){ const txt=`Compiti: ${c.r.map(([g,n,o])=>`${LEZ[g-1].t}, ${o} su ${n} al primo colpo`).join('; ')}. Turni: ${c.tu}.${righeErr(c.e)?' Errori: '+righeErr(c.e)+'.':''}`; const v=A.di.find(d=>d.k==='R'+c.id); if(v) Object.assign(v,{t:txt,d:oggi()}); else A.di.push({d:oggi(),k:'R'+c.id,t:txt,n:''}); salva(); return `Scritto nel diario di ${D.cur}. ${txt}`; }
+  UI.imp=c; return ''; }
+/* ======================= STATO DELLO SCHERMO ======================= */
+let vista_='casa', UI={}; const main=()=>$('main');
+function vai(v){ zitto(); vista_=v; UI={}; disegna(); scrollTo(0,0); const h=document.querySelector('#main h1,#main h2'); if(h){ h.tabIndex=-1; h.focus({preventScroll:true}); h.style.outline='none'; } }
+function curX(){ if(vista_==='turno') return A.tn&&!A.tn.fine?A.tn.X[A.tn.i]:null; if(vista_==='lezione') return A.lez&&A.lez.X&&!A.lez.fine?A.lez.X[A.lez.i]:null; if(vista_==='storia') return A.st&&A.st.x; return null; }
+function stile(){ const s=A.set,r=document.documentElement; r.style.setProperty('--ff',['Verdana,"DejaVu Sans",sans-serif','Arial,Helvetica,sans-serif','"Trebuchet MS","Segoe UI",sans-serif','Georgia,"Times New Roman",serif','"Comic Sans MS","Comic Neue","Chalkboard SE",cursive'][s.ff]); r.style.setProperty('--fs',[16,19,22,26,30][s.fs]+'px'); r.style.setProperty('--ls',[0,.04,.09,.15][s.sp]+'em'); r.style.setProperty('--ws',[0,.12,.28,.45][s.sp]+'em'); r.style.setProperty('--lh',[1.55,1.7,1.85,2][s.sp]); r.dataset.sf=s.sf; }
+function disegna(soffice){ if(!D) return; const f=document.activeElement&&document.activeElement.id; DET=[]; stile(); const V=VISTE[vista_]();
+  $('top').innerHTML=`<button class="marca" data-a="casa">Parole in <u>Pratica</u></button>${haVoce()?'<button class="b" data-a="schermo">Ascolta la pagina</button>':''}<button class="b" data-a="vai" data-v="sett">Come leggo meglio</button>`;
+  main().innerHTML=(voceNota&&!haVoce()?`<div class="avv"><b>Su questo dispositivo manca la voce italiana.</b><p>Puoi usare l'app lo stesso: al posto del dettato ci sono esercizi "guarda, copri e scrivi". Oppure detta chi insegna.</p><button class="b l" data-a="vai" data-v="sett">Come si aggiunge la voce</button></div>`:'')+(salvaKo?'<div class="avv"><b>I progressi non si stanno salvando.</b><p>Forse la navigazione è privata, o la memoria è piena.</p></div>':'')+V;
+  if(soffice&&f&&$(f)){ $(f).focus({preventScroll:true}); } }
+const torna=(v='casa',t='Torna all\'inizio')=>`<button class="b l noread" data-a="vai" data-v="${v}">← ${t}</button>`;
+const puntini=(X,i)=>`<div class="punti" role="img" aria-label="Esercizio ${Math.min(i+1,X.length)} di ${X.length}">${X.map((x,j)=>`<i class="${x.fin&&j<=i?'f':j===i?'q':''}"></i>`).join('')}</div>`;
+const NOTA='È un allenamento. Non è una terapia e non dà diagnosi.';
+/* ======================= TURNO ======================= */
+function apriTurno(){ if(!A.tn||A.tn.fine||!Array.isArray(A.tn.X)){ const c=A.comp&&!compFatti(A.comp)?A.comp:null, og=oggi(), X=[];
+    const rip=Object.entries(A.m).filter(([,m])=>m[1]&&m[1]<=og).sort((a,b)=>a[1][0]-b[1][0]||a[1][1]-b[1][1]).slice(0,c?2:4).map(([i])=>+i);
+    const n=10-rip.length, no=[...rip]; let nuove; if(c){ nuove=scegli(c.g.filter(g=>c.r[g][0]<NC),n,no); } else { nuove=[]; const giu=[...Array(A.att).keys()], su=[...Array(8).keys()].slice(A.att+1), agg=(gs,k,vecchie)=>{ const L=scegli(gs,Math.min(k,n-nuove.length),[...no,...nuove]); nuove.push(...(vecchie?L:L.filter(i=>!A.m[i]))); }; /* 6 dal gradino di adesso, le altre da quelli prima; se le nuove finiscono si va avanti, e solo alla fine si ripete */
+      agg([A.att],Math.ceil(n*.6)); agg(giu,n); agg([A.att],n); su.forEach(g=>agg([g],n)); agg([A.att,...giu],n,1); }
+    const ids=mix([...rip,...nuove]); ids.forEach((i,j)=>{ const g=W[i].g, inC=c&&c.g.includes(g), l=inC?c.d:livello(g), m=l===3?3:l+(j%2); X.push({...xW(i,m),comp:inC?1:0}); });
+    const mx=Math.max(3,A.att+2), f=z=>z[0]<=mx; X.push(A.tu%2?xO(scegliX('o',1,f)[0]):xC(scegliX('c',1,f)[0]));
+    A.tn={X,i:0,ar:mix(ARRIVI).slice(0,6),ga:mix(GAG).slice(0,6)}; salva(); } vai('turno'); }
+function vTurno(){ const t=A.tn; if(!t) return vCasa(); if(t.fine){ const ok=t.X.filter(x=>x.ok).length, og=OGG[(A.tu-1)%OGG.length], sb=t.X.filter(x=>x.t==='w'&&!x.ok).map(x=>W[x.i]);
+    return `<section class="foglio"><h1>Turno finito</h1><p>${ok===t.X.length?'Tutto giusto al primo colpo.':`Al primo colpo: ${ok} su ${t.X.length}.`} Turni fatti in tutto: ${A.tu}.</p>${sb.length?`<h3>Queste tornano domani</h3><div class="fila">${sb.map(o=>`<span class="grande" style="font-size:1.2em">${evid(o)}</span>${spk(o.w)}`).join('')}</div>`:''}</section>
+    <section class="foglio"><h2>Ufficio oggetti smarriti</h2><p>Consegnato oggi, scheda numero ${A.tu}:</p><div class="cart">${esc(og)}</div></section>${A.comp?htmlComp():''}<div class="fila"><button class="b p" data-a="casa">Basta per oggi</button><button class="b" data-a="turno">Un altro turno</button></div>`; }
+  const x=t.X[t.i], cl=Math.floor(t.i/2), ult=t.i===10, reg=cl<5&&t.i%2===1||ult; return `${torna()}<section class="foglio">${puntini(t.X,t.i)}<h2>${ult?'Ultimo tavolo':'Tavolo '+(cl+1)}</h2>${t.i%2===0?`<div class="noread">${par([ult?'Un cliente ha lasciato un foglio sul tavolo.':t.ar[cl]])}</div>`:''}${htmlX(x)}${x.fin?`${reg?par([t.ga[cl]]):''}${avantiB()}`:''}</section>`; }
+const avantiB=(t='Avanti')=>`<div class="fila"><button class="b p largo" id="avanti" data-a="avanti">${t}</button></div>`;
+function htmlComp(){ const c=A.comp; return `<section class="foglio"><h2>Compiti</h2>${c.g.map(g=>`<p>${esc(LEZ[g].t)}: ${Math.min(NC,c.r[g][0])} parole su ${NC}</p>`).join('')}${compFatti(c)?`<p><b>Compiti finiti.</b> Manda questo codice a chi ti segue. Non contiene il tuo nome.</p><textarea class="cod" id="crit" readonly rows="2">${codRitorno(c)}</textarea><div class="fila"><button class="b p" data-a="copia" data-v="crit">Copia il codice</button><button class="b" data-a="togliComp">Togli questi compiti</button></div>`:'<p class="mini">Continuano nei prossimi turni.</p>'}</section>`; }
+/* ======================= LEZIONE ======================= */
+function lezNuova(g){ A.lez={g,f:1,k:0,m:livello(g),io:0,X:null,i:0,gs:[g],tot:0,ok:0,sb:[],al:[]}; salva(); }
+function faseVai(f){ const z=A.lez; z.f=f; z.fine=0; z.i=0; z.k=0; z.X=null; z.ris=null; if(!z.gs.includes(z.g)&&f) z.gs.push(z.g); const g=z.g;
+  if(f===0) z.bis=0, z.X=[...Array(8).keys()].map(q=>({...xW(scegli([q],1)[0],haVoce()?2:1),dopo:1,uno:1}));
+  if(f===2) z.X=scegli([g],4).map(i=>({...xW(i,0),dopo:1}));
+  if(f===3) z.X=[...scegli([g],g>5?8:10).map(i=>xW(i,z.m)),...(g>5?[xC(scegliX('c',1,q=>q[0]>=5)[0]),xO(scegliX('o',1,q=>q[0]>=5)[0])]:[])];
+  if(f===4) z.X=mix([...Array(8).keys()]).sort((a,b)=>(A.x['e'+(g*8+a)]||0)-(A.x['e'+(g*8+b)]||0)).slice(0,4).map(k=>xE(g,k));
+  if(f===5) z.voce={fr:scegli([g],5).map(i=>W[i].f),no:{}}; salva(); }
+function sondaFine(z){ const R={}; z.X.forEach(x=>{ const g=W[x.i].g; (R[g]=R[g]||[]).push(x.ok); }); const dub=Object.keys(R).filter(g=>R[g].length===1&&!R[g][0]).map(Number); if(dub.length&&!z.bis){ z.bis=1; dub.forEach(g=>z.X.push({...xW(scegli([g],1)[0],haVoce()?2:1),dopo:1,uno:1})); z.i++; return; } z.bis=0;
+  z.ris=[...Array(8).keys()].map(g=>R[g][0]?2:R[g][1]?1:0); const p=z.ris.findIndex(v=>v===0), q=z.ris.findIndex(v=>v===1); z.cons=p>=0?p:q>=0?q:7; A.att=z.cons; z.fine=1; }
+const EPICO=['da imparare','da ripassare','per ora va'];
+function vLezione(){ const z=A.lez; if(!z||UI.scegli) return vScegli(); const g=z.g, L=LEZ[g]; let h='';
+  if(z.f===5) h=vVoce(z); else if(z.f===1){ const c=L.c[z.k]; h=`<div class="punti">${L.c.map((_,i)=>`<i class="${i<=z.k?'f':''}"></i>`).join('')}</div>${par([c[0],...c[1]]).replace(/<p>(.*?)<\/p>/,'<h3>$1</h3>')}<div class="fila">${c[2].map(p=>{ const o={S:segm(p),w:intera(segm(p))}; return `<span class="par" style="align-items:center"><span class="grande">${evid(o)}</span>${spk(o.w,'Ascolta '+o.w)}</span>`; }).join('')}</div>${g===0&&z.k===0?prova():''}${z.k===2?`<div class="msg"><b>Il trucco.</b> ${esc(L.tr)}</div>`:''}<div class="fila">${z.k?'<button class="b" data-a="carta" data-v="-1">Indietro</button>':''}${z.k<2?'<button class="b p" data-a="carta" data-v="1">Avanti</button>':'<button class="b p" data-a="fase" data-v="2">Proviamo insieme</button>'}</div>`; }
+  else if(z.fine&&z.f===0) h=`<h3>Ecco da dove partire</h3><p>Il consiglio è il gradino ${z.cons+1}: ${esc(LEZ[z.cons].t)}.</p><div class="tavola"><table>${z.ris.map((v,i)=>`<tr><td>${i+1}. ${esc(LEZ[i].t)}</td><td>${EPICO[v]}</td></tr>`).join('')}</table></div><p class="mini">Sono poche domande: è un'idea di partenza, non un voto.</p><div class="fila"><button class="b p" data-a="grad" data-v="${z.cons}">Comincia da qui</button></div>`;
+  else if(z.fine){ const ok=z.X.filter(x=>x.ok).length, sb=z.X.filter(x=>x.t==='w'&&!x.ok).map(x=>W[x.i]); h=`<h3>${FASI[z.f]}: finito</h3><p>Al primo colpo: ${ok} su ${z.X.length}.${z.f===3&&z.pre!==undefined&&z.pre!==null?` L'altra volta erano ${z.pre}.`:''}</p>${sb.length?`<p>Da rivedere:</p><div class="fila">${sb.map(o=>`<span class="grande" style="font-size:1.2em">${evid(o)}</span>${spk(o.w)}`).join('')}</div>`:''}<div class="fila"><button class="b" data-a="fase" data-v="${z.f}">Altri esercizi così</button>${z.f<4?`<button class="b p" data-a="fase" data-v="${z.f+1}">${FASI[z.f+1]}</button>`:g<7?`<button class="b p" data-a="grad" data-v="${g+1}">Gradino ${g+2}: ${esc(LEZ[g+1].t)}</button>`:''}</div>`; }
+  else { const x=z.X[z.i]; h=puntini(z.X,z.i)+htmlX(x)+(x.fin?avantiB():''); }
+  return `${torna()}<section class="foglio"><div class="par"><div><h1>${z.f?`${g+1}. ${esc(L.t)}`:FASI[0]}</h1><p>${z.f?esc(L.s):'Una parola per gradino. Serve a scegliere, non a dare un voto.'}</p></div><button class="b noread" data-a="scegliG">Cambia gradino</button></div><nav class="tab noread" aria-label="Fasi">${[...FASI,'Ad alta voce'].map((t,i)=>`<button class="b ${z.f===i?'on':''}" data-a="fase" data-v="${i}" ${z.f===i?'aria-current="step"':''}>${t}</button>`).join('')}</nav></section><section class="foglio">${h}</section>${vComandi(z)}`; }
+const prova=()=>{ const d=UI.pp===2; return `<div class="cor n"><div class="txt">Ernesto, porta una ${d?'pa<mark>ll</mark>a':'pa<mark>l</mark>a'} in cortile.</div></div><div class="slo noread"><div><button class="b ${d?'':'on'}" data-a="pp" data-v="1">l<small>una</small></button><button class="b ${d?'on':''}" data-a="pp" data-v="2">ll<small>doppia</small></button></div></div>${scena(d?'palle':'pale')}<p class="mini noread">Cambia la lettera e guarda che cosa succede nel cortile.</p>`; };
+function vScegli(){ const fatto=g=>A.g[g]?`${LIV[livello(g)-1]}, ${A.g[g].o} giuste al primo colpo`:'nuovo'; return `${torna()}<section class="foglio"><h1>Lezione: le doppie</h1><p>Otto gradini. Si lavora in due sullo stesso schermo, oppure da soli.</p><div class="fila"><button class="b p" data-a="sonda">Da dove partiamo?</button>${A.lez?'<button class="b" data-a="riprendi">Riprendi da dove eri</button>':''}</div></section><section class="foglio">${SEZ.map(([t,a,b])=>`<h2>${t}</h2><div class="grad">${LEZ.slice(a,b).map((l,i)=>`<button class="b" data-a="grad" data-v="${a+i}"><b>${a+i+1}</b><span>${esc(l.t)}</span><small>${esc(l.s)}<br>${fatto(a+i)}</small></button>`).join('')}</div>`).join('')}</section>`; }
+function vVoce(z){ const v=z.voce, tot=v.fr.join(' ').split(' ').length, n=Object.keys(v.no).length; return `<h3>Lettura ad alta voce</h3><p>Chi studia legge. Chi insegna ascolta e tocca le parole da rivedere. Nessun cronometro.</p>${v.fr.map((f,i)=>`<div class="parole" style="margin:12px 0">${f.split(' ').map((p,j)=>`<button class="${v.no[i+'.'+j]?'on':''}" aria-pressed="${!!v.no[i+'.'+j]}" data-a="parv" data-v="${i}.${j}">${esc(p)}</button>`).join('')}</div>`).join('')}${v.ok?`<div class="fatto"><b>Lette bene: ${tot-n} parole su ${tot}.</b>${n?`<p>Rileggetele insieme, con calma: ${esc(Object.keys(v.no).map(k=>{ const [i,j]=k.split('.'); return v.fr[i].split(' ')[j].replace(/[.,!?:;]/g,''); }).join(', '))}.</p>`:''}</div><div class="fila"><button class="b p" data-a="fase" data-v="5">Altre frasi</button></div>`:'<div class="fila"><button class="b p" data-a="voceOk">Lettura finita</button></div>'}`; }
+function vComandi(z){ const x=curX(), S=[0,1,2].map(i=>Object.values(A.g).reduce((s,v)=>s+v.e[i],0)); return `<details class="noread" id="com" ${UI.com?'open':''}><summary>Comandi per chi insegna</summary>
+  <p><b>Studente:</b> ${esc(D.cur)}</p><h3>Difficoltà di "Da solo"</h3><div class="tab">${['Sceglie','Completa','Dettato'].map((t,i)=>`<button class="b ${z.m===i+1?'on':''}" data-a="diff" data-v="${i+1}" aria-pressed="${z.m===i+1}">${t}</button>`).join('')}</div>
+  <h3>Dettato</h3><label class="fila"><input type="checkbox" data-a="io" ${z.io?'checked':''} style="width:24px;height:24px"> Detto io: la frase compare in un riquadro solo per me</label>
+  ${x&&!x.fin?'<div class="fila"><button class="b" data-a="solu">Mostra la soluzione</button><button class="b" data-a="salta">Salta questo esercizio</button></div>':''}
+  <h3 style="margin-top:18px">Che errori fa</h3><p>${righeErr(S)||'Ancora nessun errore registrato.'}</p>
+  <h3 style="margin-top:18px">Dare compiti</h3><p class="mini">Dieci parole per ogni gradino scelto. Finiscono nel turno.</p><div class="tab">${LEZ.map((l,i)=>`<label class="b"><input type="checkbox" class="cg" value="${i}" ${i===z.g?'checked':''}> ${i+1}. ${esc(l.t)}</label>`).join('')}</div><div class="fila"><label>Difficoltà <select id="cd" class="b">${['Sceglie','Completa','Dettato'].map((t,i)=>`<option value="${i+1}">${t}</option>`).join('')}</select></label><button class="b p" data-a="creaC">Crea il codice</button></div><div id="cc"></div>
+  <h3 style="margin-top:18px">Scheda da stampare</h3><p class="mini">Usa gli stessi gradini scelti qui sopra. Le soluzioni sono su un foglio a parte.</p><div class="fila"><button class="b" data-a="stampa" data-v="1">Completa le parole</button><button class="b" data-a="stampa" data-v="2">Dettato a mano</button></div>
+  <h3 style="margin-top:18px">Diario</h3><textarea class="cod" id="nota" data-i="nota" rows="3" placeholder="Una nota sulla lezione di oggi" style="font-family:inherit">${esc(z.nota||'')}</textarea><div class="fila"><button class="b p" data-a="chiudiLez">Chiudi la lezione e scrivi nel diario</button><button class="b" data-a="vai" data-v="prog">Apri il diario</button></div></details>`; }
+function stampa(tipo){ const gs=[...document.querySelectorAll('.cg:checked')].map(e=>+e.value); if(!gs.length) return; const P=scegli(gs,12).map(i=>W[i]); P.forEach(o=>vediW(o.i)); salva();
+  const buco=o=>o.al?`(${[o.w,o.al].sort((a,b)=>a.length-b.length).join(' / ')})`:o.S.map(s=>s.t??' ____ ').join(''); const fr=(o,h)=>{ const [a,,z]=posto(o.f,o.w); return esc(a)+h+esc(z); };
+  $('stampa').innerHTML=`<h2>Parole in Pratica: le doppie</h2><p>Data ______________</p>${tipo==='1'?`<p>Completa con una lettera o due, oppure scegli la parola giusta. Poi riscrivi la parola a mano.</p><ol>${P.map(o=>`<li>${fr(o,`<b>${buco(o)}</b>`)}<span class="rg"></span></li>`).join('')}</ol>`:`<p>Ascolta la frase e scrivila. Poi rileggi guardando solo le doppie.</p><ol>${P.slice(0,8).map(()=>'<li><span class="rg"></span><span class="rg"></span></li>').join('')}</ol>`}<div class="sol"><h2>${tipo==='1'?'Soluzioni':'Frasi da dettare'}</h2><ol>${(tipo==='1'?P:P.slice(0,8)).map(o=>`<li>${fr(o,`<b><u>${esc(o.w)}</u></b>`)}</li>`).join('')}</ol><p>${NOTA}</p></div>`; window.print(); }
+/* ======================= STORIA ======================= */
+function apriStoria(){ if(!A.st||!STORIA.nodi[A.st.n]) A.st={n:0,f:'t',fl:{},x:null}; stoNodo(); vai('storia'); }
+function stoNodo(){ const s=A.st, n=STORIA.nodi[s.n]; if(s.f==='t'&&n.q&&!s.x) s.x=nX({t:'s',f:n.q[0],w:n.q[1],no:n.q[2],scr:n.q[3]||0,cop:0}); salva(); }
+function storiaRisposta(ok){ const s=A.st, n=STORIA.nodi[s.n], x=s.x; if(s.f==='t'){ if(ok){ s.f='ok'; x.fin=1; } else { s.f='ko'; s.fl[n.ko[4]]=1; s.x=nX({t:'s',f:x.f,w:x.w,scr:1,cop:0}); } } else if(ok){ s.f='rim'; x.fin=1; } else { x.n++; x.msg=x.n>=3?'Guarda bene la parola giusta, poi scrivila.':'Quasi. Dividi la parola in sillabe e riprova.'; if(x.n>=3) x.vedi=1; } }
+function vStoria(){ const s=A.st; if(!s) return vCasa(); const n=STORIA.nodi[s.n], tot=STORIA.nodi.length-1, x=s.x; const testa=`${torna()}<section class="foglio"><h1>${esc(STORIA.t)}</h1><div class="punti">${[...Array(tot)].map((_,i)=>`<i class="${i<s.n?'f':i===s.n?'q':''}"></i>`).join('')}</div>`;
+  if(n.fine){ const f=s.fl, R=['La festa finisce tardi. Il signor Bruno dice che è stata la migliore della sua vita.',f.pale?'In cortile restano sette buche. Ci pianteranno i pomodori.':'I bambini hanno perso undici palle su dodici. La dodicesima è nella zuppa.',f.parrucca?'La parrucca numero 14 ha ballato fino a mezzanotte.':'Un cappello è rimasto appeso. Nessuno lo ha mai reclamato.',f.polo?'La polo ora è sul menu. Fuori stagione non c\'è.':'Del pollo è rimasto solo il profumo, nel lampadario.',f.vespe?'Le vespe hanno lasciato una mancia.':'Ernesto ha ancora il barattolo di colla. Attaccato.','Ernesto spegne la luce. Poi cerca l\'uscita per venti minuti.']; return `${testa}${scena('fine')}${par(R)}<div class="fila"><button class="b p" data-a="stoRic">Ricomincia, e cambia strada</button><button class="b" data-a="casa">Torna all'inizio</button></div></section>`; }
+  let sc=n.sc, h; if(s.f==='t'){ h=par(n.t)+(n.q?htmlS(x):n.b?`<div class="opz lun">${n.b.map((b,i)=>`<button class="b" data-a="biv" data-v="${i}">${esc(b[0])}</button>`).join('')}</div>`:stoAv()); }
+  else if(s.f==='biv'){ const b=n.b[s.b]; sc=b[1](s.fl); h=par(b[2](s.fl))+stoAv(); }
+  else { const o={w:n.q[1]}, giusta=`<div class="fatto"><div class="et noread">Sul biglietto c'è scritto</div><div class="par"><div><div class="grande">${trovaO(o.w)}</div></div>${spk(n.q[0].replace('___',o.w))}</div></div>`;
+    if(s.f==='ok'){ sc=n.ok[0]; h=par(n.ok[1])+giusta+stoAv(); } else if(s.f==='rim'){ sc=n.ok[0]; h=par([n.ko[3]])+giusta+stoAv(); }
+    else { sc=SCENE[n.ko[0]]?n.ko[0]:'sala'; h=par(n.ko[1])+`<div class="msg">${esc(n.ko[2])}</div>${x.vedi?`<div class="grande">${trovaO(x.w)}</div>`:''}`+htmlS(x); } }
+  return `${testa}${scena(sc)}${h}</section>`; }
+const stoAv=()=>'<div class="fila"><button class="b p largo" id="avanti" data-a="stoAv">Avanti</button></div>';
+/* ======================= CASA, PROGRESSI, CODICI, IMPOSTAZIONI ======================= */
+function vCasa(){ const v=Object.keys(A.m).length, inC=A.tn&&!A.tn.fine; return `<section class="foglio turno">${scena('home')}<div class="in"><h1>Il turno di oggi</h1><p>Ernesto scrive gli ordini. Una lettera sbagliata cambia tutto. Dieci parole e un messaggio da capire o da rimettere in ordine.</p>${A.comp&&!compFatti(A.comp)?`<p><b>Ci sono compiti:</b> ${A.comp.g.map(g=>esc(LEZ[g].t)).join(', ')}.</p>`:''}<div class="fila"><button class="b p" data-a="turno">${inC?'Riprendi il turno':'Comincia il turno'}</button>${A.gg[oggi()]?`<span class="mini">Oggi hai già fatto ${A.gg[oggi()]===1?'un turno':A.gg[oggi()]+' turni'}.</span>`:''}</div></div></section>
+  <div class="voci"><button class="foglio voce" data-a="lezione"><h2>Lezione</h2><p>Le doppie in otto gradini. In due o da soli.</p></button><button class="foglio voce" data-a="storia"><h2>${esc(STORIA.t)}</h2><p>Una storia a bivi. Ernesto spedisce quello che scrivi tu.</p></button></div>
+  <section class="foglio"><p>Chi lavora adesso: <b>${esc(D.cur)}</b></p><div class="fila"><button class="b" data-a="vai" data-v="chi">Cambia</button><button class="b" data-a="vai" data-v="cod">Ho un codice</button><button class="b" data-a="vai" data-v="prog">Progressi e diario</button></div></section>
+  <p class="pie">${NOTA} I dati restano in questo browser. Prototipo: per ora c'è solo l'argomento "doppie".</p>`; }
+function vChi(){ return `${torna()}<section class="foglio"><h1>Chi lavora adesso?</h1><p>Usa un soprannome. Mai nome e cognome.</p><div class="opz">${Object.keys(D.al).map(n=>`<button class="b ${n===D.cur?'on':''}" data-a="cambia" data-v="${esc(n)}">${esc(n)}</button>`).join('')}</div><h3 style="margin-top:18px">Nuovo soprannome</h3><div class="fila"><input class="inp" id="nuovo" maxlength="20" autocomplete="off" aria-label="Nuovo soprannome"><button class="b p" data-a="nuovoAl">Aggiungi</button></div><div aria-live="polite">${UI.msg?`<div class="msg">${esc(UI.msg)}</div>`:''}</div>${Object.keys(D.al).length>1?`<p style="margin-top:20px"><button class="b l" data-a="elimina">${UI.eli?`Sì, elimina ${esc(D.cur)} e tutti i suoi progressi`:`Elimina ${esc(D.cur)}`}</button></p>`:''}</section>`; }
+function vProg(){ const v=Object.values(A.m).length, gg=Object.keys(A.gg).length; return `${torna()}<section class="foglio"><h1>Progressi di ${esc(D.cur)}</h1><p>Parole incontrate: ${v} su ${W.length}. Turni: ${A.tu}. Giorni di lavoro: ${gg}.</p><div class="tavola"><table><tr><th>Gradino</th><th>Livello</th><th>Al primo colpo</th><th>Parole viste</th></tr>${LEZ.map((l,g)=>{ const s=A.g[g]; return `<tr><td>${g+1}. ${esc(l.t)}</td><td>${s?LIV[livello(g)-1]:'nuovo'}</td><td>${s?`${s.o} su ${s.t}`:''}</td><td>${W.filter(o=>o.g===g&&A.m[o.i]).length} su 50</td></tr>`; }).join('')}</table></div><p class="mini">Il livello non scende mai. Per salire servono 8 parole giuste in due giorni diversi, poi 20 in quattro giorni.</p></section>
+  ${A.comp?htmlComp():''}<section class="foglio"><h2>Diario</h2>${A.di.length?[...A.di].reverse().map(d=>`<div style="border-top:1px solid var(--riga);padding:10px 0"><b>${data(d.d)}</b><p>${esc(d.t)}</p>${d.n?`<p>Nota: ${esc(d.n)}</p>`:''}</div>`).join(''):'<p>Ancora vuoto. Si riempie quando si chiude una lezione o arriva un codice di ritorno.</p>'}</section>
+  <section class="foglio"><h2>Spostare tutto su un altro dispositivo</h2><p>Copia il codice. Poi, sull'altro dispositivo, apri "Ho un codice" e incollalo. Questo codice contiene il soprannome e il diario: mandalo solo a te o a chi ti segue.</p>${UI.pc?`<textarea class="cod" id="cprog" readonly rows="4">${codProgressi()}</textarea><div class="fila"><button class="b p" data-a="copia" data-v="cprog">Copia il codice</button></div>`:'<div class="fila"><button class="b" data-a="mostraP">Mostra il codice</button></div>'}</section>`; }
+function vCod(){ const c=UI.imp; return `${torna()}<section class="foglio"><h1>Ho un codice</h1><textarea class="cod" id="cin" rows="3" aria-label="Codice" placeholder="Incolla qui il codice" autocapitalize="off" spellcheck="false">${esc(UI.cin||'')}</textarea><div class="fila"><button class="b p" data-a="usa">Usa il codice</button></div><div aria-live="polite">${UI.msg?`<div class="msg">${esc(UI.msg)}</div>`:''}${c?`<div class="msg"><b>Progressi di ${esc(c.n)}</b><p>${D.al[c.n]?`Qui c'è già "${esc(c.n)}". I suoi dati di adesso saranno sostituiti.`:'Saranno aggiunti a questo dispositivo.'}</p><div class="fila"><button class="b p" data-a="impOk">${D.al[c.n]?'Sostituisci':'Aggiungi'}</button><button class="b" data-a="impNo">Lascia stare</button></div></div>`:''}</div></section>
+  <section class="foglio"><h2>I tre codici</h2><h3>Compiti</h3><p>Comincia con DOP-C. Lo crea chi insegna. Il ragazzo lo incolla qui.</p><h3>Ritorno</h3><p>Comincia con DOP-R. Compare a compiti finiti. Chi insegna sceglie prima il soprannome giusto, poi lo incolla qui: finisce nel diario. Non contiene nomi.</p><h3>Progressi</h3><p>Comincia con PIP1. Sposta tutto su un altro dispositivo.</p></section>`; }
+function vSett(){ const s=A.set, gr=(t,k,op)=>`<fieldset><legend>${t}</legend><div class="tab">${op.map(([v,l])=>`<button class="b ${String(s[k])===String(v)?'on':''}" data-a="set" data-v="${k}.${v}" aria-pressed="${String(s[k])===String(v)}">${l}</button>`).join('')}</div></fieldset>`;
+  return `${torna()}<section class="foglio"><h1>Come leggo meglio</h1><p>Provane più di uno. Il carattere giusto è quello con cui ti stanchi meno.</p><div class="cor n"><div class="txt">Ernesto porta sette piatti, un cappello e la zuppa di un altro.</div></div><div class="sett">${gr('Carattere','ff',[[0,'Verdana'],[1,'Arial'],[2,'Trebuchet'],[3,'Georgia'],[4,'Comic Sans']])}${gr('Grandezza','fs',[[0,'Piccola'],[1,'Media'],[2,'Grande'],[3,'Più grande'],[4,'Enorme']])}${gr('Spazio tra lettere e parole','sp',[[0,'Normale'],[1,'Un po\' di più'],[2,'Largo'],[3,'Molto largo']])}${gr('Sfondo','sf',[['chiaro','Chiaro'],['crema','Crema'],['grigio','Grigio'],['azzurro','Azzurro'],['scuro','Scuro']])}${gr('Velocità della voce','vel',[[0,'Lenta'],[1,'Normale'],[2,'Veloce']])}</div><p class="mini">Se un carattere non è installato sul dispositivo, ne compare uno simile.</p></section>
+  <section class="foglio"><h2>La voce</h2>${haVoce()?`<p>Trovate ${VOCI.length===1?'una voce italiana':VOCI.length+' voci italiane'}.</p><div class="fila"><select class="b" id="voce" aria-label="Voce">${VOCI.map(v=>`<option value="${esc(v.voiceURI)}" ${v.voiceURI===s.voce?'selected':''}>${esc(v.name)}</option>`).join('')}</select><button class="b" data-a="provaV">Prova: pala, palla</button></div><p class="mini">Se "pala" e "palla" suonano uguali, prova un'altra voce o fai dettare chi insegna.</p>`:`<p>Non ho trovato una voce italiana.</p><h3>Telefono o tablet Android</h3><p>Impostazioni, cerca "sintesi vocale", poi scarica l'italiano.</p><h3>iPhone o iPad</h3><p>Impostazioni, Accessibilità, Contenuto letto, Voci, Italiano.</p><h3>Computer</h3><p>Aggiungi l'italiano tra le lingue e le voci del sistema. Poi chiudi e riapri il browser.</p>`}</section>`; }
+const VISTE={casa:vCasa,turno:vTurno,lezione:vLezione,storia:vStoria,chi:vChi,prog:vProg,cod:vCod,sett:vSett};
+/* ======================= AZIONI ======================= */
+const ridis=()=>{ salva(); disegna(1); }, fuoco=()=>{ const e=$('avanti')||$('inp'); if(e) e.focus({preventScroll:!!$('inp')}); };
+function dettaAuto(){ const x=curX(); if(x&&x.t==='w'&&!x.fin&&haVoce()&&(x.m===3||x.m===2)&&!leggoIo()) parla([W[x.i].f,W[x.i].w]); }
+function verOra(){ const x=curX(); if(!x||x.fin) return; zitto(); verifica(x); const w=x.fin?x.t==='w'?W[x.i].w:x.t==='e'?ERNP[x.g][x.k].si:'':''; ridis(); fuoco(); if(w) parla(w); }
+const AZ={
+ casa:()=>vai('casa'), vai:v=>vai(v), turno:()=>{ apriTurno(); dettaAuto(); }, storia:()=>apriStoria(), lezione:()=>{ vai('lezione'); if(!A.lez||A.lez.fine) UI.scegli=1; disegna(); },
+ dici:v=>parla(DET[v]), piano:()=>{ const x=curX(); if(x) parla(W[x.i].w,1); }, schermo:leggiSchermo,
+ opz:v=>{ curX().pk=[v]; curX().msg=''; ridis(); }, slot:v=>{ const [i,k]=v.split('.'); curX().pk[+i]=+k; curX().msg=''; ridis(); }, cap:v=>{ curX().pk=+v; curX().msg=''; ridis(); },
+ metti:v=>{ curX().pk.push(+v); curX().msg=''; ridis(); }, togli:v=>{ curX().pk.splice(+v,1); ridis(); },
+ tocca:v=>{ const x=curX(); if(v==='1'){ x.st=1; x.msg=''; } else { x.n++; if(x.n>=3){ x.st=1; x.msg='Era qui. Adesso scrivila giusta.'; } else x.msg='Quella va bene. Rileggi e pensa a che cosa è successo.'; } ridis(); fuoco(); },
+ ver:verOra, copri:()=>{ const x=curX(); x.cop=x.cop?0:1; x.msg=''; ridis(); fuoco(); }, passo:()=>{ const x=curX(); x.p=1; ridis(); },
+ avanti:()=>{ zitto(); if(vista_==='turno'){ const t=A.tn; t.i++; if(t.i>=t.X.length){ t.fine=1; A.tu++; A.gg[oggi()]=(A.gg[oggi()]||0)+1; if(A.comp) A.comp.tu++; } }
+   else { const z=A.lez, x=z.X[z.i]; if(z.f>1){ z.tot++; if(x.ok) z.ok++; else if(x.t==='w') z.sb.push(W[x.i].w); } if(z.f===0&&z.i===z.X.length-1) sondaFine(z); else if(z.i>=z.X.length-1){ z.fine=1; if(z.f===3){ const s=A.g[z.g]; z.pre=s&&s.u; if(s) s.u=z.X.filter(q=>q.ok).length; } } else z.i++; }
+   salva(); disegna(); scrollTo(0,0); const e=$('inp'); if(e&&matchMedia('(pointer:fine)').matches) e.focus({preventScroll:true}); dettaAuto(); },
+ grad:v=>{ UI.scegli=0; if(!A.lez) lezNuova(+v); A.lez.g=+v; A.lez.m=livello(+v); faseVai(1); disegna(); scrollTo(0,0); }, sonda:()=>{ UI.scegli=0; if(!A.lez) lezNuova(A.att); faseVai(0); disegna(); scrollTo(0,0); dettaAuto(); }, scegliG:()=>{ UI.scegli=1; disegna(); scrollTo(0,0); }, riprendi:()=>{ UI.scegli=0; disegna(); },
+ fase:v=>{ zitto(); faseVai(+v); disegna(); scrollTo(0,0); dettaAuto(); }, carta:v=>{ A.lez.k=Math.max(0,Math.min(2,A.lez.k+ +v)); ridis(); }, pp:v=>{ UI.pp=+v; disegna(); parla(v==='2'?'palla':'pala'); },
+ parv:v=>{ const n=A.lez.voce; if(n.ok) return; if(n.no[v]) delete n.no[v]; else n.no[v]=1; ridis(); }, voceOk:()=>{ const z=A.lez, v=z.voce, tot=v.fr.join(' ').split(' ').length; v.ok=1; z.al.push(`${tot-Object.keys(v.no).length} parole lette bene su ${tot}`); ridis(); },
+ diff:v=>{ A.lez.m=+v; if(A.lez.f===3) faseVai(3); ridis(); }, io:(v,e)=>{ A.lez.io=e.checked?1:0; ridis(); }, solu:()=>{ const x=curX(); x.n=Math.max(1,x.n); chiudi(x,1); ridis(); }, salta:()=>{ const z=A.lez; if(z.i<z.X.length-1) z.X.splice(z.i,1); else if(z.X.length>1&&z.f){ z.X.pop(); z.i--; z.fine=1; } ridis(); },
+ creaC:()=>{ const gs=[...document.querySelectorAll('.cg:checked')].map(e=>+e.value); $('cc').innerHTML=gs.length?`<textarea class="cod" id="ccod" readonly rows="1">${codCompiti(gs,$('cd').value)}</textarea><div class="fila"><button class="b" data-a="copia" data-v="ccod">Copia il codice</button></div>`:'<div class="msg">Scegli almeno un gradino.</div>'; },
+ stampa:v=>stampa(v), chiudiLez:()=>{ const z=A.lez; const t=[`Gradini: ${z.gs.map(g=>`${g+1}. ${LEZ[g].t}`).join(', ')}.`,z.tot?`Esercizi al primo colpo: ${z.ok} su ${z.tot}.`:'',z.sb.length?`Da rivedere: ${[...new Set(z.sb)].slice(0,15).join(', ')}.`:'',z.al.length?`Ad alta voce: ${z.al.join('; ')}.`:''].filter(Boolean).join(' '); A.di.push({d:oggi(),k:'L',t,n:st(z.nota,500)}); A.lez=null; salva(); vai('prog'); },
+ biv:v=>{ A.st.b=+v; A.st.f='biv'; ridis(); scrollTo(0,0); }, sto:v=>{ storiaRisposta(v===A.st.x.w); ridis(); scrollTo(0,0); }, stoAv:()=>{ const s=A.st; s.n++; s.f='t'; s.x=null; if(STORIA.nodi[s.n].fine) A.stf++; stoNodo(); disegna(); scrollTo(0,0); }, stoRic:()=>{ A.st=null; apriStoria(); },
+ cambia:v=>{ if(D.al[v]){ D.cur=v; A=D.al[v]; salva(); vai('casa'); } }, nuovoAl:()=>{ const n=nomeOk($('nuovo').value); if(!n) UI.msg='Scrivi un soprannome.'; else if(D.al[n]) UI.msg='Questo soprannome c\'è già.'; else { D.al[n]=nuovoAl(); D.al[n].set={...A.set}; if(D.cur==='Io'&&!Object.keys(A.m).length&&!A.di.length&&!A.comp) delete D.al.Io; D.cur=n; A=D.al[n]; salva(); return vai('casa'); } disegna(); },
+ elimina:()=>{ if(!UI.eli){ UI.eli=1; return disegna(); } delete D.al[D.cur]; D.cur=Object.keys(D.al)[0]; A=D.al[D.cur]; salva(); vai('chi'); },
+ mostraP:()=>{ UI.pc=1; disegna(); }, usa:()=>{ UI.cin=$('cin').value; UI.imp=null; UI.msg=usaCodice(UI.cin); disegna(); }, impNo:()=>{ UI={}; disegna(); }, impOk:()=>{ const c=UI.imp; D.al[c.n]=c.a; if(D.cur==='Io'&&c.n!=='Io'&&!Object.keys(A.m).length&&!A.di.length&&!A.comp) delete D.al.Io; D.cur=c.n; A=c.a; salva(); vai('casa'); },
+ togliComp:()=>{ A.comp=null; ridis(); }, copia:(v,e)=>{ const t=$(v); t.focus(); t.select(); const ok=()=>e.textContent='Copiato', ko=()=>e.textContent='Selezionato: ora copialo'; if(navigator.clipboard) navigator.clipboard.writeText(t.value).then(ok,ko); else ko(); },
+ set:v=>{ const i=v.indexOf('.'), k=v.slice(0,i), z=v.slice(i+1); A.set[k]=k==='sf'?z:+z; ridis(); }, provaV:()=>parla(['pala','palla','pala','palla'])
+};
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-a]'); if(b&&AZ[b.dataset.a]) AZ[b.dataset.a](b.dataset.v,b); });
+document.addEventListener('input',e=>{ const k=e.target.dataset.i; if(k==='txt'){ const x=curX(); if(x) x.txt=e.target.value; } else if(k==='nota'&&A.lez){ A.lez.nota=e.target.value; salva(); } });
+document.addEventListener('change',e=>{ if(e.target.id==='voce'){ A.set.voce=e.target.value; salva(); parla('Buongiorno, il tavolo è pronto.'); } });
+document.addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.isComposing){ if(e.target.id==='inp'){ e.preventDefault(); verOra(); } else if(e.target.id==='nuovo'){ e.preventDefault(); AZ.nuovoAl(); } } });
+document.addEventListener('toggle',e=>{ if(e.target.id==='com') UI.com=e.target.open; },true);
+window.addEventListener('pagehide',()=>{ zitto(); salva(); });
+carica(); disegna(); if(TTS){ voci(); speechSynthesis.addEventListener?.('voiceschanged',voci); setTimeout(()=>{ voci(); if(!voceNota){ voceNota=true; disegna(1); } },1800); } else { voceNota=true; disegna(1); }
+</script></body></html>
