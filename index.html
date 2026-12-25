@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Parole in Pratica</title><meta name="description" content="Allenamento alle parole per ragazzi delle medie e delle superiori. Prototipo: le doppie.">
+<title>Parole in Pratica</title><meta name="description" content="Allenamento alle parole per ragazzi delle medie e delle superiori. Prototipo: doppie e frasi.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d5a45'/%3E%3Ctext x='16' y='23' font-size='20' font-family='Verdana' font-weight='700' text-anchor='middle' fill='%23f5c62f'%3Ell%3C/text%3E%3C/svg%3E">
 <style>
 :root{--bg:#e6ebe8;--carta:#fdfefd;--ink:#15211c;--sec:#4a5a53;--riga:#c3cec8;--ver:#0d5a45;--vert:#fff;--soft:#dbe8e2;--gia:#f5c62f;--giat:#15211c;--av:#8a4b0b;--fs:19px;--ls:0em;--ws:0em;--lh:1.6;--ff:Verdana,"DejaVu Sans",sans-serif}
@@ -34,6 +34,9 @@ body{overflow-wrap:break-word}.b,.parole button,.grad .b span,.grad .b small,h1,
 .sp{display:inline-grid;place-items:center;width:44px;height:44px;flex:none;border-radius:50%;border:1.5px solid var(--riga);background:var(--carta);cursor:pointer;vertical-align:middle}
 .sp:hover{border-color:var(--ver)}.sp svg{width:22px;height:22px;fill:var(--ver)}
 .par{display:flex;gap:12px;align-items:flex-start}.par>div{flex:1;min-width:0}
+.par.capo{flex-wrap:wrap}.par.capo>div{flex:1 1 11em}
+select{max-width:100%;min-width:0}label.b,.fila>label{max-width:100%}
+.fila>.par{max-width:100%}.fila>.par>span{min-width:0;overflow-wrap:anywhere}
 /* casa */
 .turno{padding:0;overflow:hidden}.turno .scena{border-radius:0}.turno .in{padding:clamp(16px,3.5vw,28px)}
 .voci{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
@@ -75,6 +78,7 @@ mark{background:var(--gia);color:var(--giat);border-radius:2px;padding:0 .06em;t
 .parole{display:flex;flex-wrap:wrap;gap:6px;font-size:1.150em}
 .parole button{border:1px solid transparent;border-bottom-color:var(--riga);background:none;padding:8px 6px;min-height:46px;cursor:pointer;border-radius:4px}
 .parole button:hover{background:var(--soft)}.parole button.on{border:2px solid var(--av);background:var(--soft)}
+.parole.pz button{border:1.500px dashed currentColor;padding:8px 12px}.inp.frase{max-width:100%;font-size:1.100em}.contr{list-style:none;padding:0;margin:.500em 0 1em}.contr li{padding:6px 0;border-bottom:1px solid var(--riga)}.contr b{margin-right:.500em}.guida{margin:.500em 0;padding-left:1.500em}.parole button:disabled{cursor:default;color:inherit}
 .pezzi .b{border-style:dashed}.riga{min-height:64px;border-bottom:3px solid var(--sec);padding:6px 0;display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .tab{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .grad{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:8px;margin:8px 0 16px}
@@ -618,7 +622,7 @@ const ARRIVI=['Ernesto porge il biglietto. Una lettera è caduta nel sugo.','Il 
 const GAG=['Ernesto annuisce. Il vassoio annuisce di più.','Ordine giusto. Ernesto fa un passo indietro e scende in cantina.','Il cliente applaude. Ernesto si inchina e resta incastrato.','Tutto bene. Ernesto chiude il blocco, con dentro la cravatta.','Servito! Il piatto arriva al tavolo. Ernesto arriva poco dopo.','Perfetto. Ernesto si appoggia al muro. Era una tenda.','Ernesto sistema la tovaglia. Il resto si sistema da solo, per terra.','Il cliente è contento. La pianta che ha ricevuto l\'acqua anche.','Ernesto alza il coperchio. Sotto c\'è un altro coperchio.','Ottimo. Ernesto esce di scena dalla porta girevole. Tre volte.','Il cuoco suona il campanello. Il campanello risponde.','Ernesto spazza via le briciole, e una forchetta, e il conto.'];
 const OGG=['Una pala da neve. Avevano chiesto una palla.','Una parrucca grigia, consegnata al posto di un cappello.','Una maglietta polo, leggermente arrosto.','Dodici metri di festone alla cola.','Una sedia pieghevole che non si è più aperta.','Un cartello: "Cartello in arrivo".','Il coperchio di una pentola mai vista.','Un ombrello usato come vassoio. O viceversa.','Una scarpa sinistra, numero 45, lucidissima.','La chiave di una porta che si tira.','Un pesce di ceramica, molto offeso.','Un campanello che suona quando vuole.','Mezzo pianoforte. L\'altra metà è al piano di sopra.','Una cravatta con dentro ancora il blocco degli ordini.','Tre candeline e un estintore.','Un orologio a cucù. Il cucù è in ferie.','Una valigia piena di altre valigie.','Una mappa del corridoio.','Il numero 98 della sala d\'attesa.','Un tappeto tagliato come un prato.'];
 /* ======================= STORIA: LA FESTA ======================= */
-const STORIA={t:'La festa del signor Bruno',nodi:[
+const STORIA={t:'La festa del signor Bruno',d:'Ernesto ordina tutto per iscritto. Una doppia sbagliata, e arriva altro.',nodi:[
  {sc:'sala',t:['Il signor Bruno compie sessant\'anni.','La festa è alla trattoria. Ci saranno trenta persone e otto bambini.','Ernesto deve scrivere tutto. Ernesto non parla: scrive soltanto.']},
  {sc:'sala',t:['Primo biglietto: i giochi per i bambini.','Ernesto si ferma con la penna in aria. Decidi tu.'],q:['Ci servono dodici ___ per giocare in cortile.','palle','pale'],
   ok:['palle',['Arrivano dodici palle colorate.','Ernesto le porta tutte insieme. Per quattro passi.']],
@@ -638,6 +642,370 @@ const STORIA={t:'La festa del signor Bruno',nodi:[
   ok:['fine',['Tutti applaudono. Anche il signor Bruno, che ha scritto metà del discorso con gli occhi.']],
   ko:['fine',['Il signor Bruno si ferma a metà e guarda il foglio.','Gli invitati aspettano. Una candelina si spegne da sola.'],'Sopra più tutto. Riprova: la frase ti aspetta.','Applauso lunghissimo. Nessuno ha notato la pausa.','pausa']},
  {sc:'fine',fine:1}
+]};
+/* ======================= ARCHIVIO DELLE FRASI =======================
+   Una riga = un esercizio controllato. La risposta giusta e' sempre la prima.
+   o|contesto|pezzi~in~ordine|pezzo di troppo
+   k|contesto|frase con ___|giusta/sbagliata/sbagliata
+   q|contesto|testo|domanda|giusta/sbagliata/sbagliata
+   p|contesto|testo: il ragazzo rimette i punti        v|contesto|testo: il ragazzo rimette le virgole      (^ = nome proprio)  */
+const ARCHF = [
+`q|c|Il cane ha rincorso il postino.|Chi scappava?|Il postino/Il cane/Tutti e due
+q|c|Il postino è stato rincorso dal cane.|Chi correva dietro a qualcuno?|Il cane/Il postino/Non si sa
+q|c|Marta ha prestato la bici a Luca.|Adesso chi ha la bici?|Luca/Marta/Nessuno
+q|c|Luca usa la bici che gli ha prestato Marta.|Di chi è la bici?|Di Marta/Di Luca/Di tutti e due
+q|n|Il cuoco ha chiesto a Ernesto di chiudere la porta.|Chi deve chiudere la porta?|Ernesto/Il cuoco/Un cliente
+q|n|Il cuoco ha promesso a Ernesto di chiudere la porta.|Chi deve chiudere la porta?|Il cuoco/Ernesto/Un cliente
+q|e|La riunione è stata spostata dal direttore.|Chi ha cambiato la data?|Il direttore/La riunione/Non si sa
+q|c|Sara aspetta Omar davanti al cinema.|Chi è già arrivato?|Sara/Omar/Tutti e due
+q|c|Omar si fa aspettare da Sara.|Chi è in ritardo?|Omar/Sara/Nessuno
+q|s|I biglietti vengono controllati dal personale.|Chi controlla?|Il personale/I passeggeri/I biglietti
+q|a|Cerco qualcuno che tenga il mio gatto ad agosto.|Chi ha scritto l'annuncio?|Il padrone del gatto/Uno che cerca un gatto/Uno che regala un gatto
+q|c|Giulia si è fatta tagliare i capelli da mia sorella.|Chi ha i capelli più corti?|Giulia/Mia sorella/Tutte e due
+q|c|Il papà di Nico ha telefonato alla prof.|Chi ha telefonato?|Il papà/Nico/La prof
+q|e|Il pacco le sarà consegnato dal portiere.|Chi porta il pacco?|Il portiere/Il cliente/Il corriere
+q|n|Alla signora ha risposto il cuoco.|Chi ha parlato?|Il cuoco/La signora/Ernesto
+q|m|La torta l'ha ordinata il tavolo nove.|Chi vuole la torta?|Il tavolo nove/Il cuoco/Nessuno
+q|c|Ha vinto la squadra che ha battuto la nostra.|Chi ha perso?|La nostra squadra/L'altra squadra/Nessuno
+q|c|Prima di uscire, Anna ha salutato il nonno.|Chi è uscito?|Anna/Il nonno/Tutti e due
+q|s|I cani devono essere tenuti dai padroni.|Chi deve tenere il guinzaglio?|I padroni/I cani/Il custode
+q|c|Leo dice che Tom ha perso le chiavi.|Chi ha perso le chiavi?|Tom/Leo/Tutti e due
+q|c|Leo, dice Tom, ha perso le chiavi.|Chi ha perso le chiavi?|Leo/Tom/Tutti e due
+q|n|A Ernesto il vassoio lo ha tolto un cliente.|Chi ha il vassoio adesso?|Un cliente/Ernesto/Il cuoco
+q|f|Il modulo va firmato da un genitore.|Chi firma?|Un genitore/Il ragazzo/La scuola
+q|c|Se non fosse stato per Ada, avremmo perso il treno.|Chi ha aiutato gli altri?|Ada/Il treno/Nessuno
+k|c|Quando piove, ___ prende sempre l'autobus.|mia zia/mie zie/i miei zii
+k|n|Stamattina ___ hanno lasciato la mancia.|due clienti/un cliente/nessuno
+k|c|___ arriviamo tra dieci minuti.|Noi/Loro/Io
+k|c|Ieri ___ ha rotto la finestra con il pallone.|mio fratello/i miei fratelli/noi
+k|s|___ sono pregati di fare silenzio.|I visitatori/Il visitatore/La visita
+k|c|___ hai lasciato la luce accesa?|Tu/Lui/Voi`,
+`o|c|Mio cugino~ha comprato~un motorino~di seconda mano.|domani
+o|c|La nonna~prepara~le lasagne~ogni domenica.|preparano
+o|s|I cani~possono entrare~solo~con il guinzaglio.|il gatto
+o|m|Il pane~e il coperto~sono compresi~nel prezzo.|compreso
+o|n|Il cuoco~ha nascosto~le forbici~nel frigorifero.|hanno
+o|c|Ieri~ho aspettato~l'autobus~per mezz'ora.|domani
+o|e|Le confermo~l'appuntamento~di venerdì~alle dieci.|confermare
+o|a|Regalo~due gattini~di tre mesi~molto vivaci.|vivace
+o|c|Il telefono~ha squillato~durante~il film.|squillare
+o|n|Ernesto~ha servito~la zuppa~con la forchetta.|servire
+o|c|Mia madre~lavora~in un negozio~di scarpe.|lavorano
+o|s|Il museo~resta chiuso~il lunedì~e il martedì.|chiudere
+o|c|Abbiamo mangiato~una pizza~grande~in riva al mare.|mangia
+o|e|Vorrei~cambiare~la data~della visita.|cambiato
+o|f|Il sottoscritto~dichiara~di avere~quindici anni.|dichiarare
+o|c|Nessuno~ha trovato~le chiavi~del garage.|nessuna
+o|c|I miei amici~giocano~a pallone~dietro la scuola.|gioca
+o|a|Il negozio~cerca~un ragazzo~per le consegne.|cercano
+o|n|Il vassoio~è caduto~sul piede~del cuoco.|cadere
+o|c|Stasera la mia squadra~gioca~contro~la prima.|giocato
+o|s|Il bagno~è riservato~ai clienti~del bar.|riservati
+o|c|Mio nonno~racconta~sempre~la stessa barzelletta.|raccontano
+o|c|La batteria~del mio telefono~dura~pochissimo.|durano
+o|e|Il suo ordine~è stato spedito~questa mattina~da Bologna.|spedire
+o|c|Tutti~hanno riso~tranne~il professore.|ridere
+o|m|Il gelato~al pistacchio~è finito~da un'ora.|finiti
+o|n|Un cliente~ha dimenticato~la dentiera~nel bicchiere.|dimenticare
+o|c|Il treno~per Napoli~parte~dal binario sei.|partono
+o|c|Il mio vicino~suona~la tromba~alle sette di mattina.|suonare
+o|a|Cerchiamo~una casa~con giardino~vicino al centro.|vicina`,
+`p|c|Ho perso l'autobus. Arrivo tra venti minuti.
+p|c|Il film era noioso. Mi sono addormentato dopo mezz'ora.
+p|n|La zuppa è fredda. Il cliente è caldo.
+p|c|Non trovo le chiavi. Ho guardato dappertutto.
+p|e|Buongiorno. Vorrei sapere il prezzo della stanza.
+p|s|Il bagno è guasto. Usare quello al primo piano.
+p|c|Mio fratello è partito ieri. Torna tra una settimana.
+p|a|Vendo un divano blu. È in ottime condizioni.
+p|c|Ha smesso di piovere. Possiamo uscire.
+p|n|Il pesce è scappato. La finestra era aperta.
+p|c|Domani c'è la verifica. Io non ho aperto il libro.
+p|m|La cucina chiude alle dieci. Dopo serviamo solo panini.
+p|c|Sono arrivato presto. Non c'era nessuno. Ho aspettato sulle scale.
+p|e|Ho ricevuto il pacco. La scatola era rotta. Vorrei un rimborso.
+p|c|Il cane ha mangiato la torta. Era per la festa. Adesso dorme.
+p|s|Il parco chiude alle otto. I cani vanno tenuti al guinzaglio.
+p|c|Abbiamo vinto due a uno. Ha segnato Omar. Io ero in panchina.
+p|n|Il tavolo balla. Metteteci sotto un tovagliolo. Non quello del cliente.
+p|c|Mi sono svegliato tardi. Il telefono era spento. Nessuno mi ha chiamato.
+p|a|Affitto una stanza. Il bagno è in comune. Il prezzo è di trecento euro.
+q|c||Quale frase è finita, e può stare da sola?|Quando arrivo ti chiamo./Quando arrivo a casa./Perché quando arrivo.
+q|c||Quale frase è finita, e può stare da sola?|Il ragazzo con lo zaino corre./Il ragazzo con lo zaino rosso./Il ragazzo che corre con lo zaino.
+q|n||Quale frase è finita, e può stare da sola?|La porta che cigola è questa./La porta che cigola sempre./La porta della cucina che cigola.
+q|e||Quale frase è finita, e può stare da sola?|Le scrivo per avere un'informazione./Per avere un'informazione da voi./Scrivendo per avere un'informazione.
+q|c||Quale frase è finita, e può stare da sola?|Anche se piove, usciamo./Anche se piove molto forte./Anche se uscendo con la pioggia.
+q|s||Quale frase è finita, e può stare da sola?|Chi entra deve chiudere la porta./Chi entra dalla porta./Per chi entra dalla porta.
+q|c||Quale frase è a metà, e aspetta qualcosa?|Siccome ero stanco./Ero molto stanco./Ieri ero stanco.
+q|c||Quale frase è a metà, e aspetta qualcosa?|Il film che abbiamo visto ieri./Abbiamo visto un film ieri./Il film di ieri era bello.
+q|n||Quale frase è a metà, e aspetta qualcosa?|Dopo aver lavato i piatti./Ho lavato i piatti./I piatti sono lavati.
+q|c||Quale frase è a metà, e aspetta qualcosa?|Se mi avessi avvisato prima./Mi hai avvisato tardi./Potevi avvisarmi prima.`,
+`k|c|Non vengo a calcio ___ ho la caviglia gonfia.|perché/quindi/anche se
+k|c|Ho la caviglia gonfia, ___ non vengo a calcio.|quindi/perché/anche se
+k|c|Ho la caviglia gonfia, ___ vengo lo stesso.|ma/quindi/perché
+k|c|___ ho la caviglia gonfia, vengo lo stesso.|Anche se/Siccome/Quindi
+k|c|___ avevo fame, ho mangiato un panino.|Siccome/Anche se/Quindi
+k|c|Ti chiamo ___ arrivo alla stazione.|quando/anche se/quindi
+k|s|___ la luce è rossa, non entrare.|Se/Quindi/Anche se
+k|n|Il cuoco cantava ___ la cucina si allagava.|mentre/quindi/se
+k|c|Chiudi la finestra, ___ entra il gatto.|altrimenti/quindi/mentre
+k|c|Ho studiato tanto, ___ la verifica è andata male.|però/quindi/siccome
+k|c|Ho studiato tanto, ___ la verifica è andata bene.|quindi/però/anche se
+k|e|Le scrivo ___ chiedere un'informazione.|per/perché/quando
+k|c|Prima mangiamo, ___ andiamo al cinema.|poi/perché/anche se
+k|c|Lava le mani ___ di mangiare.|prima/dopo/mentre
+k|n|Ernesto è scivolato ___ il pavimento era bagnato.|perché/quindi/anche se
+k|n|Il pavimento era bagnato, ___ Ernesto è scivolato.|quindi/perché/anche se
+k|n|Ernesto è rimasto in piedi ___ il pavimento era bagnato.|anche se/quindi/perché
+k|c|Puoi venire in treno ___ in macchina.|oppure/quindi/perché
+k|c|Non mangio la torta ___ sono allergico alle noci.|perché/però/quindi
+k|e|Il pacco è arrivato rotto, ___ chiedo un rimborso.|perciò/perché/anche se
+k|c|Resto a casa ___ non smette di piovere.|finché/quindi/però
+k|c|___ sei stanco, riposati.|Se/Quindi/Però
+k|s|L'ascensore è guasto, ___ usate le scale.|quindi/perché/mentre
+k|c|Mi piace il mare, ___ non so nuotare.|ma/quindi/siccome
+o|c|Non ho risposto~perché~avevo il telefono~in fondo allo zaino.|quindi
+o|c|Siccome~il treno era in ritardo,~abbiamo giocato~a carte.|ma
+o|c|Anche se~era gennaio,~Leo~portava i pantaloni corti.|perché
+o|n|Mentre~il cliente parlava,~la sua zuppa~diventava fredda.|quindi
+o|e|Se~la giacca non va bene,~può~cambiarla entro un mese.|perché
+o|c|Era tardi,~quindi~abbiamo preso~l'ultimo autobus.|anche se`,
+`k|c|Il ragazzo ___ hai salutato è mio cugino.|che/a cui/dove
+k|c|Il ragazzo ___ hai scritto è mio cugino.|a cui/che/dove
+k|c|La casa ___ abito ha tre piani.|dove/che/a cui
+k|c|La casa ___ abbiamo comprato ha tre piani.|che/dove/a cui
+k|c|L'amica ___ esco ogni sabato si chiama Sara.|con cui/che/dove
+k|c|Il libro ___ ti parlavo è questo.|di cui/che/con cui
+k|c|Il motivo ___ ti chiamo è semplice.|per cui/che/di cui
+k|n|Il cliente ___ ha ordinato il pesce è uscito.|che/a cui/di cui
+k|n|Il cliente ___ ho portato il conto è uscito.|a cui/che/dove
+k|a|Vendo la chitarra ___ suonavo da ragazzo.|che/a cui/dove
+k|s|Il negozio ___ cercate si è trasferito.|che/dove/a cui
+k|c|Il bar ___ ci troviamo sempre è chiuso.|dove/che/di cui
+k|c|È una persona ___ mi fido.|di cui/che/a cui
+k|c|La sedia ___ sei seduto è rotta.|su cui/che/di cui
+k|c|Questa è la canzone ___ ascolto sempre.|che/a cui/dove
+k|e|Il documento ___ mi ha chiesto è in allegato.|che/a cui/dove
+k|c|La prof ___ ha telefonato la mamma è quella di inglese.|a cui/che/dove
+k|c|Il film ___ hai pianto era una commedia.|per cui/che/a cui
+k|n|Il coltello ___ taglio il pane è sparito.|con cui/che/dove
+k|c|La città ___ sono nato è piccola.|dove/che/di cui
+o|c|La bici~che ho trovato~in cantina~è di mio nonno.|a cui
+o|c|Ho incontrato~il ragazzo~che~ti ha aggiustato il telefono.|dove
+o|n|Il piatto~che ha ordinato~il tavolo tre~è caduto.|di cui
+o|c|La signora~a cui~ho lasciato il posto~mi ha ringraziato.|che
+o|e|Le invio~il documento~che~mi ha chiesto.|dove
+o|a|Cerco~il proprietario~del cane~che dorme nel mio giardino.|a cui
+q|c|Ho visto la sorella di Marco, che vive a Roma da sola.|Quale versione è più chiara?|Ho visto la sorella di Marco. Lei vive a Roma da sola./Ho visto la sorella, di Marco che vive a Roma da sola.
+q|c|Il cane che ha morso il ladro è sordo.|Chi è sordo?|Il cane/Il ladro/Tutti e due
+q|n|Il cuoco che ha litigato con il postino ha chiuso la porta.|Chi ha chiuso la porta?|Il cuoco/Il postino/Tutti e due
+q|c|La ragazza che Luca ha invitato suona il basso.|Chi suona?|La ragazza/Luca/Tutti e due`,
+`k|c|I miei amici ___ già partiti.|sono/è/siamo
+k|c|La gente ___ davanti al cancello.|aspetta/aspettano/aspettiamo
+k|c|Tutti ___ la risposta.|sanno/sa/sapete
+k|c|Ognuno ___ il suo zaino.|porta/portano/portiamo
+k|c|Mia sorella e io ___ in bici.|andiamo/vanno/va
+k|c|Tu e Marco ___ sempre in ritardo.|siete/sono/sei
+k|n|Il cuoco e il postino ___ litigato.|hanno/ha/abbiamo
+k|s|Le porte ___ dopo il segnale.|si chiudono/si chiude/si chiudete
+k|c|Nessuno ___ alla mia domanda.|ha risposto/hanno risposto/avete risposto
+k|c|La squadra ___ la partita.|ha vinto/hanno vinto/avete vinto
+k|c|Le scarpe nuove di mio fratello ___ bianche.|sono/è/siete
+k|c|Il colore delle scarpe ___ bello.|è/sono/siamo
+k|e|Le foto che ho mandato non ___ aperte.|si sono/si è/ci siamo
+k|c|Ieri sono arrivato tardi e la prof ___.|si è arrabbiata/si arrabbierà/si arrabbia domani
+k|c|Domani ___ a trovare la nonna.|andremo/siamo andati/andavamo
+k|c|Mentre dormivo, il telefono ___.|è caduto/cadrà/cadrebbe
+k|c|Da piccolo ___ sempre al parco.|andavo/andrò/andrei
+k|c|Se avessi tempo, ___ con te.|verrei/venivo ieri/sono venuto
+k|c|Quando arriverai, ti ___ alla fermata.|aspetterò/ho aspettato/aspettavo
+k|c|Marta è ___ con il treno delle nove.|partita/partito/partiti
+k|c|Le mie cugine sono ___ dalla festa alle due.|tornate/tornati/tornata
+k|c|Ho parlato con Anna e ___ ho detto tutto.|le/gli/lo
+k|c|Ho parlato con Luca e ___ ho detto tutto.|gli/le/la
+k|c|Hai visto Marta? Sì, ___ho vista ieri.|l'/le/gli
+k|e|Gentile signora, ___ scrivo per il colloquio.|le/ti/gli
+k|e|Gentile signore, la ringrazio per ___ risposta.|la sua/la tua/le sue
+k|n|I bicchieri che ha lavato Ernesto ___ sporchi.|sono/è/ha
+k|n|La pila dei piatti ___ tremando.|sta/stanno/stiamo
+k|m|Gli gnocchi al pomodoro ___ finiti.|sono/è/siamo
+k|c|Una delle mie amiche ___ in Spagna.|vive/vivono/viviamo`,
+`v|n|Comprare pane, latte, uova e sapone.
+v|c|Ernesto, porta il conto.
+v|c|Nonna, ho mangiato abbastanza.
+v|c|Se piove, restiamo a casa.
+v|c|Sì, vengo anche io.
+v|c|No, grazie, ho già mangiato.
+v|m|Pizza con funghi, olive, tonno e cipolla.
+v|e|Gentile signora Rossi, le scrivo per il corso.
+v|c|Marta, hai visto i miei occhiali?
+v|c|Quando hai finito, spegni la luce.
+v|c|Ho invitato Sara, Omar, Leo e Nico.
+v|s|In caso di incendio, non usare l'ascensore.
+v|c|È bello, ma costa troppo.
+v|n|Prima lavare i piatti, poi asciugarli.
+q|c|Mangiamo, Ernesto!|A chi parla questa frase?|A Ernesto: è ora di cena/Al cuoco: la cena è Ernesto/A nessuno
+q|c|Mangiamo Ernesto!|Che cosa dice, scritta così?|Che la cena è Ernesto/Che Ernesto ha fame/Che Ernesto cucina
+q|c|No, aspettare!|Che cosa bisogna fare?|Aspettare/Non aspettare/Andare via
+q|c|Non aspettare!|Che cosa bisogna fare?|Andare subito/Aspettare/Restare fermi
+q|n|Il cuoco dice: "Ernesto è in ritardo".|Chi è in ritardo?|Ernesto/Il cuoco/Il cliente
+q|n|Il cuoco, dice Ernesto, è in ritardo.|Chi è in ritardo?|Il cuoco/Ernesto/Il cliente
+q|c|Luca viene?|Che cosa sappiamo?|Che qualcuno lo chiede/Che Luca viene/Che Luca non viene
+q|c|Marco, mio cugino e Leo sono qui. Marco non è mio cugino.|Quante persone ci sono?|Tre/Due/Quattro
+q|s|Chiuso. Per ferie torniamo il 3 settembre.|Che cosa non va in questo cartello?|Il punto è nel posto sbagliato/Manca la data/Manca il verbo
+q|c|Vieni anche tu.|Che segno ci vuole se è una domanda?|Vieni anche tu?/Vieni anche tu./Vieni, anche tu.
+k|c|A che ora comincia il film___|?/./,
+k|c|Che paura mi hai fatto___|!/?/,
+k|n|Ecco che cosa manca___ olio, sale e un cuoco.|:/?/!
+k|c|Ti ho chiesto se vieni___|./?/,
+k|c|Hai visto le mie chiavi___|?/./,
+k|s|Attenzione___ gradino bagnato.|:/?`,
+`q|c||Quale messaggio si capisce al primo colpo?|Ho dimenticato il libro a casa di Marco. Me lo porti tu?/Il libro che a casa di Marco l'ho dimenticato se me lo porti./Dimenticato il libro Marco a casa, portarlo tu.
+q|e||Quale email è scritta meglio?|Buongiorno, vorrei spostare la visita di lunedì. Grazie./Buongiorno la visita che lunedì vorrei che si sposta grazie./Spostare visita lunedì io.
+q|a||Quale annuncio è chiaro?|Vendo sedie di legno per bambini./Vendo sedie per bambini di legno./Vendo di legno sedie bambini.
+q|a||Quale annuncio è chiaro?|Affitto a studenti una stanza con balcone./Affitto una stanza a studenti con balcone./Affitto con balcone a studenti una stanza.
+q|n||Quale biglietto si capisce meglio?|Il pesce è finito. Proponete il pollo./Il pesce che è finito il pollo proponete./Finito il pesce che proponete.
+q|s||Quale cartello è chiaro?|Vietato fumare. Il locale è pieno di fumo./Vietato il locale fumare pieno di fumo./Fumare il locale è vietato pieno.
+q|c||Quale messaggio spiega bene il ritardo?|Arrivo tardi perché ho perso l'autobus./Ho perso l'autobus perché arrivo tardi e quindi./L'autobus che ho perso, il ritardo.
+q|c||Quale frase dice chi ha cucinato?|Mio padre ha cucinato e io ho lavato i piatti./Mio padre e io cucinato e i piatti lavati./Si è cucinato e i piatti pure mio padre.
+q|e||Quale richiesta è completa?|Ho comprato una giacca il 3 maggio. La cerniera è rotta. Vorrei cambiarla./La giacca è rotta, cambiarla./Ho comprato una giacca il 3 maggio e la cerniera.
+q|c||Quale racconto segue l'ordine dei fatti?|Sono caduto, mi sono rialzato e ho finito la gara./Ho finito la gara, sono caduto e mi sono rialzato dopo prima./Mi sono rialzato prima, dopo caduto, finita la gara.
+q|c|Marta ha detto ad Anna che la sua torta era bruciata.|Che cosa non si capisce?|Di chi era la torta/Chi ha parlato/Com'era la torta
+q|n|Ernesto ha visto il cliente con il binocolo.|Che cosa non si capisce?|Chi aveva il binocolo/Chi è stato visto/Chi ha guardato
+q|c|La cosa che mi piace è una cosa che è bella.|Che cosa manca?|Il nome della cosa/Il verbo/Il punto
+q|e|Vorrei un'informazione. Grazie.|Che cosa manca?|Quale informazione/Il saluto finale/Il ringraziamento
+p|c|Ciao Omar. Domani non vengo. Ho la febbre. Ci vediamo lunedì.
+p|e|Buongiorno. Ho prenotato un tavolo per otto. Siamo diventati dieci. È un problema?
+p|c|Il treno era pieno. Siamo rimasti in piedi. ^Nico si è addormentato lo stesso.
+p|a|Ho trovato un gatto grigio. Porta un collare rosso. Dorme sul mio divano. Chiamatemi.
+p|n|Il forno non si accende. Il tecnico viene alle tre. Oggi solo insalate.
+p|c|Ieri ho visto una mostra. Era piccola. Mi è piaciuto un quadro con un pesce.
+o|e|Gentile direttore,~le scrivo~perché~cerco un lavoro per l'estate.|quindi
+o|e|Per due mesi~ho lavorato~in una gelateria~vicino al mare.|lavorare
+o|e|Le chiedo~se~è possibile~avere un colloquio.|perché
+o|c|Se vuoi,~possiamo~studiare insieme~prima della verifica.|dopo
+o|c|Mi dispiace~per quello~che~ti ho detto ieri.|dove
+o|c|Quando~sono entrato,~la luce~era già accesa.|quindi
+k|c|Ho letto un libro. ___ parla di un naufrago.|Il libro/La libro/I libri
+k|c|Anna ha un cane. ___ si chiama Pepe.|Il cane/Lei cane/Anna
+k|e|Ho ricevuto la sua email. ___ rispondo subito.|Le/Ti/Lo
+k|c|Prima abbiamo mangiato. ___ siamo andati al parco.|Dopo/Perché/Anche se`];
+/* biglietti di Ernesto: contesto|pezzi separati da ~, quello che non va tra {sbagliato>giusto/altra proposta}|che cosa e' successo */
+const ERNF=[
+`m|{Il pollo mangia>Il pollo si mangia/Il pollo ha mangiato}~con le mani.|I clienti hanno aspettato mezz'ora per vederlo a tavola.
+n|Il cane~{insegue>è inseguito da/aspetta}~Ernesto.|Il cane correva davanti, con il pollo. Ernesto dietro, con il conto.
+s|I clienti~{devono essere serviti>devono servirsi/sono serviti}~da soli al buffet.|Ernesto ha messo tre signori su tre vassoi, uno alla volta.
+n|Chiedere~{al tavolo>ai clienti/alla sedia}~che cosa vogliono.|Ernesto ha parlato con il tavolo per dieci minuti. Il tavolo non ha deciso.
+e|Il conto~{paga>sarà pagato da/ha pagato}~il signor Aldo.|Il conto è ancora lì. Il signor Aldo è già a casa.
+n|La finestra~{ha rotto>è stata rotta da/rompe}~Ernesto.|Ernesto si è controllato tutto. È intero. La finestra no.`,
+`a|Vendiamo~{sedie per clienti di legno>sedie di legno per clienti/clienti di legno per sedie}.|Si sono presentati due clienti molto rigidi.
+m|Portare~{acqua alla signora frizzante>acqua frizzante alla signora/la signora all'acqua frizzante}.|La signora si è alzata e ha ballato sul tavolo.
+n|Servire~{la sedia al signore sulla zuppa>la zuppa al signore sulla sedia/il signore alla zuppa}.|Il signore è rimasto in piedi. La sedia era molto bagnata.
+a|Regalo~{gatto a signora con le strisce>gatto con le strisce a signora/signora con le strisce a gatto}.|È arrivata una signora in pigiama a righe. Il gatto era a tinta unita.
+n|Appendere~{il muro al cappotto>il cappotto al muro/il muro sul cappotto}.|Ernesto ci ha provato fino alle cinque. Il muro è ancora lì.
+s|Si prega di~{chiudere il cane e legare la porta>chiudere la porta e legare il cane/legare la porta al cane}.|Il cane è uscito. Con la porta.`,
+`n|La zuppa~{è pronta il cuoco>è pronta. Il cuoco/è. Pronta il cuoco}~è svenuto.|Ernesto l'ha letta tutta d'un fiato. Adesso sono svenuti in due.
+s|{Vernice fresca non>Vernice fresca. Non/Vernice. Fresca non}~appoggiarsi al muro.|Ernesto ha un muro intero sulla schiena.
+c|Ernesto,~{quando arriva il cliente.>quando arriva il cliente, avvisami./quando. Arriva il cliente.}|Ernesto ha aspettato il resto della frase fino a sera.
+n|Il tavolo sei~{ha finito il tavolo sette>ha finito. Il tavolo sette/ha. Finito il tavolo sette}~aspetta il dolce.|Ernesto ha cercato segni di morsi sul tavolo sette.
+n|Ho messo il sale~{nella zuppa il gatto>nella zuppa. Il gatto/nella. Zuppa il gatto}~è in cortile.|Ernesto ha assaggiato con molta prudenza.
+e|La stanza~{è libera la vasca>è libera. La vasca/è. Libera la vasca}~perde acqua.|Il cliente ha dormito benissimo. Galleggiava.`,
+`s|Attenti al gradino,~{quindi>altrimenti/perciò}~cadete.|Per educazione, sono caduti tutti.
+n|Spegnere il forno~{prima di>dopo/mentre}~aver cotto il pollo.|Il pollo è arrivato a tavola molto sveglio.
+c|Apri l'ombrello~{se non>se/quindi}~piove.|Ernesto lo ha aperto solo in cantina. Il lampadario ricorda ancora.
+n|Ho fame,~{perché>quindi/anche se}~mangio la torta del cliente.|Il cliente ha chiesto spiegazioni. La frase ne dava poche.
+s|{Siccome>Anche se/Quindi}~il locale è pieno,~entrate pure.|Sono entrati in ottanta. Ernesto è in braccio a un signore.
+n|Tenere la scala~{dopo che>mentre/perciò}~Ernesto sale.|L'hanno tenuta. Lui era già sceso, molto in fretta.`,
+`n|Il piatto~{a cui>che/dove}~ho mangiato era ottimo.|Ernesto ha dato da mangiare a un piatto.
+n|La sedia~{che>su cui/di cui}~mi siedo balla.|La sedia balla. Ernesto la segue.
+c|Il signore~{che>a cui/dove}~ho dato il resto è uscito.|Ernesto ha dato via il signore, con lo scontrino.
+n|Il cassetto~{che>dove/di cui}~tengo i tovaglioli è chiuso.|Ernesto tiene il cassetto da stamattina. Gli fanno male le braccia.
+a|Cerco~{il cane del padrone>il padrone del cane/il padrone nel cane}~che abbaia in sala.|Il cane era lì. Il padrone non ha mai abbaiato.
+n|Il coltello~{di cui>con cui/che}~taglio il pane è sparito.|Ernesto taglia con il cucchiaio. Finirà venerdì.`,
+`m|I ravioli~{è>sono/siamo}~finiti.|Ernesto ne ha cercato uno solo, sotto tutti i tavoli.
+s|I clienti~{entra>entrano/entriamo}~uno alla volta.|Ne è entrato uno. Gli altri aspettano da lunedì.
+n|Ieri~{laverò>ho lavato/laverei}~tutti i piatti.|I piatti di ieri aspettano ancora domani.
+n|Domani~{ho chiuso>chiuderò/chiudevo}~il locale.|Per non sbagliare, Ernesto è rimasto dentro.
+c|La torta~{sono caduti>è caduta/è caduto}~dal carrello.|Ernesto ha raccolto tutto quello che era caduto. Anche un cliente.
+e|Gentile signora,~{ti>la/lo}~aspettiamo alle otto.|La signora ha risposto: "Ci conosciamo?" Ernesto si è inchinato, contro il lampadario.`,
+`c|{Mangiamo Ernesto!>Mangiamo, Ernesto!/Mangiamo Ernesto?}~È pronto.|Ernesto ha letto il biglietto ed è salito sul lampadario.
+n|{Non, toccare>Non toccare/Non. Toccare}~la pentola.|Ernesto si è fermato alla virgola. Poi ha toccato.
+c|{Ernesto porta>Ernesto, porta/Ernesto: porta}~il pane, per favore.|Il cliente credeva che fosse una notizia. Il pane non è mai arrivato.
+m|Panino con~{prosciutto cotto uova>prosciutto cotto, uova/prosciutto, cotto uova}~e insalata.|Il cuoco ha cotto le uova dentro il prosciutto. Lo hanno fermato.
+n|{Il cliente dice Ernesto>Il cliente, dice Ernesto,/Il cliente dice, Ernesto}~è scappato.|Hanno cercato Ernesto per un'ora. Era il cliente quello scappato.
+c|Vieni~{alle otto.>alle otto?/alle, otto.}~Rispondi, per favore.|Non sembrava una domanda. Nessuno ha risposto, e sono venuti tutti.`,
+`a|Affittasi stanza~{a signora con bagno>con bagno a signora/a bagno con signora}.|Si è presentata una signora con la vasca in spalla.
+n|Il cuoco e Ernesto litigano perché~{lui>il cuoco/quello}~ha bruciato la torta.|Per chiarire, ne hanno bruciata una a testa.
+e|Vorrei~{una cosa>un tavolo per due/qualcosa di quello}~per sabato alle otto.|Ernesto ha preparato un ombrello, una trota e una scala.
+s|{Il bagno per usare>Per usare il bagno,/Usare per il bagno}~chiedere la chiave.|Un cliente ha provato a parlare con il bagno. Era occupato.
+c|Prima~{ho mangiato e poi ho cucinato>ho cucinato e poi ho mangiato/ho mangiato e prima ho cucinato}~la pasta.|Molto croccante. Ernesto ha ancora un dente nel tovagliolo.
+s|Vietato~{ai cani accompagnare>accompagnare i cani/cani accompagnare ai}~in cucina.|Un cane stava accompagnando il cuoco. Si è offeso.`];
+/* scrivere da soli: [situazione, parola da usare] - due per gradino */
+const SCRIVI=[
+['Un cane è entrato nella trattoria e ha preso qualcosa. Scrivi a un amico chi ha fatto che cosa.','cane'],['Racconta chi ha cucinato ieri a casa tua e chi ha sparecchiato.','ieri'],
+['Descrivi dove hai messo le chiavi, così un altro le trova al primo colpo.','chiavi'],['Scrivi un annuncio per vendere una sedia che balla un po\'.','vendo'],
+['Avvisa un amico: sei in ritardo, l\'autobus è pieno, arriverai tra poco. Usa almeno due frasi.','ritardo'],['Lascia un biglietto in cucina: che cosa è finito e che cosa bisogna fare.','finito'],
+['Spiega perché non puoi andare a una festa.','perché'],['Racconta una cosa che hai fatto anche se non ne avevi voglia.','anche se'],
+['Descrivi una persona che conosci bene, senza dire il nome.','che'],['Descrivi il posto dove stai meglio.','dove'],
+['Racconta che cosa hai fatto sabato scorso.','sabato'],['Racconta che cosa farai domani, dall\'inizio alla fine.','domani'],
+['Scrivi la lista della spesa dentro una frase, con le virgole.','comprare'],['Fai due domande a uno che vende un motorino usato.','motorino'],
+['Scrivi una email per chiedere informazioni su un corso. Saluta, chiedi, ringrazia.','corso'],['Un pacco è arrivato rotto. Spiega il problema e chiedi che cosa vuoi.','pacco']];
+const SEZF=[['Costruire una frase',0,3],['Unire le frasi',3,6],['Farsi capire',6,8]];
+const LEZF=[
+{t:'Chi fa che cosa',s:'Ogni frase ha un protagonista e un\'azione.',tr:'Trova prima l\'azione. Poi chiedi: chi la fa?',ps:['Qual è l\'azione?','Chi la fa?','A chi succede?'],
+ c:[['Prima l\'azione',['Cerca la parola che dice che cosa succede.','Poi chiedi: chi lo fa?'],['Il cane [insegue] il postino.','[Il cane] insegue il postino.']],
+    ['Chi viene prima non sempre comanda',['A volte la frase comincia da chi subisce.','La parola "da" ti dice chi agisce.'],['Il postino è inseguito [dal cane].']],
+    ['Chi parla non è chi fa',['"Leo dice che Tom è caduto."','Leo parla. A cadere è stato Tom.'],['Leo dice che [Tom] è caduto.']]]},
+{t:'Pezzi in ordine',s:'Chi, che cosa fa, e poi il resto.',tr:'Parti da chi fa l\'azione. Poi l\'azione. Poi il resto. Tieni vicini i pezzi che vanno insieme.',ps:['Chi c\'è all\'inizio?','Che cosa fa?','Quali pezzi vanno vicini?'],
+ c:[['Un ordine sicuro',['Chi. Che cosa fa. Che cosa. Dove o quando.','Non è l\'unico ordine possibile. È quello che funziona sempre.'],['[Il cuoco] cerca il mattarello in cantina.']],
+    ['Vicini quelli che vanno insieme',['"Sedie per clienti di legno": di legno sono i clienti.','Sposta il pezzo accanto alla parola giusta.'],['[Sedie di legno] per clienti.']],
+    ['Dilla prima a voce',['Prima di scrivere, di\' la frase ad alta voce.','Se a voce non fila, spostala prima di scriverla.'],['Ho perso le chiavi [in palestra].']]]},
+{t:'Qui ci va un punto',s:'Una frase, un\'idea. Poi ci si ferma.',tr:'Leggi a voce. Quando l\'idea è finita, metti il punto e ricomincia con la maiuscola.',ps:['Qual è la prima idea?','Dove finisce?','Dove comincia la seconda?'],
+ c:[['Un\'idea alla volta',['Se scrivi tutto attaccato, chi legge si perde.','Finita un\'idea, metti un punto.'],['Il film era noioso[.] Mi sono addormentato.']],
+    ['Frase finita o a metà?',['"Quando arrivo a casa" è a metà: aspetta qualcosa.','"Quando arrivo a casa ti chiamo" è finita.'],['Quando arrivo a casa [ti chiamo].']],
+    ['Meglio corte',['Nel dubbio, fai due frasi corte.','Una frase corta e giusta vale più di una lunga e storta.'],['È tardi[.] Vado a letto.']]]},
+{t:'Perché, quindi, ma',s:'Le parole che tengono insieme due idee.',tr:'Chiediti: è la causa, la conseguenza o una sorpresa? Causa: perché. Conseguenza: quindi. Sorpresa: ma, anche se.',ps:['Quali sono le due idee?','Una spiega l\'altra, o la contraddice?','Rileggi: ha senso?'],
+ c:[['Causa e conseguenza',['"Perché" spiega la causa.','"Quindi" dice che cosa succede dopo.'],['Sono caduto [perché] era bagnato.','Era bagnato, [quindi] sono caduto.']],
+    ['La sorpresa',['Se succede il contrario di quello che ti aspetti, usa "ma" o "anche se".'],['Era bagnato, [ma] non sono caduto.','[Anche se] era bagnato, non sono caduto.']],
+    ['Il tempo e la condizione',['"Quando" e "mentre" parlano di tempo.','"Se" parla di una cosa che forse succede.'],['[Mentre] cucinavo, suonava il telefono.','[Se] piove, resto a casa.']]]},
+{t:'Che, dove, a cui',s:'Due frasi in una, senza ripetere.',tr:'Smonta la frase in due. Se nella seconda dici "a lui", ci vuole "a cui". Se dici "con lui", ci vuole "con cui".',ps:['Smonta la frase: quali sono le due?','Come si dice nella seconda: lui, a lui, con lui, lì?','Rimonta con la parola giusta.'],
+ c:[['Che',['Ho un amico. Questo amico suona la batteria.','In una frase sola, con "che".'],['Ho un amico [che] suona la batteria.']],
+    ['A cui, con cui, di cui',['Ho scritto a un amico: l\'amico a cui ho scritto.','Esco con un amico: l\'amico con cui esco.','La parolina passa davanti a "cui".'],['L\'amico [a cui] ho scritto.','L\'amico [con cui] esco.']],
+    ['Dove',['"Dove" va bene solo per i luoghi.'],['La casa [dove] abito.','La casa [che] abbiamo comprato.']]]},
+{t:'Parole d\'accordo',s:'Uno mangia, due mangiano.',tr:'Trova chi fa l\'azione. È uno o sono tanti? Poi guarda quando succede: ieri, adesso o domani.',ps:['Chi fa l\'azione?','È uno o sono tanti?','Quando succede?'],
+ c:[['Uno o tanti',['Il protagonista decide il verbo.','Se è uno, il verbo è al singolare.','Se sono tanti, al plurale.'],['Il cane [dorme].','I cani [dormono].']],
+    ['Le parole che ingannano',['La gente, la squadra, ognuno, nessuno: sono tante persone, ma il verbo è al singolare.'],['La gente [aspetta].']],
+    ['Ieri, oggi, domani',['Scegli un tempo e resta lì.','Se il racconto è di ieri, i verbi sono al passato.'],['Ieri [sono caduto] e [ho riso].']]]},
+{t:'Virgole e altri segni',s:'Un segno piccolo può salvare Ernesto.',tr:'Una virgola quando chiami qualcuno, negli elenchi e dopo un pezzo con "se" o "quando". Mai tra chi fa e quello che fa.',ps:['Stai chiamando qualcuno?','È un elenco?','C\'è un pezzo che comincia con "se" o "quando"?'],
+ c:[['Chiamare qualcuno',['"Mangiamo, Ernesto!" Ernesto è invitato.','"Mangiamo Ernesto!" Ernesto scappa.'],['Mangiamo[,] Ernesto!']],
+    ['Elenchi e pezzi davanti',['Negli elenchi la virgola separa le cose.','Dopo un pezzo con "se" o "quando" aiuta a respirare.'],['Pane[,] latte e uova.','Se piove[,] resto a casa.']],
+    ['Dove non va',['Non mettere una virgola tra chi fa e quello che fa.'],['Il cuoco dorme in piedi.']]]},
+{t:'Messaggi chiari',s:'Chi legge non è nella tua testa.',tr:'Rileggi come se il messaggio fosse di un altro. Si capisce chi, che cosa e quando?',ps:['Che cosa vuole chi scrive?','Si capisce chi, che cosa, quando?','C\'è una parola vaga, come "cosa" o "quello"?'],
+ c:[['Tre domande',['Prima di inviare, chiediti: chi? che cosa? quando?','Se manca una risposta, aggiungila.'],['[Omar] porta [la palla] [sabato].']],
+    ['Via le parole vaghe',['"Cosa", "roba", "quello" non dicono quasi niente.','Usa il nome vero.'],['Mi passi [il cacciavite]?']],
+    ['I fatti in fila',['Racconta nell\'ordine in cui sono successi.','Prima, poi, alla fine.'],['[Prima] sono caduto, [poi] mi sono rialzato.']]]}
+];
+/* seconda storia: qui si sceglie tra due frasi, e per rimediare si rimonta quella giusta */
+const STORIAF={t:'La visita dell\'ispettrice',d:'Ernesto lascia biglietti in giro. Tutti obbediscono alla lettera.',nodi:[
+ {sc:'sala',t:['Oggi arriva l\'ispettrice. Controlla i locali e non sorride mai.','Ernesto prepara tutto. Lascia biglietti dappertutto.','Il problema: chi li legge fa esattamente quello che c\'è scritto.']},
+ {sc:'sala',t:['Mancano due sedie. Ernesto scrive al falegname.'],q:['Mandateci due sedie di legno per clienti.','Mandateci due sedie per clienti di legno.',['Mandateci','due sedie','di legno','per clienti.']],
+  ok:['sedie',['Arrivano due sedie robuste.','Ernesto le prova tutte e due. Insieme.']],
+  ko:['legno',['Le sedie vanno benissimo. Sopra ci sono due clienti di legno.','Ernesto porta il menu. Aspetta la loro ordinazione, molto paziente.'],'Il falegname vuole un biglietto più chiaro.','Le sedie sono libere. I due signori di legno restano: hanno già il tovagliolo.','legno']},
+ {sc:'cucina',t:['Dalla cucina arriva un gran rumore. Mancano le salsicce.','Ernesto scrive che cosa è successo.'],q:['Il cane è scappato con le salsicce e il cuoco lo insegue.','Il cuoco è scappato con le salsicce e il cane lo insegue.',['Il cane','è scappato','con le salsicce','e il cuoco lo insegue.']],
+  ok:['cane',['Tutti cercano il cane. Lo trovano in cortile.','Le salsicce no. Quelle le ha già trovate lui.']],
+  ko:['cuoco',['Tutto il quartiere insegue il cuoco. Lui corre più forte, perché non capisce.','Il cane guarda la scena e mastica con calma.'],'Bisogna dire chi ha preso che cosa.','Il cuoco torna, sudatissimo. Il cane gli lascia il posto all\'ombra.','cuoco']},
+ {sc:'sala',t:['Il pavimento è appena lavato. Serve un cartello.'],q:['Non correte: il pavimento è bagnato.','Non: correte, il pavimento è bagnato.',['Non correte:','il pavimento','è','bagnato.']],
+  ok:['cartello',['Tutti camminano piano piano.','Ernesto più di tutti. Il caffè arriva il giorno dopo.']],
+  ko:['scivola',['I clienti si fermano ai due punti. Poi corrono.','In sala passano, nell\'ordine: tre signori, una sedia, Ernesto.'],'Il cartello va riscritto, da seduti.','Nessuno corre più. Anche perché sono tutti già per terra.','scivola']},
+ {sc:'ispettrice',t:['L\'ispettrice è arrivata. Guarda, scrive, non dice niente.','Il pranzo è pronto. Ernesto le porge un biglietto.'],q:['È pronto. Mangiamo, ispettrice!','È pronto. Mangiamo ispettrice!',['È pronto.','Mangiamo,','ispettrice!']],
+  ok:['ispettrice',['L\'ispettrice legge, si siede e sistema il tovagliolo.','Ernesto si inchina. Il lampadario pure.']],
+  ko:['ispettrice',['L\'ispettrice legge due volte. Conta le uscite.','Poi mette in borsa tutte le forchette.'],'Qui manca una virgola, e manca in fretta.','L\'ispettrice restituisce le forchette. Una la tiene, per sicurezza.','forchette']},
+ {sc:'ispettrice',t:['L\'ispettrice vuole vedere un\'altra stanza.','Indica due porte. Ernesto deve aprirne una.'],b:[['Aprire la dispensa','_',f=>f.legno?'legno':'sedie',f=>f.legno?['Nella dispensa siedono i due signori di legno, uno di fronte all\'altro.','L\'ispettrice li saluta. Scrive: "Clienti molto educati."']:['Nella dispensa c\'è posto solo per una persona.','Ci entrano in due. Escono dopo un\'ora, con una mensola.']],
+   ['Aprire la porta del cortile','_',f=>f.cuoco?'cuoco':'cane',f=>f.cuoco?['In cortile il cuoco sta ancora correndo.','L\'ispettrice scrive: "Personale in ottima forma."']:['In cortile c\'è il cane. Ha la pancia rotonda.','L\'ispettrice cerca di accarezzarlo. Il cane cerca la sua borsa.']]]},
+ {sc:'ispettrice',t:['Ultima domanda, scritta: "Com\'è il servizio?"','Ernesto risponde con una frase sola.'],q:['Anche se Ernesto è caduto sette volte, la zuppa era calda.','Siccome Ernesto è caduto sette volte, la zuppa era calda.',['Anche se','Ernesto','è caduto sette volte,','la zuppa era calda.']],
+  ok:['fineisp',['L\'ispettrice annuisce, una volta sola.','Per lei è un applauso.']],
+  ko:['scivola',['L\'ispettrice prende nota: per avere la zuppa calda, il cameriere deve cadere sette volte.','Chiede di vedere come si fa. Ernesto esegue. È molto preciso.'],'Cadere non scalda la zuppa. Rimonta la frase.','L\'ispettrice cancella la regola. Ernesto si rialza per l\'ottava volta.','regola']},
+ {fine:1,sc:'fineisp',r:f=>['La trattoria è promossa.',f.legno?'I due clienti di legno vengono ogni giorno. Non lasciano mancia.':'Le sedie nuove sono così comode che nessuno se ne va.',f.cuoco?'Il cuoco ha vinto la corsa del quartiere, senza saperlo.':'Il cane adesso ha un tavolo suo, vicino alla cucina.',f.scivola?'Il pavimento non è mai stato così lucido. Lo hanno pulito i clienti, con la giacca.':'Il caffè ordinato lunedì è arrivato. Era giovedì.',f.regola?'Una riga del verbale è cancellata. Sotto si legge ancora "sette volte".':'Nel verbale c\'è una sola parola: "Zuppa."','Ernesto saluta sulla porta. La porta si chiude. Dentro c\'era il suo grembiule.']}
 ]};
 /* ======================= DISEGNI ======================= */
 const DEFS=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -662,17 +1030,17 @@ const DEFS=`<svg width="0" height="0" style="position:absolute" aria-hidden="tru
 </defs></svg>`;
 const om=(x,y,rx,o=.28)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${rx*.13}" fill="#000" opacity="${o}"/>`;
 /* Ernesto: alto circa 270, i piedi stanno in (0,0). braccio: giu, vassoio, avanti, alto, scrive */
-function ern(x,y,o={}){ const b=o.b||'vassoio', k=o.k||1, B={giu:'M31 -190 C44 -165 45 -140 41 -118',vassoio:'M31 -190 C50 -172 60 -165 66 -186 L68 -204',avanti:'M31 -190 C46 -172 60 -164 86 -166',alto:'M31 -190 C48 -205 54 -232 56 -262',scrive:'M31 -190 C46 -168 40 -152 14 -150'}[b], M={giu:[41,-113],vassoio:[68,-210],avanti:[91,-166],alto:[56,-268],scrive:[8,-151]}[b];
+function ern(x,y,o={}){ const T=o.tipo,  b=o.b||'vassoio', k=o.k||1, B={giu:'M31 -190 C44 -165 45 -140 41 -118',vassoio:'M31 -190 C50 -172 60 -165 66 -186 L68 -204',avanti:'M31 -190 C46 -172 60 -164 86 -166',alto:'M31 -190 C48 -205 54 -232 56 -262',scrive:'M31 -190 C46 -168 40 -152 14 -150'}[b], M={giu:[41,-113],vassoio:[68,-210],avanti:[91,-166],alto:[56,-268],scrive:[8,-151]}[b];
  return `<g transform="translate(${x} ${y}) rotate(${o.r||0}) scale(${(o.g||1)*k} ${k})">${o.om===0?'':om(4,1,46)}<g class="${o.cl||''}">
  <path d="M-20 -108 L-17 -8 L-2 -8 L2 -96 L6 -8 L21 -8 L24 -108Z" fill="#23282c"/><path d="M-20 -8 h19 v7 h-28 q-2 -6 9 -7Z M5 -8 h17 q14 1 13 7 h-30Z" fill="#0d0f10"/><path d="M-26 -4 h22 M8 -4 h22" stroke="#4b5358" stroke-width="1"/>
  <path d="M-31 -190 C-44 -166 -46 -142 -40 -118" stroke="url(#gCam)" stroke-width="17" fill="none" stroke-linecap="round"/><ellipse cx="-40" cy="-110" rx="7.5" ry="9.5" fill="url(#gPelle)"/><path d="M-48 -121 l16 -2" stroke="#fff" stroke-width="6"/>
  <path d="M-33 -196 Q0 -208 33 -196 L30 -104 H-28Z" fill="url(#gCam)"/><path d="M-32 -195 L-10 -201 L1 -150 L12 -201 L33 -195 L30 -104 H-28Z" fill="url(#gGil)"/><path d="M1 -148 V-106" stroke="#444c52" stroke-width="1.2"/><circle cx="6" cy="-138" r="1.8" fill="#c8a24a"/><circle cx="6" cy="-124" r="1.8" fill="#c8a24a"/>
- <path d="M-30 -116 H31 L35 -34 Q2 -26 -33 -34Z" fill="url(#gGre)"/><path d="M-30 -116 H31 v7 H-30Z" fill="#e9e8e2"/><path d="M-14 -108 L-18 -34 M14 -108 L19 -34" stroke="#b9bab4" stroke-width="1.2" fill="none"/>
- <path d="M-8 -214 h18 v16 q-9 7 -18 0Z" fill="#c78c66"/><path d="M-13 -200 L1 -194 L15 -200 L12 -190 L1 -195 L-10 -190Z" fill="#fff"/><path d="M1 -193 l-14 -7 v14Z M1 -193 l14 -7 v14Z" fill="#8c1d18"/><rect x="-2" y="-197" width="6" height="8" rx="2" fill="#6a120e"/>
+ ${T==='cuoco'?'<path d="M-33 -196 L-9 -201 L1 -194 L12 -201 L33 -195 L30 -104 H-28Z" fill="url(#gCam)"/><path d="M-10 -180 V-120 M12 -180 V-120" stroke="#555" stroke-width="4" stroke-dasharray="1 13" stroke-linecap="round"/>':T==='isp'?'<path d="M-33 -196 L-10 -201 L1 -160 L12 -201 L33 -195 L31 -104 H-29Z" fill="#5a6270"/><path d="M-10 -201 L-14 -170 L1 -150 L16 -170 L12 -201 L1 -160Z" fill="#474e5a"/>':''}<path d="M-30 -116 H31 L35 -34 Q2 -26 -33 -34Z" fill="${T==='isp'?'#4b525e':'url(#gGre)'}"/>${T==='isp'?'':'<path d="M-30 -116 H31 v7 H-30Z" fill="#e9e8e2"/>'}<path d="M-14 -108 L-18 -34 M14 -108 L19 -34" stroke="${T==='isp'?'#3c424d':'#b9bab4'}" stroke-width="1.2" fill="none"/>
+ <path d="M-8 -214 h18 v16 q-9 7 -18 0Z" fill="#c78c66"/><path d="M-13 -200 L1 -194 L15 -200 L12 -190 L1 -195 L-10 -190Z" fill="#fff"/>${T?'':'<path d="M1 -193 l-14 -7 v14Z M1 -193 l14 -7 v14Z" fill="#8c1d18"/><rect x="-2" y="-197" width="6" height="8" rx="2" fill="#6a120e"/>'}
  <path d="M-20 -246 C-21 -222 -12 -207 2 -207 C16 -207 24 -222 23 -246 C22 -268 -19 -268 -20 -246Z" fill="url(#gPelle)"/><ellipse cx="-20" cy="-236" rx="4" ry="7" fill="#d59a73"/><ellipse cx="23" cy="-236" rx="3.5" ry="7" fill="#b47855"/>
- <path d="M-21 -240 C-26 -272 -6 -279 6 -277 C25 -275 28 -256 24 -239 C22 -250 18 -258 6 -259 C-8 -259 -18 -254 -21 -240Z" fill="#17191b"/><path d="M-12 -268 Q4 -275 18 -265" stroke="#59636a" stroke-width="2" fill="none"/>
+ ${T==='isp'?'<path d="M-25 -212 C-36 -262 -14 -284 6 -281 C32 -279 34 -244 28 -211 C22 -212 22 -238 17 -254 C2 -250 -14 -252 -17 -244 C-20 -232 -18 -216 -25 -212Z" fill="#7a3b22"/><path d="M-14 -270 Q4 -279 20 -266" stroke="#b36a45" stroke-width="2" fill="none"/>':T==='cuoco'?'<path d="M-22 -252 C-46 -272 -30 -300 -12 -292 C-6 -308 14 -308 18 -292 C38 -298 48 -270 25 -252Z" fill="#fbfbf9" stroke="#c9ccc8" stroke-width="1.500"/><path d="M-22 -258 H25 V-246 H-22Z" fill="#eceeea"/>':''}<path opacity="${T?0:1}" d="M-21 -240 C-26 -272 -6 -279 6 -277 C25 -275 28 -256 24 -239 C22 -250 18 -258 6 -259 C-8 -259 -18 -254 -21 -240Z" fill="#17191b"/><path opacity="${T?0:1}" d="M-12 -268 Q4 -275 18 -265" stroke="#59636a" stroke-width="2" fill="none"/>
  <path d="M-14 -245 l12 1 M7 -244 l12 -1" stroke="#17191b" stroke-width="3.4" stroke-linecap="round"/><ellipse cx="-7" cy="-237" rx="4.6" ry="3" fill="#fff"/><ellipse cx="13" cy="-237" rx="4.6" ry="3" fill="#fff"/><circle cx="${-6+(o.sg||0)}" cy="-236.6" r="2.3" fill="#1c1c1c"/><circle cx="${14+(o.sg||0)}" cy="-236.6" r="2.3" fill="#1c1c1c"/><path d="M-13 -239 q6 -3.4 12 0 M7 -239 q6 -3.4 12 0" stroke="#a56b49" stroke-width="2.2" fill="none"/>
- <path d="M4 -238 C8 -230 10 -226 5 -224 q-4 1 -5 -1" stroke="#a9683f" stroke-width="2" fill="none"/><path d="M-11 -217 Q-4 -224 4 -220 Q12 -224 19 -217 Q11 -215 4 -217 Q-3 -215 -11 -217Z" fill="#17191b"/><path d="M-2 -212.500 h12" stroke="#7d3f2c" stroke-width="1.8" stroke-linecap="round"/>
+ <path d="M4 -238 C8 -230 10 -226 5 -224 q-4 1 -5 -1" stroke="#a9683f" stroke-width="2" fill="none"/>${T==='isp'?'<g fill="none" stroke="#222" stroke-width="1.800"><rect x="-14" y="-242" width="13" height="10" rx="3"/><rect x="6" y="-242" width="13" height="10" rx="3"/><path d="M-1 -238 h7"/></g>':T==='cuoco'?'<path d="M-20 -232 C-19 -208 -10 -200 2 -200 C14 -200 23 -208 23 -232 C19 -221 12 -220 3 -220 C-7 -220 -15 -221 -20 -232Z" fill="#8a4a22"/>':'<path d="M-11 -217 Q-4 -224 4 -220 Q12 -224 19 -217 Q11 -215 4 -217 Q-3 -215 -11 -217Z" fill="#17191b"/>'}<path d="M-2 -212.500 h12" stroke="#7d3f2c" stroke-width="1.8" stroke-linecap="round"/>
  <path d="${B}" stroke="url(#gCam)" stroke-width="17" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${M[0]}" cy="${M[1]}" r="8.500" fill="url(#gPelle)"/>
  ${b==='vassoio'?`<g class="${o.vc||''}" style="transform-origin:68px -218px"><ellipse cx="68" cy="-220" rx="52" ry="7" fill="url(#gAcc)"/><ellipse cx="68" cy="-222" rx="46" ry="4.500" fill="#dfe5e8"/>${o.su||''}</g>`:o.su?`<g transform="translate(${M[0]} ${M[1]})">${o.su}</g>`:''}</g></g>`; }
 const O={
@@ -697,6 +1065,9 @@ const SF={
  cucina:`<rect width="640" height="260" fill="#d9ddd8"/><path d="${[...Array(8)].map((_,i)=>`M0 ${i*32}H640`).join('')}${[...Array(20)].map((_,i)=>`M${i*32} 0V256`).join('')}" stroke="#bcc3bd" stroke-width="1.500"/><rect y="258" width="640" height="102" fill="#8b8f8b"/><rect x="30" y="120" width="190" height="150" rx="5" fill="url(#gAcc)"/><rect x="50" y="160" width="150" height="82" rx="5" fill="#241a14"/><rect x="58" y="168" width="134" height="66" fill="#e08a2c" opacity=".55"/><path d="M50 148 H200" stroke="#4d575e" stroke-width="6" stroke-linecap="round"/>${[60,95,130,165].map(x=>`<circle cx="${x}" cy="133" r="5" fill="#2b3135"/>`).join('')}<path d="M300 40 H600" stroke="#5d686f" stroke-width="5"/>${[330,390,450,520].map((x,i)=>`<path d="M${x} 40 V62" stroke="#5d686f" stroke-width="3"/><path d="M${x-20-i} 62 H${x+20+i} L${x+16} 90 H${x-16}Z" fill="${i%2?'#a85c35':'#59646b'}"/>`).join('')}`
 };
 const attacca=(cosa)=>`<path d="M330 84 H596" stroke="#4e3825" stroke-width="10"/>${[360,410,460,510,560].map((x,i)=>`<path d="M${x} 84 v14 q0 8 9 6" stroke="#c8a24a" stroke-width="4" fill="none"/>${cosa(x,i)}`).join('')}`;
+const sedia=(x,y,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M-18 -92 V0 M18 -46 V0 M-6 -44 V-4 M26 -40 V-4" stroke="#7d5430" stroke-width="6" stroke-linecap="round"/><path d="M-18 -88 H0 M-18 -72 H0 M0 -92 V-46" stroke="#a87443" stroke-width="6" stroke-linecap="round"/><path d="M-22 -48 L20 -52 L32 -44 L-10 -38Z" fill="#b98652"/></g>`;
+const manich=(x,y,v=1)=>`${om(x,y,34)}<g transform="translate(${x} ${y}) scale(${v} 1)">${sedia(-6,0,1.05)}<g fill="url(#gLeg)" stroke="#6b4526" stroke-width="1.5"><rect x="-17" y="-122" width="34" height="70" rx="13"/><ellipse cx="0" cy="-148" rx="17" ry="22"/><rect x="-4" y="-130" width="8" height="12"/><rect x="-6" y="-60" width="46" height="14" rx="7"/><rect x="28" y="-56" width="13" height="54" rx="6"/><path d="M4 -112 q26 14 34 34 l-9 5 q-12 -18 -30 -26Z"/></g><path d="M-14 -119 L16 -119 L2 -92Z" fill="#fff" stroke="#ccc"/><path d="M-14 -152 q14 -5 30 0 M-12 -140 q12 4 26 0" stroke="#6b4526" stroke-width="1" fill="none"/></g>`;
+const cane=(x,y)=>`${om(x,y+2,56)}<g transform="translate(${x} ${y})"><path d="M-36 -40 V0 M-24 -36 V0 M24 -36 V0 M36 -40 V0" stroke="#8a5a34" stroke-width="10" stroke-linecap="round"/><path d="M-46 -62 C-62 -72 -64 -88 -56 -94" stroke="#a8703f" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M-48 -48 C-48 -72 -20 -70 10 -70 C38 -72 48 -58 44 -42 C38 -26 -40 -24 -48 -48Z" fill="#a8703f"/><path d="M26 -62 C24 -92 40 -104 56 -100 C72 -98 72 -86 88 -82 C94 -74 84 -68 70 -68 C62 -52 40 -48 26 -62Z" fill="#b57c48"/><path d="M42 -100 C28 -100 24 -84 30 -70 C40 -72 46 -84 42 -100Z" fill="#6e4424"/><circle cx="60" cy="-88" r="3.2" fill="#191512"/><ellipse cx="88" cy="-81" rx="5" ry="4" fill="#191512"/><path d="M70 -70 q8 14 2 24 q-8 10 2 20 q10 8 2 20" stroke="#8f2f22" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="15 7"/><path d="M30 -58 q14 10 26 2" stroke="#b5322a" stroke-width="6" fill="none"/></g>`;
 const SCENE={
  sala:()=>SF.sala+O.tavolo(330,238,210)+ern(210,338,{b:'scrive',su:'<rect x="-16" y="-14" width="22" height="28" fill="#fffdf3" stroke="#999"/><path d="M-11 -7h12M-11 -1h12" stroke="#567" stroke-width="1.500"/>'}),
  palle:()=>SF.cortile+ern(230,334,{cl:'traballa',su:[[-28,-14,'gRos'],[2,-14,'gBlu'],[32,-14,'gGia'],[-12,-40,'gGia'],[18,-40,'gRos'],[3,-66,'gBlu']].map(([a,b,c])=>O.palla(68+a,-222+b,15,c).replace(/<ellipse.*?\/>/,'')).join('')})+O.palla(420,322,17,'gRos')+O.palla(486,300,14,'gBlu')+O.palla(380,290,12,'gGia'),
@@ -717,8 +1088,18 @@ const SCENE={
  tpalla:()=>SF.cortile+O.tavolo(420,250,180)+O.palla(196,322,20,'gBlu')+ern(206,332,{r:-14,om:0,vc:'oscilla',su:`<g transform="translate(68 -224) scale(.92)">${O.torta(0,0)}</g>`}),
  pausa:()=>SCENE.fine(),
  home:()=>SF.sala+O.tavolo(400,246,190)+O.piatto(450,238,.5)+`<path d="M520 238 v-22 M510 192 q0 24 10 24 q10 0 10 -24Z" stroke="#cfd8dc" stroke-width="3" fill="#ffffff55"/>`+ern(250,340,{vc:'oscilla',su:[...Array(7)].map((_,i)=>`<ellipse cx="${68+(i%2?2:-2)}" cy="${-229-i*6}" rx="30" ry="4.500" fill="#fbfaf6" stroke="#aab2b5"/>`).join('')+'<path d="M52 -272 q16 -18 32 0Z" fill="url(#gRos)"/>'})
+,
+ sedie:()=>SF.sala+ern(240,338,{cl:'traballa',su:'<g transform="translate(68 -224)">'+sedia(-14,0,.8)+sedia(26,0,.8)+'</g>'})+O.tavolo(400,250,170),
+ legno:()=>SF.sala+manich(372,322)+manich(560,322,-1)+O.tavolo(396,250,140)+ern(200,338,{b:'avanti',sg:1.5,su:'<rect x="-2" y="-30" width="30" height="40" rx="2" fill="#7a2f2a"/><path d="M4 -18h18M4 -10h18" stroke="#f3d9a0" stroke-width="2"/>'}),
+ cane:()=>SF.cortile+cane(420,322)+ern(190,338,{b:'avanti',sg:2}),
+ cuoco:()=>SF.cortile+cane(130,328)+ern(400,334,{tipo:'cuoco',b:'avanti',r:9,cl:'traballa',sg:-3})+'<path d="M286 170h50M266 210h60M286 250h46" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/>',
+ cartello:()=>SF.sala+'<ellipse cx="430" cy="322" rx="130" ry="16" fill="#bfe0ea" opacity=".45"/><path d="M400 330 L426 232 H462 L488 330Z" fill="#f4c51f" stroke="#161616" stroke-width="4"/><path d="M444 254 l18 32 h-36Z" fill="none" stroke="#161616" stroke-width="4"/><path d="M444 266v9M444 280v1" stroke="#161616" stroke-width="4"/>'+ern(230,338,{su:'<path d="M54 -224 h26 l-4 -18 h-18Z" fill="#fff" stroke="#aaa"/><path d="M80 -238 q10 2 2 10" stroke="#aaa" stroke-width="3" fill="none"/>'}),
+ scivola:()=>SF.sala+'<ellipse cx="330" cy="330" rx="260" ry="20" fill="#bfe0ea" opacity=".5"/>'+sedia(545,330,1)+ern(330,330,{r:-68,om:0,b:'alto',su:'<ellipse cx="0" cy="-10" rx="44" ry="6" fill="url(#gAcc)"/>'})+'<path d="M392 226h60M410 262h70M400 296h50" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/>',
+ ispettrice:()=>SF.sala+ern(210,338,{b:'scrive',sg:2})+ern(430,338,{tipo:'isp',b:'scrive',sg:-2,su:'<rect x="-20" y="-20" width="30" height="38" rx="2" fill="#8a5a33"/><rect x="-17" y="-16" width="24" height="31" fill="#fffdf3"/><path d="M-13 -9h15M-13 -3h15M-13 3h9" stroke="#567" stroke-width="1.5"/>'}),
+ fineisp:()=>SF.sala+O.tavolo(400,250,190)+O.piatto(495,243,.7)+'<ellipse cx="495" cy="240" rx="30" ry="5" fill="#c9642b"/><path d="M484 226 q5 -7 0 -14 M496 224 q5 -7 0 -14 M508 226 q5 -7 0 -14" stroke="#fff" stroke-width="2.5" fill="none" class="fumo"/>'+ern(150,338,{b:'giu'})+ern(300,338,{tipo:'isp',b:'giu'})
 };
 const ALT={sala:'Ernesto, cameriere serissimo, scrive su un blocco.',palle:'Ernesto porta una pila di palle sul vassoio.',pale:'Ernesto è dentro una buca, il vassoio è in salvo. Intorno, quattro pale.',ingresso:'Ernesto mostra un cartello accanto agli appendini.',cappelli:'Cappelli appesi in fila.',capelli:'Una parrucca appesa con il numero 14.',cucina:'La cucina della trattoria.',pollo:'Ernesto porta il pollo arrosto.',polo:'Una maglietta polo arrosto, su un piatto.',cortile:'Il cortile con il tavolo e una scala.',festone:'Il festone è appeso. Ernesto è sulla scala.',cola:'Il festone è caduto addosso a Ernesto. Volano tre vespe.',torta:'Ernesto porta una torta molto alta.',tcucina:'Ernesto entra in cucina con la torta.',tbuca:'Ernesto è in una buca. La torta sul vassoio è intera.',tpalla:'Ernesto scivola su una palla, con la torta sul vassoio.',fine:'La festa: torta, festone e Ernesto sull\'attenti.',pausa:'La festa si è fermata un momento.',home:'Ernesto in sala, con una pila di piatti sul vassoio.'};
+Object.assign(ALT,{sedie:'Ernesto porta due sedie sul vassoio.',legno:'Due clienti di legno seduti a tavola. Ernesto porge il menu.',cane:'Il cane ha le salsicce in bocca. Ernesto indica.',cuoco:'Il cuoco corre in cortile. Dietro, il cane con le salsicce.',cartello:'Un cartello giallo sul pavimento bagnato.',scivola:'Ernesto scivola sul pavimento bagnato, con il vassoio in mano.',ispettrice:'L\'ispettrice prende appunti davanti a Ernesto.',fineisp:'Ernesto e l\'ispettrice sull\'attenti accanto a una zuppa che fuma.'});
 const scena=n=>`<svg class="scena" viewBox="0 0 640 360" role="img" aria-label="${ALT[n]}">${SCENE[n]()}</svg>`;
 /* ======================= ARCHIVIO: LETTURA ======================= */
 const $=id=>document.getElementById(id), esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -729,6 +1110,19 @@ ARCH.forEach((b,g)=>{ let k=0; b.split('\n').forEach(l=>{ const p=l.split('|');
   if(p[1].includes('/')){ const [a,z]=p[1].split('/'); let j=0; while(a[j]===z[j]) j++; const pre=a.slice(0,j-1), L=a[j-1], post=a.slice(j);
     [[a,L,p[2],z],[z,L+L,p[3],a]].forEach(([w,x,f,al])=>{ W.push({i:g*50+k++,g,c:p[0],w,S:[{t:pre},{x},{t:post}],f,al}); }); }
   else { const S=segm(p[1]); W.push({i:g*50+k++,g,c:p[0],w:intera(S),S,f:p[p.length-1],pz:g===4?p[2]:''}); } }); });
+/* tutte le frasi: come per le parole, la posizione (gradino*30+k) e' il loro numero nei salvataggi */
+const FR=[], NF=30; const maiu=t=>t.charAt(0).toUpperCase()+t.slice(1);
+ARCHF.forEach((b,g)=>b.split('\n').forEach((l,k)=>{ const p=l.split('|'), o={i:g*NF+k,g,t:p[0],c:p[1]};
+  if(o.t==='k'){ o.f=p[2]; o.op=p[3].split('/'); o.s=maiu(o.f.replace('___',o.op[0])); }
+  else if(o.t==='q'){ o.f=p[2]; o.d=p[3]; o.op=p[4].split('/'); o.s=o.f||o.op[0]; }
+  else if(o.t==='o'){ o.P=p[2].split('~'); o.dx=p[3]; o.s=o.P.join(' '); }
+  else { o.s=p[2].replace(/\^/g,''); o.sg=o.t==='p'?'.':','; const T=p[2].split(' '), n=T.length-1; o.T=[]; o.J=[]; T.forEach((w,j)=>{ const nome=w[0]==='^'; w=w.replace('^',''); if(o.t==='p'&&j&&o.J.includes(j-1)&&!nome) w=w.charAt(0).toLowerCase()+w.slice(1); if(j<n&&w.endsWith(o.sg)){ o.J.push(j); w=w.slice(0,-1); } o.T.push(w); }); }
+  FR.push(o); }));
+/* i due argomenti: stesso motore, dati e salvataggi separati */
+const ARG={
+ d:{n:'Doppie',cod:'DOP',L:LEZ,SEZ,P:W,per:50,m:'m',g:'g',att:'att',comp:'comp',st:'st',stf:'stf',sto:STORIA,err:['manca','troppa','altro'],errN:['doppie dimenticate','doppie di troppo','altre lettere'],cosa:'parole'},
+ f:{n:'Frasi',cod:'FRA',L:LEZF,SEZ:SEZF,P:FR,per:NF,m:'fm',g:'fg',att:'fatt',comp:'fcomp',st:'fst',stf:'fstf',sto:STORIAF,err:['ordine','segni','senso'],errN:['ordine dei pezzi','punti e virgole','legami e senso'],cosa:'frasi'}};
+const dato=(k,t='d')=>A[ARG[t][k]];
 /* sillabe italiane: la doppia si spezza, s + consonante va avanti */
 function sillabe(w){ if(/(ria|polizia)$/.test(w)) return [...sillabe(w.slice(0,-1)),'a']; const V='aeiouàèéìíòóùú', forti='aeoàèéòóìù', v=c=>V.includes(c), out=[]; let cur='', i=0; const n=w.length;
   while(i<n){ while(i<n&&!v(w[i])) cur+=w[i++];
@@ -744,21 +1138,22 @@ const nodoppie=t=>t.replace(/([bcdfghlmnpqrstvz])\1+/g,'$1');
 const norm=t=>String(t||'').trim().toLowerCase().replace(/[’`]/g,"'").replace(/\s+/g,' ').replace(/[.,;!?]+$/,'');
 function diagnosi(t,w){ t=norm(t); w=norm(w); if(t===w) return 'ok'; if(nodoppie(t)===nodoppie(w)) return t.length<w.length?'manca':t.length>w.length?'troppa':'altro'; return 'altro'; }
 /* ======================= DATI SALVATI ======================= */
-const SAVE='parole-in-pratica-v1', VER=1, IV=[1,3,7,16,35], SET0={ff:0,fs:1,sp:0,sf:'chiaro',vel:1,voce:''};
+const SAVE='parole-in-pratica-v1', VER=2, IV=[1,3,7,16,35], SET0={ff:0,fs:1,sp:0,sf:'chiaro',vel:1,voce:'',tt:'m'};
 const oggi=()=>{ const d=new Date(); return Math.floor((d.getTime()-d.getTimezoneOffset()*60000)/864e5); };
 const data=n=>new Date(n*864e5).toLocaleDateString('it-IT',{day:'numeric',month:'long',timeZone:'UTC'});
-const nuovoAl=()=>({m:{},g:{},x:{},di:[],tu:0,gg:{},att:0,comp:null,st:null,stf:0,lez:null,tn:null,set:{...SET0}});
+const nuovoAl=()=>({m:{},g:{},x:{},di:[],tu:0,gg:{},att:0,comp:null,st:null,stf:0,fm:{},fg:{},fatt:0,fcomp:null,fst:null,fstf:0,lez:null,tn:null,set:{...SET0}});
 const nI=(v,a,b,d=0)=>Number.isFinite(+v)?Math.max(a,Math.min(b,Math.round(+v))):d, st=(v,n)=>String(v??'').slice(0,n), ob=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{};
+function pulisciComp(q){ if(!q) return null; const c=ob(q), G=(Array.isArray(c.g)?c.g:[]).map(z=>nI(z,0,7)); return G.length?{g:[...new Set(G)],d:nI(c.d,1,3,1),id:st(c.id,4).replace(/\W/g,''),r:Object.fromEntries(G.map(z=>[z,[nI((ob(c.r)[z]||[])[0],0,999),nI((ob(c.r)[z]||[])[1],0,999)]])),e:[0,1,2].map(i=>nI((c.e||[])[i],0,999)),tu:nI(c.tu,0,999)}:null; }
 /* ogni dato letto da fuori (salvataggio o codice) passa di qui: valori strani non entrano */
-function pulisciAl(o){ o=ob(o); const a=nuovoAl(), BIG=1e6; for(const [k,v] of Object.entries(ob(o.m))) if(W[k]&&Array.isArray(v)) a.m[+k]=[nI(v[0],0,5),nI(v[1],0,BIG),nI(v[2],0,BIG)];
-  for(const [k,v] of Object.entries(ob(o.g))) if(LEZ[k]) a.g[+k]={t:nI(ob(v).t,0,BIG),o:nI(ob(v).o,0,BIG),d:(Array.isArray(ob(v).d)?v.d:[]).slice(0,9).map(z=>nI(z,0,BIG)),e:[0,1,2].map(i=>nI((ob(v).e||[])[i],0,BIG)),u:v.u===undefined?undefined:nI(v.u,0,10)};
-  for(const [k,v] of Object.entries(ob(o.x))) if(/^[coe]\d{1,2}$/.test(k)) a.x[k]=nI(v,0,BIG);
+function pulisciAl(o){ o=ob(o); const a=nuovoAl(), BIG=1e6; for(const t in ARG){ const R=ARG[t]; for(const [k,v] of Object.entries(ob(o[R.m]))) if(R.P[k]&&Array.isArray(v)) a[R.m][+k]=[nI(v[0],0,5),nI(v[1],0,BIG),nI(v[2],0,BIG)];
+   for(const [k,v] of Object.entries(ob(o[R.g]))) if(R.L[k]) a[R.g][+k]={t:nI(ob(v).t,0,BIG),o:nI(ob(v).o,0,BIG),d:(Array.isArray(ob(v).d)?v.d:[]).slice(0,9).map(z=>nI(z,0,BIG)),e:[0,1,2].map(i=>nI((ob(v).e||[])[i],0,BIG)),u:ob(v).u===undefined?undefined:nI(v.u,0,10)};
+   a[R.att]=nI(o[R.att],0,7); a[R.stf]=nI(o[R.stf],0,999); a[R.comp]=pulisciComp(o[R.comp]); }
+  for(const [k,v] of Object.entries(ob(o.x))) if(/^[coehs]\d{1,2}$/.test(k)) a.x[k]=nI(v,0,BIG);
   a.di=(Array.isArray(o.di)?o.di:[]).slice(-200).map(d=>{ d=ob(d); return {d:nI(d.d,0,BIG),k:st(d.k,8),t:st(d.t,600),n:st(d.n,500)}; });
-  a.tu=nI(o.tu,0,BIG); for(const [k,v] of Object.entries(ob(o.gg)).slice(-400)) a.gg[nI(k,0,BIG)]=nI(v,0,999); a.att=nI(o.att,0,7); a.stf=nI(o.stf,0,999);
-  if(o.comp){ const c=ob(o.comp), G=(Array.isArray(c.g)?c.g:[]).map(z=>nI(z,0,7)); if(G.length) a.comp={g:[...new Set(G)],d:nI(c.d,1,3,1),id:st(c.id,4).replace(/\W/g,''),r:Object.fromEntries(G.map(z=>[z,[nI((ob(c.r)[z]||[])[0],0,999),nI((ob(c.r)[z]||[])[1],0,999)]])),e:[0,1,2].map(i=>nI((c.e||[])[i],0,999)),tu:nI(c.tu,0,999)}; }
-  const s=ob(o.set); a.set={ff:nI(s.ff,0,4),fs:nI(s.fs,0,4,1),sp:nI(s.sp,0,3),sf:['chiaro','crema','grigio','azzurro','scuro'].includes(s.sf)?s.sf:'chiaro',vel:nI(s.vel,0,2,1),voce:st(s.voce,120)}; return a; }
+  a.tu=nI(o.tu,0,BIG); for(const [k,v] of Object.entries(ob(o.gg)).slice(-400)) a.gg[nI(k,0,BIG)]=nI(v,0,999);
+  const s=ob(o.set); a.set={ff:nI(s.ff,0,4),fs:nI(s.fs,0,4,1),sp:nI(s.sp,0,3),sf:['chiaro','crema','grigio','azzurro','scuro'].includes(s.sf)?s.sf:'chiaro',vel:nI(s.vel,0,2,1),voce:st(s.voce,120),tt:['m','d','f'].includes(s.tt)?s.tt:'m'}; return a; }
 /* se un giorno cambia il formato: qui si convertono i salvataggi vecchi, un gradino di versione alla volta */
-function migra(o){ o=ob(o); const s={v:VER,cur:'Io',al:{}}; for(const [k,v] of Object.entries(ob(o.al))){ const n=nomeOk(k); if(!n) continue; s.al[n]=pulisciAl(v); s.al[n].lez=ob(v).lez||null; s.al[n].tn=ob(v).tn||null; s.al[n].st=ob(v).st||null; } if(!Object.keys(s.al).length) s.al.Io=nuovoAl(); s.cur=s.al[o.cur]?o.cur:Object.keys(s.al)[0]; return s; }
+function migra(o){ o=ob(o); const s={v:VER,cur:'Io',al:{}}; for(const [k,v] of Object.entries(ob(o.al))){ const n=nomeOk(k); if(!n) continue; s.al[n]=pulisciAl(v); s.al[n].lez=ob(v).lez||null; s.al[n].tn=ob(v).tn||null; s.al[n].st=ob(v).st||null; s.al[n].fst=ob(v).fst||null; } if(!Object.keys(s.al).length) s.al.Io=nuovoAl(); s.cur=s.al[o.cur]?o.cur:Object.keys(s.al)[0]; return s; }
 const nomeOk=t=>{ const n=st(t,60).replace(/[<>&"'`\\]/g,'').trim().slice(0,20); return ['__proto__','constructor','prototype'].includes(n)?'':n; };
 let D, salvaKo=false, A;
 function carica(){ let o=null; try{ o=JSON.parse(localStorage.getItem(SAVE)); }catch(e){} D=migra(o); A=D.al[D.cur]; }
@@ -778,21 +1173,21 @@ const par=(righe,cl='')=>`<div class="par ${cl}"><div>${righe.map(r=>`<p>${esc(r
 function leggiSchermo(){ const L=[]; document.querySelectorAll('#main h1,#main h2,#main h3,#main p,#main li,#main .txt,#main .opz .b,#main .grande,#main .msg,#main summary').forEach(e=>{ if(e.closest('.noread')||e.offsetParent===null||e.parentElement.closest('.msg,.txt,.opz .b')) return; const c=e.cloneNode(true); c.querySelectorAll('.noread').forEach(x=>x.remove()); c.querySelectorAll('.buco,.sl:not(.pieno)').forEach(x=>x.textContent=' … '); const t=c.textContent.trim(); if(t) L.push(t); }); parla(L); }
 /* ======================= SCELTA DELLE PAROLE ======================= */
 const rnd=n=>Math.floor(Math.random()*n), pick=a=>a[rnd(a.length)], mix=a=>{ a=[...a]; for(let i=a.length-1;i>0;i--){ const j=rnd(i+1); [a[i],a[j]]=[a[j],a[i]]; } return a; };
-const vista=i=>A.m[i]?A.m[i][2]:0;
+const vista=(i,t)=>dato('m',t)[i]?dato('m',t)[i][2]:0;
 /* prima le parole mai viste, poi quelle viste da piu' tempo; mai insieme le due parole di una coppia */
-function scegli(gs,n,no=[]){ const usate=new Set(no), out=[]; const P=mix(W.filter(o=>gs.includes(o.g)&&!usate.has(o.i))).sort((a,b)=>vista(a.i)-vista(b.i));
+function scegli(gs,n,no=[],t='d'){ const W=ARG[t].P; const usate=new Set(no), out=[]; const P=mix(W.filter(o=>gs.includes(o.g)&&!usate.has(o.i))).sort((a,b)=>vista(a.i,t)-vista(b.i,t));
   const prendi=(o,forza)=>{ if(out.length>=n||usate.has(o.i)) return; if(!forza&&o.al&&out.some(z=>W[z].w===o.al)) return; usate.add(o.i); out.push(o.i); };
   P.forEach(o=>prendi(o)); P.forEach(o=>prendi(o,1)); return out; }
-const progr=()=>{ let m=0; for(const k in A.m) if(A.m[k][2]>m) m=A.m[k][2]; return m+1; }; /* contatore: dice in che ordine sono state viste */
-const vediW=i=>{ const n=progr(); A.m[i]=A.m[i]?[A.m[i][0],A.m[i][1],n]:[0,0,n]; };
+const progr=t=>{ const M=dato('m',t); let m=0; for(const k in M) if(M[k][2]>m) m=M[k][2]; return m+1; }; /* contatore: dice in che ordine sono state viste */
+const vediW=(i,t)=>{ const n=progr(t), M=dato('m',t); M[i]=M[i]?[M[i][0],M[i][1],n]:[0,0,n]; };
 function scegliX(t,n,filtro){ const L=t==='c'?CAP:ORD; return mix(L.map((_,i)=>i).filter(i=>filtro(L[i]))).sort((a,b)=>(A.x[t+a]||0)-(A.x[t+b]||0)).slice(0,n); }
 const vediX=k=>{ A.x[k]=1+Math.max(0,...Object.values(A.x)); };
-const livello=g=>{ const s=A.g[g]; return !s?1:s.o>=20&&s.d.length>=4?3:s.o>=8&&s.d.length>=2?2:1; };
+const livello=(g,t)=>{ const s=dato('g',t)[g]; return !s?1:s.o>=20&&s.d.length>=4?3:s.o>=8&&s.d.length>=2?2:1; };
 const LIV=['facile','medio','difficile'];
-function segna(g,i,ok,err,comp){ const s=A.g[g]||(A.g[g]={t:0,o:0,d:[],e:[0,0,0]}), j=['manca','troppa','altro'].indexOf(err); s.t++; if(ok){ s.o++; if(!s.d.includes(oggi())&&s.d.length<9) s.d.push(oggi()); } else if(j>=0) s.e[j]++;
-  if(i!==null){ const m=A.m[i]||[0,0,progr()], b=ok?Math.min(5,m[0]+1):0; A.m[i]=[b,oggi()+IV[ok?Math.min(4,b):0],m[2]]; }
-  if(comp&&A.comp&&A.comp.r[g]){ const c=A.comp.r[g]; c[0]++; if(ok) c[1]++; else if(j>=0) A.comp.e[j]++; }
-  while(A.att<7&&livello(A.att)>=2) A.att++; }
+function segna(g,i,ok,err,comp,t='d'){ const G=dato('g',t), M=dato('m',t), C=dato('comp',t), s=G[g]||(G[g]={t:0,o:0,d:[],e:[0,0,0]}), j=ARG[t].err.indexOf(err); s.t++; if(ok){ s.o++; if(!s.d.includes(oggi())&&s.d.length<9) s.d.push(oggi()); } else if(j>=0) s.e[j]++;
+  const m=M[i]||[0,0,progr(t)], b=ok?Math.min(5,m[0]+1):0; M[i]=[b,oggi()+IV[ok?Math.min(4,b):0],m[2]];
+  if(comp&&C&&C.r[g]){ const c=C.r[g]; c[0]++; if(ok) c[1]++; else if(j>=0) C.e[j]++; }
+  while(dato('att',t)<7&&livello(dato('att',t),t)>=2) A[ARG[t].att]++; }
 /* ======================= ESERCIZI =======================
    x.t: w parola (m 1 scegli, 2 completa, 3 dettato, 0 insieme), c capire, o ordinare, e Ernesto, s storia */
 const nX=(o)=>({n:0,ok:0,fin:0,msg:'',txt:'',...o}); /* n = tentativi sbagliati */
@@ -807,7 +1202,7 @@ function fatto(o,extra=''){ return `<div class="fatto"><div class="et noread">Si
 const campo=(x,l='Scrivi qui')=>`<input class="inp" id="inp" data-i="txt" value="${esc(x.txt)}" aria-label="${l}" placeholder="${l}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done">`;
 const messaggio=x=>`<div aria-live="polite">${x.msg?`<div class="msg">${esc(x.msg)}</div>`:''}</div>`;
 const pulsV=(t='Controlla')=>`<button class="b p largo" data-a="ver">${t}</button>`;
-function tip(g){ return LEZ[g].tr; }
+function tip(g,t='d'){ return ARG[t].L[g].tr; }
 const leggoIo=()=>vista_==='lezione'&&A.lez&&A.lez.io;
 function htmlW(x){ const o=W[x.i], [a,b,z]=posto(o.f,o.w), frase=h=>cornice(o.c,`<div class="txt">${esc(a)}${h}${esc(z)}</div>`), vo=haVoce(), io=leggoIo();
   const asc=`<div class="fila noread">${vo?`${spk([o.f,o.w],'Ascolta la frase e la parola')}<span class="mini">frase</span>${spk(o.w,'Ascolta solo la parola')}<span class="mini">parola</span><button class="b l" data-a="piano">Più piano</button>`:''}${io?`<details style="margin:0"><summary>Solo per chi detta</summary><p>${esc(o.f)}</p><p class="grande">${evid(o)}</p></details>`:''}</div>`;
@@ -823,19 +1218,20 @@ function scelta(x,o,frase,asc){ if(o.al){ const c=[o.w,o.al].sort((a,b)=>a.lengt
   return `<h3>${Q.length>1?'Una lettera o due, in ogni punto?':'Una lettera o due?'}</h3>${o.pz?`<p>${esc(o.pz)}</p>`:''}${frase('<span class="buco">&nbsp;</span>')}<div class="grande">${parola}</div>${asc}<div class="slo">${Q.map((s,i)=>`<div role="group" aria-label="Punto ${i+1}">${[1,2].map(k=>`<button class="b ${x.pk[i]===k?'on':''}" data-a="slot" data-v="${i}.${k}" aria-pressed="${x.pk[i]===k}">${s.x[0].repeat(k)}<small>${k===1?'una':'doppia'}</small></button>`).join('')}</div>`).join('')}</div>${messaggio(x)}<div class="fila">${pulsV()}</div>`; }
 function scrivi(x,o,frase,asc,vede){ const vo=haVoce(); return `<h3>${vede?'Scrivi la parola che manca.':'Ascolta la frase. Poi scrivi la parola ripetuta alla fine.'}</h3>${o.pz&&x.m!==3?`<p>${esc(o.pz)}</p>`:''}${vede?frase('<span class="buco">&nbsp;</span>'):''}${asc}<div class="fila">${campo(x)}</div>${messaggio(x)}<div class="fila">${pulsV()}${!vo&&x.m?'<button class="b" data-a="copri">Guarda di nuovo</button>':''}</div>`; }
 function htmlC(x){ const [,c,t,r,q,op,sp]=CAP[x.i]; return `${cornice(c,`<h3>${esc(t)}</h3><ul>${r.map(z=>`<li>${esc(z)}</li>`).join('')}</ul>`,1)}<div class="fila noread">${spkT([t,...r],'Ascolta il testo')}</div><div class="par"><div><h3>${esc(q)}</h3></div>${spk(q,'Ascolta la domanda')}</div>${x.fin?`<div class="fatto"><b>${esc(op[0])}</b><p>${esc(sp)}</p></div>`:`<div class="opz lun">${x.or.map(k=>`<button class="b ${x.pk===k?'on':''}" data-a="cap" data-v="${k}" aria-pressed="${x.pk===k}">${esc(op[k])}</button>`).join('')}</div>${messaggio(x)}<div class="fila">${pulsV()}</div>`}`; }
+const pezziH=(x,P)=>`<div class="riga" aria-label="La tua frase">${x.pk.map((k,i)=>`<button class="b" data-a="togli" data-v="${i}">${esc(P[k])}</button>`).join('')}</div><div class="fila pezzi">${x.or.filter(k=>!x.pk.includes(k)).map(k=>`<button class="b" data-a="metti" data-v="${k}">${esc(P[k])}</button>`).join('')}</div><p class="mini">Tocca un pezzo per metterlo. Toccalo di nuovo per toglierlo.</p>`;
 function htmlO(x){ const P=ORD[x.i][1]; if(x.fin) return `<h3>Adesso la frase sta in piedi</h3><div class="fatto"><div class="par"><div><p class="txt">${esc(P.join(' '))}</p></div>${spk(P.join(' '))}</div></div>`;
-  return `<h3>La frase è caduta dal vassoio. Rimetti i pezzi in ordine.</h3><div class="riga" aria-label="La tua frase">${x.pk.map((k,i)=>`<button class="b" data-a="togli" data-v="${i}">${esc(P[k])}</button>`).join('')}</div><div class="fila pezzi">${x.or.filter(k=>!x.pk.includes(k)).map(k=>`<button class="b" data-a="metti" data-v="${k}">${esc(P[k])}</button>`).join('')}</div><p class="mini">Tocca un pezzo per metterlo. Toccalo di nuovo per toglierlo.</p>${messaggio(x)}<div class="fila">${pulsV()}${x.pk.length?spkT(x.pk.map(k=>P[k]).join(' '),'Ascolta la tua frase'):''}</div>`; }
+  return `<h3>La frase è caduta dal vassoio. Rimetti i pezzi in ordine.</h3>${pezziH(x,P)}${messaggio(x)}<div class="fila">${pulsV()}${x.pk.length?spkT(x.pk.map(k=>P[k]).join(' '),'Ascolta la tua frase'):''}</div>`; }
 function htmlE(x){ const e=ERNP[x.g][x.k]; if(x.fin){ const o=trovaO(e.si); return `${cornice(e.c,`<div class="txt">${esc(e.a)}<b>${esc(e.si)}</b>${esc(e.z)}</div>`)}<div class="fatto"><div class="et noread">Si scrive così</div><div class="par"><div><div class="grande">${o}</div></div>${spk(e.a+e.si+e.z)}</div></div>`; }
   const guaio=`<div class="par"><div><p>${esc(e.d)}</p></div>${spk(e.d)}</div>`;
   if(x.st===1) return `<h3>Trovata. Come doveva scriverla?</h3>${cornice(e.c,`<div class="txt">${esc(e.a)}<span class="buco">&nbsp;</span>${esc(e.z)}</div>`)}${guaio}<div class="fila">${spkT(e.a+e.si+e.z,'Ascolta la frase giusta')}${campo(x)}</div>${messaggio(x)}<div class="fila">${pulsV()}</div>`;
   const parole=(e.a+e.no+e.z).split(' '), k=(e.a.match(/ /g)||[]).length; return `<h3>Ernesto ha scritto questo. Una parola non va: toccala.</h3><div class="cor ${e.c}"><div class="et noread">${CTX[e.c]}</div><div class="txt"><span class="parole" style="justify-content:${'ms'.includes(e.c)?'center':'flex-start'}">${parole.map((p,i)=>`<button data-a="tocca" data-v="${i===k?1:0}">${esc(p)}</button>`).join('')}</span></div></div><h3>Che cosa è successo</h3>${guaio}<div class="fila">${spkT(e.a+e.no+e.z,'Ascolta quello che ha scritto')}</div>${messaggio(x)}`; }
 const trovaO=w=>{ const o=W.find(z=>z.w===w.toLowerCase()); if(o) return evid(o); return esc(w).replace(/([bcdfglmnprstvz])\1/gi,'<mark>$&</mark>'); };
-function htmlS(x){ const o=trovaO(x.w); if(x.fin) return ''; return `${cornice('n',`<div class="txt">${esc(x.f).replace('___','<span class="buco">&nbsp;</span>')}</div>`)}<div class="fila noread">${spkT(x.scr?x.f.replace('___',x.w):x.f,'Ascolta la frase')}</div>${x.scr?(!haVoce()&&!x.cop?`<div class="grande">${o}</div><div class="fila"><button class="b p largo" data-a="copri">Copri e scrivi</button></div>`:`<div class="fila">${campo(x)}</div>${messaggio(x)}<div class="fila">${pulsV('Consegna il biglietto')}</div>`):`<div class="opz">${[x.w,x.no].sort((a,b)=>a.length-b.length).map(w=>`<button class="b" data-a="sto" data-v="${w}">${w}</button>`).join('')}</div>`}`; }
-const htmlX=x=>({w:htmlW,c:htmlC,o:htmlO,e:htmlE,s:htmlS}[x.t](x));
+function htmlS(x){ if(x.fin) return ''; if(x.gi) return x.P?`${pezziH(x,x.P)}${messaggio(x)}<div class="fila">${pulsV('Consegna il biglietto')}${x.pk.length?spkT(x.pk.map(k=>x.P[k]).join(' '),'Ascolta la tua frase'):''}</div>`:`<h3>Quale biglietto lascia Ernesto?</h3><div class="opz lun">${x.or.map(k=>`<div class="par"><div><button class="b" style="width:100%" data-a="sto" data-v="${k}">${esc(k?x.sb:x.gi)}</button></div>${spk(k?x.sb:x.gi)}</div>`).join('')}</div>`; const o=trovaO(x.w); return `${cornice('n',`<div class="txt">${esc(x.f).replace('___','<span class="buco">&nbsp;</span>')}</div>`)}<div class="fila noread">${spkT(x.scr?x.f.replace('___',x.w):x.f,'Ascolta la frase')}</div>${x.scr?(!haVoce()&&!x.cop?`<div class="grande">${o}</div><div class="fila"><button class="b p largo" data-a="copri">Copri e scrivi</button></div>`:`<div class="fila">${campo(x)}</div>${messaggio(x)}<div class="fila">${pulsV('Consegna il biglietto')}</div>`):`<div class="opz">${[x.w,x.no].sort((a,b)=>a.length-b.length).map(w=>`<button class="b" data-a="sto" data-v="${w}">${w}</button>`).join('')}</div>`}`; }
+const htmlX=x=>({w:htmlW,c:htmlC,o:htmlO,e:htmlE,s:htmlS,f:htmlF,h:htmlH}[x.t](x));
 /* controllo: restituisce true quando l'esercizio e' finito */
 const AIUTO={manca:'Quasi. Una lettera va raddoppiata. Riascolta e dividi la parola in sillabe.',troppa:'Quasi. C\'è una lettera doppia di troppo.',altro:'C\'è una lettera diversa. Riascolta la parola, un pezzo alla volta.'};
-function chiudi(x,sol){ x.fin=1; x.sol=sol?1:0; x.ok=!x.n&&!sol?1:0; x.msg=''; x.txt=''; if(x.dopo) return; const c=x.comp; if(x.t==='w') segna(W[x.i].g,x.i,x.ok,x.err,c); }
-function verifica(x){ const sbaglia=(m,e)=>{ x.n++; if(e&&!x.err) x.err=e; if(x.n>=(x.uno?1:3)) return chiudi(x,1); x.msg=m; };
+function chiudi(x,sol){ x.fin=1; x.sol=sol?1:0; x.ok=!x.n&&!sol?1:0; x.msg=''; x.txt=''; if(x.dopo) return; const c=x.comp; if(x.t==='w') segna(W[x.i].g,x.i,x.ok,x.err,c); if(x.t==='f') segna(FR[x.i].g,x.i,x.ok,x.err,c,'f'); }
+function verifica(x){ if(x.t==='f') return verificaF(x); if(x.t==='h'){ if(x.pk===null){ x.msg='Prima scegli una risposta.'; return; } if(x.pk===0) return chiudi(x); x.or=x.or.filter(k=>k!==x.pk); x.pk=null; x.n++; if(x.or.length<2) return chiudi(x,1); x.msg='Prova a leggerla così: Ernesto capirebbe?'; return; } const sbaglia=(m,e)=>{ x.n++; if(e&&!x.err) x.err=e; if(x.n>=(x.uno?1:3)) return chiudi(x,1); x.msg=m; };
   if(x.t==='w'){ const o=W[x.i], sc=x.m===1||(x.m===0&&x.p===1);
     if(sc&&o.al){ if(!x.pk[0]){ x.msg='Prima scegli una parola.'; return; } if(x.pk[0]===o.w) return x.m===0?(x.p=2,x.msg=''):chiudi(x); const e=o.w.length>o.al.length?'manca':'troppa'; x.pk=[]; return sbaglia(x.n?tip(o.g):'Rileggi tutta la frase. Il senso torna?',e); }
     if(sc){ const Q=o.S.filter(s=>s.x); if(Q.some((_,i)=>!x.pk[i])){ x.msg='Scegli una lettera o due in ogni punto.'; return; } const ko=Q.map((s,i)=>x.pk[i]===s.x.length); if(ko.every(Boolean)) return x.m===0?(x.p=2,x.msg=''):chiudi(x); const j=ko.indexOf(false), e=Q[j].x.length===2?'manca':'troppa'; x.pk=x.pk.map((v,i)=>ko[i]?v:0); return sbaglia(x.n?tip(o.g):'Un punto non torna. Di\' la parola piano: lì la voce si ferma o corre?',e); }
@@ -843,32 +1239,66 @@ function verifica(x){ const sbaglia=(m,e)=>{ x.n++; if(e&&!x.err) x.err=e; if(x.
   if(x.t==='c'){ if(x.pk===null){ x.msg='Prima scegli una risposta.'; return; } if(x.pk===0) return chiudi(x); x.or=x.or.filter(k=>k!==x.pk); x.pk=null; x.n++; if(x.or.length<2) return chiudi(x,1); x.msg='Non è questa. Torna al testo e cerca la riga che risponde.'; return; }
   if(x.t==='o'){ const P=ORD[x.i][1]; if(x.pk.length<P.length){ x.msg='Manca ancora qualche pezzo.'; return; } if(x.pk.every((k,i)=>k===i)) return chiudi(x); let j=0; while(x.pk[j]===j) j++; x.pk=x.pk.slice(0,j); return sbaglia(x.n?'Chi fa l\'azione? Comincia da lì, poi che cosa fa.':j?'Fin qui va bene. Continua da questo punto.':'Cerca il pezzo con la maiuscola: è il primo.'); }
   if(x.t==='e'){ const e=ERNP[x.g][x.k]; if(!norm(x.txt)){ x.msg='Prima scrivi la parola.'; return; } const d=diagnosi(x.txt,e.si); if(d==='ok') return chiudi(x); x.txt=''; return sbaglia(AIUTO[d],d); }
+  if(x.t==='s'&&x.P){ if(x.pk.length<x.P.length){ x.msg='Manca ancora qualche pezzo.'; return; } if(x.pk.every((k,i)=>k===i)) return storiaRisposta(true); let j=0; while(x.pk[j]===j) j++; x.pk=x.pk.slice(0,j); return storiaRisposta(false); }
   if(x.t==='s'){ if(!norm(x.txt)){ x.msg='Prima scrivi la parola.'; return; } const d=diagnosi(x.txt,x.w); x.txt=''; return storiaRisposta(d==='ok'); } }
+/* ======================= ESERCIZI SULLE FRASI ======================= */
+const corta=s=>s.split(' ').length<=9; /* solo le frasi corte si riscrivono per intero */
+const xF=(i,m)=>{ vediW(i,'f'); const o=FR[i], x=nX({t:'f',i,m,p:0,w:0,pk:o.t==='o'||o.sg?[]:null}); if(o.op){ x.or=[...o.op.keys()]; if(m<2&&o.t==='k') x.or=[0,1]; if(o.op[0].length>1||o.t==='q') x.or=mix(x.or); }
+  if(o.t==='o'){ const n=o.P.length+(m>1?1:0); do x.or=mix([...Array(n).keys()]); while(x.or.every((z,j)=>z===j)); } if(m===0){ const E=FR.filter(q=>q.g===o.g&&q.t===o.t&&q.i!==i); x.es=(E.length?pick(E):o).i; } return x; };
+const serveScr=x=>(x.m===3||x.m===0)&&FR[x.i].t!=='q'&&corta(FR[x.i].s);
+const SEGNI={'?':'punto di domanda','!':'esclamazione','.':'punto',',':'virgola',':':'due punti'};
+const fattoF=(o,extra='')=>`<div class="fatto"><div class="et noread">${o.t==='q'&&o.f?'La risposta':'Così sta in piedi'}</div><div class="par"><div><p class="txt">${o.t==='q'?`<b>${esc(o.op[0])}</b>`:o.t==='k'?esc(o.f).replace('___',`<mark>${esc(o.op[0])}</mark>`):o.sg?esc(o.s).replace(o.sg==='.'?/\.(?= )/g:/,/g,`<mark>${o.sg}</mark>`):esc(o.s)}</p></div>${spk(o.t==='q'?(o.f?[o.f,o.op[0]]:o.op[0]):o.s)}</div>${extra}</div>`;
+const parlata=(x,o)=>{ if(o.sg) return x.m<2?spkT(o.s,'Ascolta: dove si ferma la voce?'):spkT(o.T.join(' '),'Ascolta le parole, senza pause'); if(o.t==='q') return o.f?spkT([o.f,o.d],'Ascolta la frase e la domanda'):spkT([o.d,...x.or.map(k=>o.op[k])],'Ascolta tutte le frasi'); return spkT(o.f,'Ascolta la frase'); };
+function htmlF(x){ const o=FR[x.i], L=LEZF[o.g]; if(x.fin) return (o.t==='q'&&o.f?cornice(o.c,`<div class="txt">${esc(o.f)}</div>`):'')+(o.t==='q'?`<h3>${esc(o.d)}</h3>`:'')+fattoF(o,x.n>=2||x.sol?`<p>${esc(L.tr)}</p>`:'');
+  let cap=''; if(x.m===0){ cap=`<p class="mini noread">${['Guarda','Decidi',serveScr(x)?'Scrivi':'Dilla'].map((p,i)=>i===x.p?`<b>${i+1}. ${p}</b>`:`${i+1}. ${p}`).join(' &nbsp; ')}</p>`; const guida=`<ol class="guida">${L.ps.map(p=>`<li>${esc(p)}</li>`).join('')}</ol>`;
+    if(x.p===0){ const e=FR[x.es]; return `${cap}<h3>Un esempio già fatto</h3>${e.t==='q'&&e.f?cornice(e.c,`<div class="txt">${esc(e.f)}</div>`):''}${e.t==='q'?`<p>${esc(e.d)}</p>`:''}${fattoF(e)}<h3 style="margin-top:16px">Le domande da farsi</h3>${guida}<div class="fila"><button class="b p largo" data-a="passo">Adesso una nuova</button></div>`; }
+    if(x.p===2&&!x.w) return `${cap}${fattoF(o)}<p>Dilla ad alta voce. Le pause vanno dove ci sono i segni.</p><div class="fila"><button class="b p largo" data-a="detta">Fatto</button></div>`;
+    if(x.p===1) cap+=guida; }
+  if(x.w) return `${cap}<h3>Adesso scrivila tutta.</h3>${x.cop||haVoce()?`<p>${haVoce()?'Ascoltala, oppure ricordala.':'Scrivila a memoria.'}</p>${spkT(o.s,'Ascolta la frase')}`:`<p class="txt">${esc(o.s)}</p><div class="fila"><button class="b p largo" data-a="copri">Copri e scrivi</button></div>`}${x.cop||haVoce()?`<div class="fila">${campo(x,'Scrivi la frase').replace('class="inp"','class="inp frase"')}</div>${messaggio(x)}<div class="fila">${pulsV()}<button class="b" data-a="riv">Fammela rivedere</button></div>`:''}${x.riv?`<p class="txt">${esc(o.s)}</p>`:''}`;
+  let h=''; if(o.t==='k') h=`<h3>Che cosa ci vuole?</h3>${cornice(o.c,`<div class="txt">${esc(o.f).replace('___','<span class="buco">&nbsp;</span>')}</div>`)}${parlata(x,o)}<div class="opz">${x.or.map(k=>`<button class="b ${x.pk===k?'on':''}" data-a="cap" data-v="${k}" aria-pressed="${x.pk===k}">${esc(o.op[k])}${SEGNI[o.op[k]]?`<br><small style="font-weight:400;font-size:.7em">${SEGNI[o.op[k]]}</small>`:''}</button>`).join('')}</div>`;
+  else if(o.t==='q') h=`${o.f?cornice(o.c,`<div class="txt">${esc(o.f)}</div>`):''}<h3>${esc(o.d)}</h3>${parlata(x,o)}<div class="opz lun">${x.or.map(k=>`<button class="b ${x.pk===k?'on':''}" data-a="cap" data-v="${k}" aria-pressed="${x.pk===k}">${esc(o.op[k])}</button>`).join('')}</div>`;
+  else if(o.t==='o') h=`<h3>Rimetti i pezzi in ordine.${x.m>1?' Un pezzo è di troppo.':''}</h3>${pezziH(x,[...o.P,o.dx])}${x.pk.length?spkT(x.pk.map(k=>[...o.P,o.dx][k]).join(' '),'Ascolta la tua frase'):''}`;
+  else { const n=o.J.length, nome=o.sg==='.'?(n>1?'punti':'punto'):(n>1?'virgole':'virgola'); h=`<h3>${o.sg==='.'?'Dove finisce ogni idea? Tocca la parola prima del punto.':'Dove va la virgola? Tocca la parola che viene prima.'}</h3>${x.m<2?`<p>${n>1?`Mancano ${n} ${nome}.`:`Manca ${o.sg==='.'?'un punto':'una virgola'}.`}</p>`:''}<div class="cor ${o.c}"><div class="et noread">${CTX[o.c]}</div><div class="txt"><span class="parole">${o.T.map((w,j)=>{ const su=x.pk.includes(j), ma=o.sg==='.'&&x.pk.includes(j-1); return `<button data-a="seg" data-v="${j}" class="${su?'on':''}" aria-pressed="${su}" ${j===o.T.length-1?'disabled':''}>${esc(ma?maiu(w):w)}${su?`<b>${o.sg}</b>`:''}</button>`; }).join('')}</span></div></div>${parlata(x,o)}`; }
+  return `${cap}${h}${messaggio(x)}<div class="fila">${pulsV()}</div>`; }
+function verificaF(x){ const o=FR[x.i], bene=()=>{ x.msg=''; if(x.m===0){ x.p=2; if(serveScr(x)) x.w=1; return; } if(serveScr(x)&&!x.uno){ x.w=1; x.nw=0; return; } chiudi(x); }, sbaglia=(m,e)=>{ x.n++; if(!x.err) x.err=e; if(x.n>=(x.uno?1:3)) return chiudi(x,1); x.msg=x.n>1?tip(o.g,'f'):m; };
+  if(x.w){ const pul=t=>norm(t).replace(/[.,;:!?"]/g,' ').replace(/\s+/g,' ').trim().split(' '), a=pul(x.txt), b=pul(o.s); if(!norm(x.txt)){ x.msg='Prima scrivi la frase.'; return; } const j=b.findIndex((w,i)=>w!==a[i]);
+    if(j<0&&a.length===b.length){ if(!/[.!?]\s*$/.test(x.txt)&&!x.punto){ x.punto=1; x.msg='Le parole ci sono tutte. Manca il segno alla fine.'; return; } return chiudi(x); }
+    x.nw=(x.nw||0)+1; x.riv=0; if(x.nw>=3){ x.err=x.err||'senso'; x.n=Math.max(1,x.n); return chiudi(x,1); } x.msg=j<0?'Hai aggiunto qualcosa alla fine. Rileggi.':j===0?'Controlla la prima parola.':`Va bene fino a "${b.slice(Math.max(0,j-2),j).join(' ')}". Controlla la parola dopo.`; return; }
+  if(o.op){ if(x.pk===null){ x.msg='Prima scegli una risposta.'; return; } if(x.pk===0) return bene(); if(o.op.length>2&&x.or.length>1&&!(o.t==='k'&&x.m<2)) x.or=x.or.filter(k=>k!==x.pk); x.pk=null; if(x.or.length<2){ x.err=x.err||'senso'; x.n=3; return chiudi(x,1); } return sbaglia(o.t==='k'?'Rileggi la frase intera con quella parola. Ha senso?':'Non è questa. Rileggi piano: chi fa l\'azione? Che cosa dice davvero?',o.t==='k'&&SEGNI[o.op[0]]?'segni':'senso'); }
+  if(o.t==='o'){ if(x.pk.length<o.P.length){ x.msg='Manca ancora qualche pezzo.'; return; } if(x.pk.length===o.P.length&&x.pk.every((k,i)=>k===i)) return bene(); let j=0; while(x.pk[j]===j) j++; x.pk=x.pk.slice(0,Math.min(j,o.P.length)); return sbaglia(j?'Fin qui va bene. Continua da questo punto.':'Cerca il pezzo con la maiuscola: è il primo.','ordine'); }
+  if(!x.pk.length){ x.msg='Tocca almeno una parola.'; return; } const giu=x.pk.filter(j=>o.J.includes(j)), via=x.pk.length-giu.length; if(!via&&giu.length===o.J.length) return bene(); x.pk=giu; sbaglia(via?`Ho tolto ${via>1?'i segni':'il segno'} dove l'idea non era finita. Rileggi a voce.`:'Quelli messi vanno bene. Ne manca ancora.','segni'); }
+/* correggi Ernesto, con le frasi */
+const ERNFP=ERNF.map(b=>b.split('\n').map(l=>{ const p=l.split('|'), P=[]; let k=-1, op, no, resto=p[1]; const m=/\{(.+?)>(.+?)\}/.exec(resto); no=m[1]; op=m[2].split('/'); resto.slice(0,m.index).split('~').filter(Boolean).forEach(z=>P.push(z)); k=P.length; P.push(no); const dopo=resto.slice(m.index+m[0].length); const att=dopo&&dopo[0]!=='~'?/^[^~]*/.exec(dopo)[0]:''; dopo.slice(att.length).split('~').filter(Boolean).forEach(z=>P.push(z)); return {c:p[0],P,k,no,op,att,d:p[2]}; }));
+const fraseH=(e,z)=>{ const P=[...e.P]; P[e.k]=z+e.att; return P.join(' '); };
+const xH=(g,k)=>{ vediX('h'+(g*6+k)); return nX({t:'h',g,k,st:0,pk:null,or:mix([...ERNFP[g][k].op.keys()])}); };
+function htmlH(x){ const e=ERNFP[x.g][x.k], guaio=`<div class="par"><div><p>${esc(e.d)}</p></div>${spk(e.d)}</div>`; if(x.fin){ const s=fraseH(e,'\u0001').split('\u0001'); return `${cornice(e.c,`<div class="txt">${esc(s[0])}<mark>${esc(e.op[0])}</mark>${esc(s[1])}</div>`)}<div class="fila">${spkT(fraseH(e,e.op[0]),'Ascolta la frase giusta')}</div>`; }
+  if(x.st===1) return `<h3>Trovato. Come lo sistemi?</h3>${cornice(e.c,`<div class="txt">${esc(fraseH(e,'___')).replace('___','<span class="buco">&nbsp;</span>')}</div>`)}${guaio}<div class="opz lun">${x.or.map(k=>`<button class="b ${x.pk===k?'on':''}" data-a="cap" data-v="${k}" aria-pressed="${x.pk===k}">${esc(e.op[k])}</button>`).join('')}</div>${messaggio(x)}<div class="fila">${pulsV()}</div>`;
+  return `<h3>Ernesto ha scritto questo. Un pezzo non va: toccalo.</h3><div class="cor ${e.c}"><div class="et noread">${CTX[e.c]}</div><div class="txt"><span class="parole pz">${e.P.map((p,i)=>`<button data-a="tocca" data-v="${i===e.k?1:0}">${esc(i===e.k?p+e.att:p)}</button>`).join('')}</span></div></div><h3>Che cosa è successo</h3>${guaio}<div class="fila">${spkT(fraseH(e,e.no),'Ascolta quello che ha scritto')}</div>${messaggio(x)}`; }
 document.getElementById('def').innerHTML=DEFS;
 /* ======================= CODICI ======================= */
 const LET='ABCDEFGHJKMNPQRSTUVWXYZ', contr=t=>{ let h=7; for(const c of t) h=(h*31+c.charCodeAt(0))%100003; return LET[h%23]+LET[Math.floor(h/23)%23]; };
 const chiudiCod=t=>t+'-'+contr(t);
-const codCompiti=(gs,d)=>chiudiCod(`DOP-C-${gs.map(g=>g+1).join('')}-${d}`);
-const codRitorno=c=>chiudiCod(`DOP-R-${c.id}-${c.g.map(g=>[g+1,...c.r[g]].join('.')).join('-')}-E${c.e.join('.')}-T${c.tu}`);
+const codCompiti=(gs,d,t='d')=>chiudiCod(`${ARG[t].cod}-C-${gs.map(g=>g+1).join('')}-${d}`);
+const codRitorno=(c,t='d')=>chiudiCod(`${ARG[t].cod}-R-${c.id}-${c.g.map(g=>[g+1,...c.r[g]].join('.')).join('-')}-E${c.e.join('.')}-T${c.tu}`);
 const b64=t=>{ const b=new TextEncoder().encode(t); let s=''; for(let i=0;i<b.length;i+=8192) s+=String.fromCharCode(...b.subarray(i,i+8192)); return btoa(s); }, d64=t=>new TextDecoder().decode(Uint8Array.from(atob(t),c=>c.charCodeAt(0)));
-const codProgressi=()=>{ const {lez,tn,st:s,...r}=A, t='PIP1.'+b64(JSON.stringify({n:D.cur,a:r})); return t+'.'+contr(t); };
+const codProgressi=()=>{ const {lez,tn,st:s,fst:s2,...r}=A, t='PIP1.'+b64(JSON.stringify({n:D.cur,a:r})); return t+'.'+contr(t); };
 /* legge un codice qualsiasi. Restituisce {tipo,...} oppure {errore} */
 function leggiCodice(t){ t=String(t||'').replace(/\s+/g,''); const KO={errore:'Questo codice non torna. Controlla di averlo copiato tutto.'}; if(!t) return {errore:'Prima incolla o scrivi un codice.'};
   if(/^PIP1\./i.test(t)){ const p=t.split('.'); if(p.length!==3||contr(p[0].toUpperCase()+'.'+p[1])!==p[2].toUpperCase()) return KO; try{ const o=JSON.parse(d64(p[1])), n=nomeOk(o.n); return n?{tipo:'P',n,a:pulisciAl(o.a)}:KO; }catch(e){ return KO; } }
   t=t.toUpperCase(); const k=t.lastIndexOf('-'); if(k<0||contr(t.slice(0,k))!==t.slice(k+1)) return KO; const c=t.slice(0,k); let m;
-  if(m=/^DOP-C-([1-8]{1,8})-([123])$/.exec(c)) return {tipo:'C',g:[...new Set([...m[1]].map(z=>z-1))].sort(),d:+m[2]};
-  if(m=/^DOP-R-([A-Z0-9]{4})-((?:[1-8]\.\d{1,3}\.\d{1,3}-)+)E(\d{1,3})\.(\d{1,3})\.(\d{1,3})-T(\d{1,3})$/.exec(c)) return {tipo:'R',id:m[1],r:m[2].slice(0,-1).split('-').map(z=>z.split('.').map(Number)),e:[+m[3],+m[4],+m[5]],tu:+m[6]};
+  const a=c.startsWith('FRA')?'f':'d'; if(m=/^(?:DOP|FRA)-C-([1-8]{1,8})-([123])$/.exec(c)) return {tipo:'C',a,g:[...new Set([...m[1]].map(z=>z-1))].sort(),d:+m[2]};
+  if(m=/^(?:DOP|FRA)-R-([A-Z0-9]{4})-((?:[1-8]\.\d{1,3}\.\d{1,3}-)+)E(\d{1,3})\.(\d{1,3})\.(\d{1,3})-T(\d{1,3})$/.exec(c)) return {tipo:'R',a,id:m[1],r:m[2].slice(0,-1).split('-').map(z=>z.split('.').map(Number)),e:[+m[3],+m[4],+m[5]],tu:+m[6]};
   return KO; }
-const righeErr=e=>[['doppie dimenticate',e[0]],['doppie di troppo',e[1]],['altre lettere',e[2]]].filter(z=>z[1]).map(z=>`${z[0]}: ${z[1]}`).join(', ');
-const NC=10; const compFatti=c=>c&&c.g.every(g=>c.r[g][0]>=NC);
+const righeErr=(e,t='d')=>ARG[t].errN.map((n,i)=>[n,e[i]]).filter(z=>z[1]).map(z=>`${z[0]}: ${z[1]}`).join(', ');
+const NC=10, compAttivi=()=>Object.keys(ARG).filter(t=>dato('comp',t)&&!compFatti(dato('comp',t))); const compFatti=c=>c&&c.g.every(g=>c.r[g][0]>=NC);
 function usaCodice(t){ const c=leggiCodice(t); if(c.errore) return c.errore;
-  if(c.tipo==='C'){ A.comp={g:c.g,d:c.d,id:[...Array(4)].map(()=>LET[rnd(23)]).join(''),r:Object.fromEntries(c.g.map(g=>[g,[0,0]])),e:[0,0,0],tu:0}; A.tn=null; salva(); return `Compiti ricevuti: ${c.g.map(g=>LEZ[g].t).join(', ')}. Li trovi nel turno di oggi.`; }
-  if(c.tipo==='R'){ const txt=`Compiti: ${c.r.map(([g,n,o])=>`${LEZ[g-1].t}, ${o} su ${n} al primo colpo`).join('; ')}. Turni: ${c.tu}.${righeErr(c.e)?' Errori: '+righeErr(c.e)+'.':''}`; const v=A.di.find(d=>d.k==='R'+c.id); if(v) Object.assign(v,{t:txt,d:oggi()}); else A.di.push({d:oggi(),k:'R'+c.id,t:txt,n:''}); salva(); return `Scritto nel diario di ${D.cur}. ${txt}`; }
+  if(c.tipo==='C'){ A[ARG[c.a].comp]={g:c.g,d:c.d,id:[...Array(4)].map(()=>LET[rnd(23)]).join(''),r:Object.fromEntries(c.g.map(g=>[g,[0,0]])),e:[0,0,0],tu:0}; A.tn=null; salva(); return `Compiti ricevuti (${ARG[c.a].n}): ${c.g.map(g=>ARG[c.a].L[g].t).join(', ')}. Li trovi nel turno di oggi.`; }
+  if(c.tipo==='R'){ const txt=`Compiti (${ARG[c.a].n}): ${c.r.map(([g,n,o])=>`${ARG[c.a].L[g-1].t}, ${o} su ${n} al primo colpo`).join('; ')}. Turni: ${c.tu}.${righeErr(c.e,c.a)?' Errori: '+righeErr(c.e,c.a)+'.':''}`; const v=A.di.find(d=>d.k==='R'+c.id); if(v) Object.assign(v,{t:txt,d:oggi()}); else A.di.push({d:oggi(),k:'R'+c.id,t:txt,n:''}); salva(); return `Scritto nel diario di ${D.cur}. ${txt}`; }
   UI.imp=c; return ''; }
 /* ======================= STATO DELLO SCHERMO ======================= */
 let vista_='casa', UI={}; const main=()=>$('main');
 function vai(v){ zitto(); vista_=v; UI={}; disegna(); scrollTo(0,0); const h=document.querySelector('#main h1,#main h2'); if(h){ h.tabIndex=-1; h.focus({preventScroll:true}); h.style.outline='none'; } }
-function curX(){ if(vista_==='turno') return A.tn&&!A.tn.fine?A.tn.X[A.tn.i]:null; if(vista_==='lezione') return A.lez&&A.lez.X&&!A.lez.fine?A.lez.X[A.lez.i]:null; if(vista_==='storia') return A.st&&A.st.x; return null; }
+function curX(){ if(vista_==='turno') return A.tn&&!A.tn.fine?A.tn.X[A.tn.i]:null; if(vista_==='lezione') return A.lez&&A.lez.X&&!A.lez.fine?A.lez.X[A.lez.i]:null; if(vista_==='storia') return stoS()&&stoS().x; return null; }
 function stile(){ const s=A.set,r=document.documentElement; r.style.setProperty('--ff',['Verdana,"DejaVu Sans",sans-serif','Arial,Helvetica,sans-serif','"Trebuchet MS","Segoe UI",sans-serif','Georgia,"Times New Roman",serif','"Comic Sans MS","Comic Neue","Chalkboard SE",cursive'][s.ff]); r.style.setProperty('--fs',[16,19,22,26,30][s.fs]+'px'); r.style.setProperty('--ls',[0,.04,.09,.15][s.sp]+'em'); r.style.setProperty('--ws',[0,.12,.28,.45][s.sp]+'em'); r.style.setProperty('--lh',[1.55,1.7,1.85,2][s.sp]); r.dataset.sf=s.sf; }
 function disegna(soffice){ if(!D) return; const f=document.activeElement&&document.activeElement.id; DET=[]; stile(); const V=VISTE[vista_]();
   $('top').innerHTML=`<button class="marca" data-a="casa">Parole in <u>Pratica</u></button>${haVoce()?'<button class="b" data-a="schermo">Ascolta la pagina</button>':''}<button class="b" data-a="vai" data-v="sett">Come leggo meglio</button>`;
@@ -878,107 +1308,126 @@ const torna=(v='casa',t='Torna all\'inizio')=>`<button class="b l noread" data-a
 const puntini=(X,i)=>`<div class="punti" role="img" aria-label="Esercizio ${Math.min(i+1,X.length)} di ${X.length}">${X.map((x,j)=>`<i class="${x.fin&&j<=i?'f':j===i?'q':''}"></i>`).join('')}</div>`;
 const NOTA='È un allenamento. Non è una terapia e non dà diagnosi.';
 /* ======================= TURNO ======================= */
-function apriTurno(){ if(!A.tn||A.tn.fine||!Array.isArray(A.tn.X)){ const c=A.comp&&!compFatti(A.comp)?A.comp:null, og=oggi(), X=[];
-    const rip=Object.entries(A.m).filter(([,m])=>m[1]&&m[1]<=og).sort((a,b)=>a[1][0]-b[1][0]||a[1][1]-b[1][1]).slice(0,c?2:4).map(([i])=>+i);
-    const n=10-rip.length, no=[...rip]; let nuove; if(c){ nuove=scegli(c.g.filter(g=>c.r[g][0]<NC),n,no); } else { nuove=[]; const giu=[...Array(A.att).keys()], su=[...Array(8).keys()].slice(A.att+1), agg=(gs,k,vecchie)=>{ const L=scegli(gs,Math.min(k,n-nuove.length),[...no,...nuove]); nuove.push(...(vecchie?L:L.filter(i=>!A.m[i]))); }; /* 6 dal gradino di adesso, le altre da quelli prima; se le nuove finiscono si va avanti, e solo alla fine si ripete */
-      agg([A.att],Math.ceil(n*.6)); agg(giu,n); agg([A.att],n); su.forEach(g=>agg([g],n)); agg([A.att,...giu],n,1); }
-    const ids=mix([...rip,...nuove]); ids.forEach((i,j)=>{ const g=W[i].g, inC=c&&c.g.includes(g), l=inC?c.d:livello(g), m=l===3?3:l+(j%2); X.push({...xW(i,m),comp:inC?1:0}); });
-    const mx=Math.max(3,A.att+2), f=z=>z[0]<=mx; X.push(A.tu%2?xO(scegliX('o',1,f)[0]):xC(scegliX('c',1,f)[0]));
+/* parole o frasi per il turno: prima quelle da ripassare, poi le nuove */
+function perTurno(t,tot){ const R=ARG[t], M=dato('m',t), att=dato('att',t), c=compAttivi().includes(t)?dato('comp',t):null, og=oggi();
+  const rip=Object.entries(M).filter(([,m])=>m[1]&&m[1]<=og).sort((a,b)=>a[1][0]-b[1][0]||a[1][1]-b[1][1]).slice(0,Math.round(tot*(c?.2:.4))).map(([i])=>+i), n=tot-rip.length; let nuove=[];
+  if(c) nuove=scegli(c.g.filter(g=>c.r[g][0]<NC),n,rip,t); else { const giu=[...Array(att).keys()], su=[...Array(8).keys()].slice(att+1), agg=(gs,k,vecchie)=>{ const L=scegli(gs,Math.min(k,n-nuove.length),[...rip,...nuove],t); nuove.push(...(vecchie?L:L.filter(i=>!M[i]))); }; /* 6 su 10 dal gradino di adesso, le altre da quelli prima; se le nuove finiscono si va avanti, e solo alla fine si ripete */
+    agg([att],Math.ceil(n*.6)); agg(giu,n); agg([att],n); su.forEach(g=>agg([g],n)); agg([att,...giu],n,1); }
+  return mix([...rip,...nuove]).map((i,j)=>{ const g=R.P[i].g, inC=c&&c.g.includes(g), l=inC?c.d:livello(g,t), m=l===3?3:l+(j%2); return {...(t==='d'?xW(i,m):xF(i,m)),comp:inC?1:0}; }); }
+function apriTurno(){ if(!A.tn||A.tn.fine||!Array.isArray(A.tn.X)){ const T=[...new Set([...(A.set.tt==='m'?['d','f']:[A.set.tt]),...compAttivi()])].sort(); let X;
+    if(T.length>1){ const a=perTurno('d',5), b=perTurno('f',5); X=a.flatMap((x,i)=>[x,b[i]]); } else X=perTurno(T[0],T[0]==='d'?10:8);
+    const mx=Math.max(3,Math.max(A.att,A.fatt)+2), f=z=>z[0]<=mx; X.push(A.tu%2?xO(scegliX('o',1,f)[0]):xC(scegliX('c',1,f)[0]));
     A.tn={X,i:0,ar:mix(ARRIVI).slice(0,6),ga:mix(GAG).slice(0,6)}; salva(); } vai('turno'); }
-function vTurno(){ const t=A.tn; if(!t) return vCasa(); if(t.fine){ const ok=t.X.filter(x=>x.ok).length, og=OGG[(A.tu-1)%OGG.length], sb=t.X.filter(x=>x.t==='w'&&!x.ok).map(x=>W[x.i]);
-    return `<section class="foglio"><h1>Turno finito</h1><p>${ok===t.X.length?'Tutto giusto al primo colpo.':`Al primo colpo: ${ok} su ${t.X.length}.`} Turni fatti in tutto: ${A.tu}.</p>${sb.length?`<h3>Queste tornano domani</h3><div class="fila">${sb.map(o=>`<span class="grande" style="font-size:1.2em">${evid(o)}</span>${spk(o.w)}`).join('')}</div>`:''}</section>
-    <section class="foglio"><h2>Ufficio oggetti smarriti</h2><p>Consegnato oggi, scheda numero ${A.tu}:</p><div class="cart">${esc(og)}</div></section>${A.comp?htmlComp():''}<div class="fila"><button class="b p" data-a="casa">Basta per oggi</button><button class="b" data-a="turno">Un altro turno</button></div>`; }
-  const x=t.X[t.i], cl=Math.floor(t.i/2), ult=t.i===10, reg=cl<5&&t.i%2===1||ult; return `${torna()}<section class="foglio">${puntini(t.X,t.i)}<h2>${ult?'Ultimo tavolo':'Tavolo '+(cl+1)}</h2>${t.i%2===0?`<div class="noread">${par([ult?'Un cliente ha lasciato un foglio sul tavolo.':t.ar[cl]])}</div>`:''}${htmlX(x)}${x.fin?`${reg?par([t.ga[cl]]):''}${avantiB()}`:''}</section>`; }
+function vTurno(){ const t=A.tn; if(!t) return vCasa(); if(t.fine){ const ok=t.X.filter(x=>x.ok).length, og=OGG[(A.tu-1)%OGG.length], sb=t.X.filter(x=>x.t==='w'&&!x.ok).map(x=>W[x.i]), sf=t.X.filter(x=>x.t==='f'&&!x.ok).map(x=>FR[x.i]);
+    return `<section class="foglio"><h1>Turno finito</h1><p>${ok===t.X.length?'Tutto giusto al primo colpo.':`Al primo colpo: ${ok} su ${t.X.length}.`} Turni fatti in tutto: ${A.tu}.</p>${sb.length+sf.length?`<h3>Queste tornano domani</h3>${daRivedere(sb,sf)}`:''}</section>
+    <section class="foglio"><h2>Ufficio oggetti smarriti</h2><p>Consegnato oggi, scheda numero ${A.tu}:</p><div class="cart">${esc(og)}</div></section>${htmlComp()}<div class="fila"><button class="b p" data-a="casa">Basta per oggi</button><button class="b" data-a="turno">Un altro turno</button></div>`; }
+  const x=t.X[t.i], cl=Math.floor(t.i/2), ult=t.i===t.X.length-1, reg=t.i%2===1||ult; return `${torna()}<section class="foglio">${puntini(t.X,t.i)}<h2>${ult?'Ultimo tavolo':'Tavolo '+(cl+1)}</h2>${t.i%2===0?`<div class="noread">${par([ult?'Un cliente ha lasciato un foglio sul tavolo.':t.ar[cl]])}</div>`:''}${htmlX(x)}${x.fin?`${reg?par([t.ga[cl]]):''}${avantiB()}`:''}</section>`; }
 const avantiB=(t='Avanti')=>`<div class="fila"><button class="b p largo" id="avanti" data-a="avanti">${t}</button></div>`;
-function htmlComp(){ const c=A.comp; return `<section class="foglio"><h2>Compiti</h2>${c.g.map(g=>`<p>${esc(LEZ[g].t)}: ${Math.min(NC,c.r[g][0])} parole su ${NC}</p>`).join('')}${compFatti(c)?`<p><b>Compiti finiti.</b> Manda questo codice a chi ti segue. Non contiene il tuo nome.</p><textarea class="cod" id="crit" readonly rows="2">${codRitorno(c)}</textarea><div class="fila"><button class="b p" data-a="copia" data-v="crit">Copia il codice</button><button class="b" data-a="togliComp">Togli questi compiti</button></div>`:'<p class="mini">Continuano nei prossimi turni.</p>'}</section>`; }
+const daRivedere=(sb,sf)=>`${sb.length?`<div class="fila">${sb.map(o=>`<span class="grande" style="font-size:1.2em">${evid(o)}</span>${spk(o.w)}`).join('')}</div>`:''}${sf.map(o=>`<div class="par"><div><p>${esc(o.s)}</p></div>${spk(o.s)}</div>`).join('')}`;
+function htmlComp(){ return Object.keys(ARG).filter(t=>dato('comp',t)).map(t=>{ const c=dato('comp',t), R=ARG[t]; return `<section class="foglio"><h2>Compiti: ${R.n.toLowerCase()}</h2>${c.g.map(g=>`<p>${esc(R.L[g].t)}: ${Math.min(NC,c.r[g][0])} ${R.cosa} su ${NC}</p>`).join('')}${compFatti(c)?`<p><b>Compiti finiti.</b> Manda questo codice a chi ti segue. Non contiene il tuo nome.</p><textarea class="cod" id="crit${t}" readonly rows="2">${codRitorno(c,t)}</textarea><div class="fila"><button class="b p" data-a="copia" data-v="crit${t}">Copia il codice</button><button class="b" data-a="togliComp" data-v="${t}">Togli questi compiti</button></div>`:'<p class="mini">Continuano nei prossimi turni.</p>'}</section>`; }).join(''); }
 /* ======================= LEZIONE ======================= */
-function lezNuova(g){ A.lez={g,f:1,k:0,m:livello(g),io:0,X:null,i:0,gs:[g],tot:0,ok:0,sb:[],al:[]}; salva(); }
-function faseVai(f){ const z=A.lez; z.f=f; z.fine=0; z.i=0; z.k=0; z.X=null; z.ris=null; if(!z.gs.includes(z.g)&&f) z.gs.push(z.g); const g=z.g;
-  if(f===0) z.bis=0, z.X=[...Array(8).keys()].map(q=>({...xW(scegli([q],1)[0],haVoce()?2:1),dopo:1,uno:1}));
-  if(f===2) z.X=scegli([g],4).map(i=>({...xW(i,0),dopo:1}));
-  if(f===3) z.X=[...scegli([g],g>5?8:10).map(i=>xW(i,z.m)),...(g>5?[xC(scegliX('c',1,q=>q[0]>=5)[0]),xO(scegliX('o',1,q=>q[0]>=5)[0])]:[])];
-  if(f===4) z.X=mix([...Array(8).keys()]).sort((a,b)=>(A.x['e'+(g*8+a)]||0)-(A.x['e'+(g*8+b)]||0)).slice(0,4).map(k=>xE(g,k));
-  if(f===5) z.voce={fr:scegli([g],5).map(i=>W[i].f),no:{}}; salva(); }
-function sondaFine(z){ const R={}; z.X.forEach(x=>{ const g=W[x.i].g; (R[g]=R[g]||[]).push(x.ok); }); const dub=Object.keys(R).filter(g=>R[g].length===1&&!R[g][0]).map(Number); if(dub.length&&!z.bis){ z.bis=1; dub.forEach(g=>z.X.push({...xW(scegli([g],1)[0],haVoce()?2:1),dopo:1,uno:1})); z.i++; return; } z.bis=0;
-  z.ris=[...Array(8).keys()].map(g=>R[g][0]?2:R[g][1]?1:0); const p=z.ris.findIndex(v=>v===0), q=z.ris.findIndex(v=>v===1); z.cons=p>=0?p:q>=0?q:7; A.att=z.cons; z.fine=1; }
+const lT=()=>A.lez&&A.lez.t||'d';
+function lezNuova(g,t='d'){ A.lez={t,g,f:1,k:0,m:livello(g,t),io:0,X:null,i:0,gs:[t+g],tot:0,ok:0,sb:[],al:[]}; salva(); }
+function faseVai(f){ const z=A.lez; z.f=f; z.fine=0; z.i=0; z.k=0; z.X=null; z.ris=null; const g=z.g, t=lT(), sf=t==='f'; if(!z.gs.includes(t+g)&&f) z.gs.push(t+g);
+  if(f===0) z.bis=0, z.X=[...Array(8).keys()].map(q=>xSonda(q,t));
+  if(f===2) z.X=scegli([g],sf?3:4,[],t).map(i=>({...(sf?xF:xW)(i,0),dopo:1}));
+  if(f===3) z.X=sf?scegli([g],8,[],t).map(i=>xF(i,z.m)):[...scegli([g],g>5?8:10).map(i=>xW(i,z.m)),...(g>5?[xC(scegliX('c',1,q=>q[0]>=5)[0]),xO(scegliX('o',1,q=>q[0]>=5)[0])]:[])];
+  if(f===4&&sf) z.X=mix([...Array(6).keys()]).sort((a,b)=>(A.x['h'+(g*6+a)]||0)-(A.x['h'+(g*6+b)]||0)).slice(0,3).map(k=>xH(g,k));
+  if(f===4&&!sf) z.X=mix([...Array(8).keys()]).sort((a,b)=>(A.x['e'+(g*8+a)]||0)-(A.x['e'+(g*8+b)]||0)).slice(0,4).map(k=>xE(g,k));
+  if(f===5) z.voce={fr:scegli([g],5,[],t).map(i=>sf?FR[i].s:W[i].f),no:{}};
+  if(f===6){ const k=[g*2,g*2+1].sort((a,b)=>(A.x['s'+a]||0)-(A.x['s'+b]||0))[0]; vediX('s'+k); z.scr={k,txt:'',ck:0}; } salva(); }
+const xSonda=(g,t)=>({...(t==='f'?xF(scegli([g],1,[],t)[0],2):xW(scegli([g],1)[0],haVoce()?2:1)),dopo:1,uno:1});
+function sondaFine(z){ const t=lT(), R={}; z.X.forEach(x=>{ const g=ARG[t].P[x.i].g; (R[g]=R[g]||[]).push(x.ok); }); const dub=Object.keys(R).filter(g=>R[g].length===1&&!R[g][0]).map(Number); if(dub.length&&!z.bis){ z.bis=1; dub.forEach(g=>z.X.push(xSonda(g,t))); z.i++; return; } z.bis=0;
+  z.ris=[...Array(8).keys()].map(g=>R[g][0]?2:R[g][1]?1:0); const p=z.ris.findIndex(v=>v===0), q=z.ris.findIndex(v=>v===1); z.cons=p>=0?p:q>=0?q:7; A[ARG[t].att]=z.cons; z.fine=1; }
 const EPICO=['da imparare','da ripassare','per ora va'];
-function vLezione(){ const z=A.lez; if(!z||UI.scegli) return vScegli(); const g=z.g, L=LEZ[g]; let h='';
-  if(z.f===5) h=vVoce(z); else if(z.f===1){ const c=L.c[z.k]; h=`<div class="punti">${L.c.map((_,i)=>`<i class="${i<=z.k?'f':''}"></i>`).join('')}</div>${par([c[0],...c[1]]).replace(/<p>(.*?)<\/p>/,'<h3>$1</h3>')}<div class="fila">${c[2].map(p=>{ const o={S:segm(p),w:intera(segm(p))}; return `<span class="par" style="align-items:center"><span class="grande">${evid(o)}</span>${spk(o.w,'Ascolta '+o.w)}</span>`; }).join('')}</div>${g===0&&z.k===0?prova():''}${z.k===2?`<div class="msg"><b>Il trucco.</b> ${esc(L.tr)}</div>`:''}<div class="fila">${z.k?'<button class="b" data-a="carta" data-v="-1">Indietro</button>':''}${z.k<2?'<button class="b p" data-a="carta" data-v="1">Avanti</button>':'<button class="b p" data-a="fase" data-v="2">Proviamo insieme</button>'}</div>`; }
-  else if(z.fine&&z.f===0) h=`<h3>Ecco da dove partire</h3><p>Il consiglio è il gradino ${z.cons+1}: ${esc(LEZ[z.cons].t)}.</p><div class="tavola"><table>${z.ris.map((v,i)=>`<tr><td>${i+1}. ${esc(LEZ[i].t)}</td><td>${EPICO[v]}</td></tr>`).join('')}</table></div><p class="mini">Sono poche domande: è un'idea di partenza, non un voto.</p><div class="fila"><button class="b p" data-a="grad" data-v="${z.cons}">Comincia da qui</button></div>`;
-  else if(z.fine){ const ok=z.X.filter(x=>x.ok).length, sb=z.X.filter(x=>x.t==='w'&&!x.ok).map(x=>W[x.i]); h=`<h3>${FASI[z.f]}: finito</h3><p>Al primo colpo: ${ok} su ${z.X.length}.${z.f===3&&z.pre!==undefined&&z.pre!==null?` L'altra volta erano ${z.pre}.`:''}</p>${sb.length?`<p>Da rivedere:</p><div class="fila">${sb.map(o=>`<span class="grande" style="font-size:1.2em">${evid(o)}</span>${spk(o.w)}`).join('')}</div>`:''}<div class="fila"><button class="b" data-a="fase" data-v="${z.f}">Altri esercizi così</button>${z.f<4?`<button class="b p" data-a="fase" data-v="${z.f+1}">${FASI[z.f+1]}</button>`:g<7?`<button class="b p" data-a="grad" data-v="${g+1}">Gradino ${g+2}: ${esc(LEZ[g+1].t)}</button>`:''}</div>`; }
+function vLezione(){ const z=A.lez; if(!z||UI.scegli) return vScegli(); const g=z.g, t=lT(), sf=t==='f', LZ=ARG[t].L, L=LZ[g]; let h='';
+  if(z.f===5) h=vVoce(z); else if(z.f===6) h=vScrivi(z); else if(z.f===1){ const c=L.c[z.k]; h=`<div class="punti">${L.c.map((_,i)=>`<i class="${i<=z.k?'f':''}"></i>`).join('')}</div>${par([c[0],...c[1]]).replace(/<p>(.*?)<\/p>/,'<h3>$1</h3>')}<div class="fila">${c[2].map(p=>{ const o={S:segm(p),w:intera(segm(p))}; return `<span class="par" style="align-items:center"><span class="${sf?'txt':'grande'}">${evid(o)}</span>${spk(o.w,'Ascolta '+o.w)}</span>`; }).join('')}</div>${g===0&&z.k===0&&!sf?prova():''}${z.k===2?`<div class="msg"><b>Il trucco.</b> ${esc(L.tr)}</div>`:''}<div class="fila">${z.k?'<button class="b" data-a="carta" data-v="-1">Indietro</button>':''}${z.k<2?'<button class="b p" data-a="carta" data-v="1">Avanti</button>':'<button class="b p" data-a="fase" data-v="2">Proviamo insieme</button>'}</div>`; }
+  else if(z.fine&&z.f===0) h=`<h3>Ecco da dove partire</h3><p>Il consiglio è il gradino ${z.cons+1}: ${esc(LZ[z.cons].t)}.</p><div class="tavola"><table>${z.ris.map((v,i)=>`<tr><td>${i+1}. ${esc(LZ[i].t)}</td><td>${EPICO[v]}</td></tr>`).join('')}</table></div><p class="mini">Sono poche domande: è un'idea di partenza, non un voto.</p><div class="fila"><button class="b p" data-a="grad" data-v="${t}.${z.cons}">Comincia da qui</button></div>`;
+  else if(z.fine){ const ok=z.X.filter(x=>x.ok).length, sb=z.X.filter(x=>x.t==='w'&&!x.ok).map(x=>W[x.i]), sF=z.X.filter(x=>x.t==='f'&&!x.ok).map(x=>FR[x.i]); h=`<h3>${FASI[z.f]}: finito</h3><p>Al primo colpo: ${ok} su ${z.X.length}.${z.f===3&&z.pre!==undefined&&z.pre!==null?` L'altra volta erano ${z.pre}.`:''}</p>${sb.length+sF.length?`<p>Da rivedere:</p>${daRivedere(sb,sF)}`:''}<div class="fila"><button class="b" data-a="fase" data-v="${z.f}">Altri esercizi così</button>${z.f<4?`<button class="b p" data-a="fase" data-v="${z.f+1}">${FASI[z.f+1]}</button>`:g<7?`<button class="b p" data-a="grad" data-v="${t}.${g+1}">Gradino ${g+2}: ${esc(LZ[g+1].t)}</button>`:''}</div>`; }
   else { const x=z.X[z.i]; h=puntini(z.X,z.i)+htmlX(x)+(x.fin?avantiB():''); }
-  return `${torna()}<section class="foglio"><div class="par"><div><h1>${z.f?`${g+1}. ${esc(L.t)}`:FASI[0]}</h1><p>${z.f?esc(L.s):'Una parola per gradino. Serve a scegliere, non a dare un voto.'}</p></div><button class="b noread" data-a="scegliG">Cambia gradino</button></div><nav class="tab noread" aria-label="Fasi">${[...FASI,'Ad alta voce'].map((t,i)=>`<button class="b ${z.f===i?'on':''}" data-a="fase" data-v="${i}" ${z.f===i?'aria-current="step"':''}>${t}</button>`).join('')}</nav></section><section class="foglio">${h}</section>${vComandi(z)}`; }
+  return `${torna()}<section class="foglio"><div class="par capo"><div><h1>${z.f?`${g+1}. ${esc(L.t)}`:FASI[0]}</h1><p>${z.f?esc(L.s):'Una domanda per gradino. Serve a scegliere, non a dare un voto.'}</p></div><button class="b noread" data-a="scegliG">Cambia gradino</button></div><nav class="tab noread" aria-label="Fasi">${[...FASI,'Ad alta voce',...(sf?['Scrivi tu']:[])].map((t,i)=>`<button class="b ${z.f===i?'on':''}" data-a="fase" data-v="${i}" ${z.f===i?'aria-current="step"':''}>${t}</button>`).join('')}</nav></section><section class="foglio">${h}</section>${vComandi(z)}`; }
 const prova=()=>{ const d=UI.pp===2; return `<div class="cor n"><div class="txt">Ernesto, porta una ${d?'pa<mark>ll</mark>a':'pa<mark>l</mark>a'} in cortile.</div></div><div class="slo noread"><div><button class="b ${d?'':'on'}" data-a="pp" data-v="1">l<small>una</small></button><button class="b ${d?'on':''}" data-a="pp" data-v="2">ll<small>doppia</small></button></div></div>${scena(d?'palle':'pale')}<p class="mini noread">Cambia la lettera e guarda che cosa succede nel cortile.</p>`; };
-function vScegli(){ const fatto=g=>A.g[g]?`${LIV[livello(g)-1]}, ${A.g[g].o} giuste al primo colpo`:'nuovo'; return `${torna()}<section class="foglio"><h1>Lezione: le doppie</h1><p>Otto gradini. Si lavora in due sullo stesso schermo, oppure da soli.</p><div class="fila"><button class="b p" data-a="sonda">Da dove partiamo?</button>${A.lez?'<button class="b" data-a="riprendi">Riprendi da dove eri</button>':''}</div></section><section class="foglio">${SEZ.map(([t,a,b])=>`<h2>${t}</h2><div class="grad">${LEZ.slice(a,b).map((l,i)=>`<button class="b" data-a="grad" data-v="${a+i}"><b>${a+i+1}</b><span>${esc(l.t)}</span><small>${esc(l.s)}<br>${fatto(a+i)}</small></button>`).join('')}</div>`).join('')}</section>`; }
+function vScegli(){ const t=UI.arg||(UI.arg=lT()), R=ARG[t], G=dato('g',t), fatto=g=>G[g]?`${LIV[livello(g,t)-1]}, ${G[g].o} giuste al primo colpo`:'nuovo'; return `${torna()}<section class="foglio"><h1>Lezione</h1><p>Scegli l'argomento. Si lavora in due sullo stesso schermo, oppure da soli.</p><div class="tab">${Object.keys(ARG).map(k=>`<button class="b ${k===t?'on':''}" data-a="arg" data-v="${k}" aria-pressed="${k===t}">${ARG[k].n}</button>`).join('')}</div><div class="fila"><button class="b p" data-a="sonda">Da dove partiamo?</button>${A.lez?'<button class="b" data-a="riprendi">Riprendi da dove eri</button>':''}</div></section><section class="foglio">${R.SEZ.map(([n,a,b])=>`<h2>${n}</h2><div class="grad">${R.L.slice(a,b).map((l,i)=>`<button class="b" data-a="grad" data-v="${t}.${a+i}"><b>${a+i+1}</b><span>${esc(l.t)}</span><small>${esc(l.s)}<br>${fatto(a+i)}</small></button>`).join('')}</div>`).join('')}</section>`; }
+/* scrivere da soli: l'app controlla solo cose sicure, il testo lo legge chi insegna */
+function guardaTesto(txt,serve){ const t=txt.trim(), fr=t.split(/[.!?]+/).filter(z=>z.trim()), lungo=Math.max(0,...fr.map(f=>f.trim().split(/\s+/).length)); return [[/^["«]?[A-ZÀÈÉÌÒÙ0-9]/.test(t),'Comincia con la maiuscola.'],[/[.!?]["»)]?$/.test(t),'C\'è un segno alla fine.'],[!/[.!?]\s+[a-zàèéìòù]/.test(t),'Dopo ogni punto c\'è la maiuscola.'],[lungo<=20,'Nessuna frase supera le 20 parole. Se una è più lunga, cerca dove mettere un punto.'],[t.toLowerCase().includes(serve),`C'è la parola "${serve}".`]]; }
+function vScrivi(z){ const s=z.scr, [d,p]=SCRIVI[s.k], R=s.ck?guardaTesto(s.txt,p):[]; return `<h3>Scrivi tu</h3>${par([d,`Usa la parola "${p}".`])}<textarea class="cod" id="scr" data-i="scr" rows="5" maxlength="480" style="font-family:inherit;margin-top:12px" aria-label="Il tuo testo" placeholder="Bastano due o tre frasi corte">${esc(s.txt)}</textarea><div class="fila"><button class="b p" data-a="guardaT">Rileggiamo</button>${haVoce()?'<button class="b" data-a="leggiT">Fallo leggere alla voce</button>':''}</div><div aria-live="polite">${s.ck===2?'<div class="msg">Prima scrivi almeno una frase.</div>':s.ck?`<h3 style="margin-top:18px">Quello che l'app può controllare</h3><ul class="contr">${R.map(([ok,m])=>`<li><b>${ok?'A posto':'Da guardare'}</b> ${esc(m)}</li>`).join('')}</ul><h3>Quello che controlli tu</h3><ol class="guida"><li>Si capisce chi fa che cosa?</li><li>I pezzi vicini vanno davvero insieme?</li><li>Le doppie: cercale una per una.</li></ol><p class="mini">L'app non giudica il testo. Fallo leggere a chi ti segue.</p><div class="fila"><button class="b p" data-a="diarioT">${s.sal?'Salvato nel diario':'Metti nel diario'}</button><button class="b" data-a="fase" data-v="6">Un altro tema</button></div>`:''}</div>`; }
 function vVoce(z){ const v=z.voce, tot=v.fr.join(' ').split(' ').length, n=Object.keys(v.no).length; return `<h3>Lettura ad alta voce</h3><p>Chi studia legge. Chi insegna ascolta e tocca le parole da rivedere. Nessun cronometro.</p>${v.fr.map((f,i)=>`<div class="parole" style="margin:12px 0">${f.split(' ').map((p,j)=>`<button class="${v.no[i+'.'+j]?'on':''}" aria-pressed="${!!v.no[i+'.'+j]}" data-a="parv" data-v="${i}.${j}">${esc(p)}</button>`).join('')}</div>`).join('')}${v.ok?`<div class="fatto"><b>Lette bene: ${tot-n} parole su ${tot}.</b>${n?`<p>Rileggetele insieme, con calma: ${esc(Object.keys(v.no).map(k=>{ const [i,j]=k.split('.'); return v.fr[i].split(' ')[j].replace(/[.,!?:;]/g,''); }).join(', '))}.</p>`:''}</div><div class="fila"><button class="b p" data-a="fase" data-v="5">Altre frasi</button></div>`:'<div class="fila"><button class="b p" data-a="voceOk">Lettura finita</button></div>'}`; }
-function vComandi(z){ const x=curX(), S=[0,1,2].map(i=>Object.values(A.g).reduce((s,v)=>s+v.e[i],0)); return `<details class="noread" id="com" ${UI.com?'open':''}><summary>Comandi per chi insegna</summary>
-  <p><b>Studente:</b> ${esc(D.cur)}</p><h3>Difficoltà di "Da solo"</h3><div class="tab">${['Sceglie','Completa','Dettato'].map((t,i)=>`<button class="b ${z.m===i+1?'on':''}" data-a="diff" data-v="${i+1}" aria-pressed="${z.m===i+1}">${t}</button>`).join('')}</div>
-  <h3>Dettato</h3><label class="fila"><input type="checkbox" data-a="io" ${z.io?'checked':''} style="width:24px;height:24px"> Detto io: la frase compare in un riquadro solo per me</label>
+const DIF={d:['Sceglie','Completa','Dettato'],f:['Con aiuti','Senza aiuti','E poi la scrive']};
+function vComandi(z){ const x=curX(), t=lT(), R=ARG[t], S=[0,1,2].map(i=>Object.values(dato('g',t)).reduce((s,v)=>s+v.e[i],0)); return `<details class="noread" id="com" ${UI.com?'open':''}><summary>Comandi per chi insegna</summary>
+  <p><b>Studente:</b> ${esc(D.cur)}</p><h3>Difficoltà di "Da solo"</h3><div class="tab">${DIF[t].map((n,i)=>`<button class="b ${z.m===i+1?'on':''}" data-a="diff" data-v="${i+1}" aria-pressed="${z.m===i+1}">${n}</button>`).join('')}</div>
+  ${t==='d'?`<h3>Dettato</h3><label class="fila"><input type="checkbox" data-a="io" ${z.io?'checked':''} style="width:24px;height:24px"> Detto io: la frase compare in un riquadro solo per me</label>`:''}
   ${x&&!x.fin?'<div class="fila"><button class="b" data-a="solu">Mostra la soluzione</button><button class="b" data-a="salta">Salta questo esercizio</button></div>':''}
-  <h3 style="margin-top:18px">Che errori fa</h3><p>${righeErr(S)||'Ancora nessun errore registrato.'}</p>
-  <h3 style="margin-top:18px">Dare compiti</h3><p class="mini">Dieci parole per ogni gradino scelto. Finiscono nel turno.</p><div class="tab">${LEZ.map((l,i)=>`<label class="b"><input type="checkbox" class="cg" value="${i}" ${i===z.g?'checked':''}> ${i+1}. ${esc(l.t)}</label>`).join('')}</div><div class="fila"><label>Difficoltà <select id="cd" class="b">${['Sceglie','Completa','Dettato'].map((t,i)=>`<option value="${i+1}">${t}</option>`).join('')}</select></label><button class="b p" data-a="creaC">Crea il codice</button></div><div id="cc"></div>
-  <h3 style="margin-top:18px">Scheda da stampare</h3><p class="mini">Usa gli stessi gradini scelti qui sopra. Le soluzioni sono su un foglio a parte.</p><div class="fila"><button class="b" data-a="stampa" data-v="1">Completa le parole</button><button class="b" data-a="stampa" data-v="2">Dettato a mano</button></div>
+  <h3 style="margin-top:18px">Che errori fa</h3><p>${righeErr(S,t)||'Ancora nessun errore registrato.'}</p>
+  <h3 style="margin-top:18px">Dare compiti</h3><p class="mini">Dieci ${R.cosa} per ogni gradino scelto. Finiscono nel turno.</p><div class="tab">${R.L.map((l,i)=>`<label class="b"><input type="checkbox" class="cg" value="${i}" ${i===z.g?'checked':''}> ${i+1}. ${esc(l.t)}</label>`).join('')}</div><div class="fila"><label>Difficoltà <select id="cd" class="b">${DIF[t].map((n,i)=>`<option value="${i+1}">${n}</option>`).join('')}</select></label><button class="b p" data-a="creaC">Crea il codice</button></div><div id="cc"></div>
+  <h3 style="margin-top:18px">Scheda da stampare</h3><p class="mini">Usa gli stessi gradini scelti qui sopra. Le soluzioni sono su un foglio a parte.</p><div class="fila"><button class="b" data-a="stampa" data-v="1">Esercizi</button><button class="b" data-a="stampa" data-v="2">Dettato a mano</button></div>
   <h3 style="margin-top:18px">Diario</h3><textarea class="cod" id="nota" data-i="nota" rows="3" placeholder="Una nota sulla lezione di oggi" style="font-family:inherit">${esc(z.nota||'')}</textarea><div class="fila"><button class="b p" data-a="chiudiLez">Chiudi la lezione e scrivi nel diario</button><button class="b" data-a="vai" data-v="prog">Apri il diario</button></div></details>`; }
-function stampa(tipo){ const gs=[...document.querySelectorAll('.cg:checked')].map(e=>+e.value); if(!gs.length) return; const P=scegli(gs,12).map(i=>W[i]); P.forEach(o=>vediW(o.i)); salva();
+function stampa(tipo){ if(lT()==='f') return stampaF(tipo); const gs=[...document.querySelectorAll('.cg:checked')].map(e=>+e.value); if(!gs.length) return; const P=scegli(gs,12).map(i=>W[i]); P.forEach(o=>vediW(o.i)); salva();
   const buco=o=>o.al?`(${[o.w,o.al].sort((a,b)=>a.length-b.length).join(' / ')})`:o.S.map(s=>s.t??`<small style="font-weight:400"> [${s.x[0]} / ${s.x[0]+s.x[0]}] </small>`).join(''); const fr=(o,h)=>{ const [a,,z]=posto(o.f,o.w); return esc(a)+h+esc(z); };
   $('stampa').innerHTML=`<h2>Parole in Pratica: le doppie</h2><p>Data ______________</p>${tipo==='1'?`<p>Scegli la forma giusta e cerchiala. Poi riscrivi la parola intera a mano.</p><ol>${P.map(o=>`<li>${fr(o,`<b>${buco(o)}</b>`)}<span class="rg"></span></li>`).join('')}</ol>`:`<p>Ascolta la frase e scrivila. Poi rileggi guardando solo le doppie.</p><ol>${P.slice(0,8).map(()=>'<li><span class="rg"></span><span class="rg"></span></li>').join('')}</ol>`}<div class="sol"><h2>${tipo==='1'?'Soluzioni':'Frasi da dettare'}</h2><ol>${(tipo==='1'?P:P.slice(0,8)).map(o=>`<li>${fr(o,`<b><u>${esc(o.w)}</u></b>`)}</li>`).join('')}</ol><p>${NOTA}</p></div>`; window.print(); }
-/* ======================= STORIA ======================= */
-function apriStoria(){ if(!A.st||!STORIA.nodi[A.st.n]) A.st={n:0,f:'t',fl:{},x:null}; stoNodo(); vai('storia'); }
-function stoNodo(){ const s=A.st, n=STORIA.nodi[s.n]; if(s.f==='t'&&n.q&&!s.x) s.x=nX({t:'s',f:n.q[0],w:n.q[1],no:n.q[2],scr:n.q[3]||0,cop:0}); salva(); }
-function storiaRisposta(ok){ const s=A.st, n=STORIA.nodi[s.n], x=s.x; if(s.f==='t'){ if(ok){ s.f='ok'; x.fin=1; } else { s.f='ko'; s.fl[n.ko[4]]=1; s.x=nX({t:'s',f:x.f,w:x.w,scr:1,cop:0}); } } else if(ok){ s.f='rim'; x.fin=1; } else { x.n++; x.msg=x.n>=3?'Guarda bene la parola giusta, poi scrivila.':'Quasi. Dividi la parola in sillabe e riprova.'; if(x.n>=3) x.vedi=1; } }
-function vStoria(){ const s=A.st; if(!s) return vCasa(); const n=STORIA.nodi[s.n], tot=STORIA.nodi.length-1, x=s.x; const testa=`${torna()}<section class="foglio"><h1>${esc(STORIA.t)}</h1><div class="punti">${[...Array(tot)].map((_,i)=>`<i class="${i<s.n?'f':i===s.n?'q':''}"></i>`).join('')}</div>`;
-  if(n.fine){ const f=s.fl, R=['La festa finisce tardi. Il signor Bruno dice che è stata la migliore della sua vita.',f.pale?'In cortile restano sette buche. Ci pianteranno i pomodori.':'I bambini hanno perso undici palle su dodici. La dodicesima è nella zuppa.',f.parrucca?'La parrucca numero 14 ha ballato fino a mezzanotte.':'Un cappello è rimasto appeso. Nessuno lo ha mai reclamato.',f.polo?'La polo ora è sul menu. Fuori stagione non c\'è.':'Del pollo è rimasto solo il profumo, nel lampadario.',f.vespe?'Le vespe hanno lasciato una mancia.':'Ernesto ha ancora il barattolo di colla. Attaccato.','Ernesto spegne la luce. Poi cerca l\'uscita per venti minuti.']; return `${testa}${scena('fine')}${par(R)}<div class="fila"><button class="b p" data-a="stoRic">Ricomincia, e cambia strada</button><button class="b" data-a="casa">Torna all'inizio</button></div></section>`; }
+function stampaF(tipo){ const gs=[...document.querySelectorAll('.cg:checked')].map(e=>+e.value); if(!gs.length) return; let P=scegli(gs,tipo==='1'?10:8,[],'f').map(i=>FR[i]); P.forEach(o=>vediW(o.i,'f')); salva();
+  const es=o=>o.t==='k'?`${esc(o.f).replace('___','_________')} &nbsp; (${mix(o.op).map(esc).join('  -  ')})`:o.t==='q'?`${o.f?esc(o.f)+'<br>':''}<b>${esc(o.d)}</b><br>${mix(o.op).map(z=>'▢ '+esc(z)).join('<br>')}`:o.t==='o'?`Rimetti in ordine: ${mix(o.P).map(z=>`<b>${esc(z)}</b>`).join('  /  ')}`:`Metti ${o.sg==='.'?'i punti e le maiuscole':'le virgole'}: ${esc(o.T.join(' '))}`;
+  $('stampa').innerHTML=`<h2>Parole in Pratica: le frasi</h2><p>Data ______________</p>${tipo==='1'?`<ol>${P.map(o=>`<li>${es(o)}<span class="rg"></span></li>`).join('')}</ol>`:`<p>Ascolta la frase e scrivila. Poi rileggi: chi fa che cosa? Dove finisce l'idea?</p><ol>${P.map(()=>'<li><span class="rg"></span><span class="rg"></span></li>').join('')}</ol>`}<div class="sol"><h2>${tipo==='1'?'Soluzioni':'Frasi da dettare'}</h2><ol>${P.map(o=>`<li>${o.t==='q'&&tipo==='1'?esc(o.op[0]):esc(o.s)}</li>`).join('')}</ol><p>${NOTA}</p></div>`; window.print(); }
+/* ======================= STORIE ======================= */
+let quale='d'; const stoS=()=>dato('st',quale), stoN=()=>ARG[quale].sto.nodi;
+function apriStoria(t='d'){ quale=t; if(!stoS()||!stoN()[stoS().n]) A[ARG[t].st]={n:0,f:'t',fl:{},x:null}; stoNodo(); vai('storia'); }
+function stoNodo(){ const s=stoS(), n=stoN()[s.n]; if(s.f==='t'&&n.q&&!s.x) s.x=quale==='f'?nX({t:'s',gi:n.q[0],sb:n.q[1],or:mix([0,1])}):nX({t:'s',f:n.q[0],w:n.q[1],no:n.q[2],scr:n.q[3]||0,cop:0}); salva(); }
+function storiaRisposta(ok){ const s=stoS(), n=stoN()[s.n], x=s.x; if(s.f==='t'){ if(ok){ s.f='ok'; x.fin=1; } else { s.f='ko'; s.fl[n.ko[4]]=1; s.x=x.gi?nX({t:'s',gi:x.gi,P:n.q[2],pk:[],or:rimescola(n.q[2].length)}):nX({t:'s',f:x.f,w:x.w,scr:1,cop:0}); } } else if(ok){ s.f='rim'; x.fin=1; } else { x.n++; x.msg=x.gi?(x.n>=3?'Guarda la frase giusta, poi rimontala.':'Non ancora. I pezzi giusti sono rimasti al loro posto.'):x.n>=3?'Guarda bene la parola giusta, poi scrivila.':'Quasi. Dividi la parola in sillabe e riprova.'; if(x.n>=3) x.vedi=1; } }
+function vStoria(){ const s=stoS(); if(!s) return vCasa(); const n=stoN()[s.n], tot=stoN().length-1, x=s.x; const testa=`${torna()}<section class="foglio"><h1>${esc(ARG[quale].sto.t)}</h1><div class="punti">${[...Array(tot)].map((_,i)=>`<i class="${i<s.n?'f':i===s.n?'q':''}"></i>`).join('')}</div>`;
+  if(n.fine){ const f=s.fl, R=n.r?n.r(f):['La festa finisce tardi. Il signor Bruno dice che è stata la migliore della sua vita.',f.pale?'In cortile restano sette buche. Ci pianteranno i pomodori.':'I bambini hanno perso undici palle su dodici. La dodicesima è nella zuppa.',f.parrucca?'La parrucca numero 14 ha ballato fino a mezzanotte.':'Un cappello è rimasto appeso. Nessuno lo ha mai reclamato.',f.polo?'La polo ora è sul menu. Fuori stagione non c\'è.':'Del pollo è rimasto solo il profumo, nel lampadario.',f.vespe?'Le vespe hanno lasciato una mancia.':'Ernesto ha ancora il barattolo di colla. Attaccato.','Ernesto spegne la luce. Poi cerca l\'uscita per venti minuti.']; return `${testa}${scena(n.sc)}${par(R)}<div class="fila"><button class="b p" data-a="stoRic">Ricomincia, e cambia strada</button><button class="b" data-a="casa">Torna all'inizio</button></div></section>`; }
   let sc=n.sc, h; if(s.f==='t'){ h=par(n.t)+(n.q?htmlS(x):n.b?`<div class="opz lun">${n.b.map((b,i)=>`<button class="b" data-a="biv" data-v="${i}">${esc(b[0])}</button>`).join('')}</div>`:stoAv()); }
-  else if(s.f==='biv'){ const b=n.b[s.b]; sc=b[1](s.fl); h=par(b[2](s.fl))+stoAv(); }
-  else { const o={w:n.q[1]}, giusta=`<div class="fatto"><div class="et noread">Sul biglietto c'è scritto</div><div class="par"><div><div class="grande">${trovaO(o.w)}</div></div>${spk(n.q[0].replace('___',o.w))}</div></div>`;
+  else if(s.f==='biv'){ const b=n.b[s.b]; sc=quale==='f'?b[2](s.fl):b[1](s.fl); h=par(b[quale==='f'?3:2](s.fl))+stoAv(); }
+  else { const o={w:n.q[1]}, giusta=x.gi?`<div class="fatto"><div class="et noread">Sul biglietto c'è scritto</div><div class="par"><div><p class="txt">${esc(x.gi)}</p></div>${spk(x.gi)}</div></div>`:`<div class="fatto"><div class="et noread">Sul biglietto c'è scritto</div><div class="par"><div><div class="grande">${trovaO(o.w)}</div></div>${spk(n.q[0].replace('___',o.w))}</div></div>`;
     if(s.f==='ok'){ sc=n.ok[0]; h=par(n.ok[1])+giusta+stoAv(); } else if(s.f==='rim'){ sc=n.ok[0]; h=par([n.ko[3]])+giusta+stoAv(); }
-    else { sc=SCENE[n.ko[0]]?n.ko[0]:'sala'; h=par(n.ko[1])+`<div class="msg">${esc(n.ko[2])}</div>${x.vedi?`<div class="grande">${trovaO(x.w)}</div>`:''}`+htmlS(x); } }
+    else { sc=SCENE[n.ko[0]]?n.ko[0]:'sala'; h=par(n.ko[1])+`<div class="msg">${esc(n.ko[2])}</div>${x.vedi?x.gi?`<p class="txt">${esc(x.gi)}</p>`:`<div class="grande">${trovaO(x.w)}</div>`:''}`+htmlS(x); } }
   return `${testa}${scena(sc)}${h}</section>`; }
+const rimescola=n=>{ let o; do o=mix([...Array(n).keys()]); while(o.every((z,j)=>z===j)); return o; };
+function vStorie(){ return `${torna()}<section class="foglio"><h1>Le storie di Ernesto</h1><p>Decidi tu che cosa c'è scritto sui biglietti. Gli altri obbediscono.</p></section>${Object.keys(ARG).map(t=>`<section class="foglio">${scena(t==='d'?'pale':'legno')}<h2 style="margin-top:14px">${esc(ARG[t].sto.t)}</h2>${par([ARG[t].sto.d])}<div class="fila"><button class="b p" data-a="stoApri" data-v="${t}">${dato('st',t)&&dato('st',t).n?'Riprendi':'Comincia'}</button></div></section>`).join('')}`; }
 const stoAv=()=>'<div class="fila"><button class="b p largo" id="avanti" data-a="stoAv">Avanti</button></div>';
 /* ======================= CASA, PROGRESSI, CODICI, IMPOSTAZIONI ======================= */
-function vCasa(){ const v=Object.keys(A.m).length, inC=A.tn&&!A.tn.fine; return `<section class="foglio turno">${scena('home')}<div class="in"><h1>Il turno di oggi</h1><p>Ernesto scrive gli ordini. Una lettera sbagliata cambia tutto. Dieci parole e un messaggio da capire o da rimettere in ordine.</p>${A.comp&&!compFatti(A.comp)?`<p><b>Ci sono compiti:</b> ${A.comp.g.map(g=>esc(LEZ[g].t)).join(', ')}.</p>`:''}<div class="fila"><button class="b p" data-a="turno">${inC?'Riprendi il turno':'Comincia il turno'}</button>${A.gg[oggi()]?`<span class="mini">Oggi hai già fatto ${A.gg[oggi()]===1?'un turno':A.gg[oggi()]+' turni'}.</span>`:''}</div></div></section>
-  <div class="voci"><button class="foglio voce" data-a="lezione"><h2>Lezione</h2><p>Le doppie in otto gradini. In due o da soli.</p></button><button class="foglio voce" data-a="storia"><h2>${esc(STORIA.t)}</h2><p>Una storia a bivi. Ernesto spedisce quello che scrivi tu.</p></button></div>
+function vCasa(){ const inC=A.tn&&!A.tn.fine; return `<section class="foglio turno">${scena('home')}<div class="in"><h1>Il turno di oggi</h1><p>Ernesto scrive gli ordini. Una lettera o una virgola fuori posto, e cambia tutto.</p>${compAttivi().map(t=>`<p><b>Compiti, ${ARG[t].n.toLowerCase()}:</b> ${dato('comp',t).g.map(g=>esc(ARG[t].L[g].t)).join(', ')}.</p>`).join('')}<p class="mini" style="margin-top:12px">Che cosa alleno:</p><div class="tab" style="margin-top:4px">${[['m','Tutte e due'],['d','Doppie'],['f','Frasi']].map(([k,n])=>`<button class="b ${A.set.tt===k?'on':''}" data-a="tt" data-v="${k}" aria-pressed="${A.set.tt===k}">${n}</button>`).join('')}</div><div class="fila"><button class="b p" data-a="turno">${inC?'Riprendi il turno':'Comincia il turno'}</button>${A.gg[oggi()]?`<span class="mini">Oggi hai già fatto ${A.gg[oggi()]===1?'un turno':A.gg[oggi()]+' turni'}.</span>`:''}</div></div></section>
+  <div class="voci"><button class="foglio voce" data-a="lezione"><h2>Lezione</h2><p>Doppie e frasi, otto gradini ciascuna. In due o da soli.</p></button><button class="foglio voce" data-a="storia"><h2>Storie</h2><p>Due storie a bivi. Ernesto consegna quello che scrivi tu.</p></button></div>
   <section class="foglio"><p>Chi lavora adesso: <b>${esc(D.cur)}</b></p><div class="fila"><button class="b" data-a="vai" data-v="chi">Cambia</button><button class="b" data-a="vai" data-v="cod">Ho un codice</button><button class="b" data-a="vai" data-v="prog">Progressi e diario</button></div></section>
-  <p class="pie">${NOTA} I dati restano in questo browser. Prototipo: per ora c'è solo l'argomento "doppie".</p>`; }
+  <p class="pie">${NOTA} I dati restano in questo browser. Prototipo: per ora ci sono le doppie e le frasi.</p>`; }
 function vChi(){ return `${torna()}<section class="foglio"><h1>Chi lavora adesso?</h1><p>Usa un soprannome. Mai nome e cognome.</p><div class="opz">${Object.keys(D.al).map(n=>`<button class="b ${n===D.cur?'on':''}" data-a="cambia" data-v="${esc(n)}">${esc(n)}</button>`).join('')}</div><h3 style="margin-top:18px">Nuovo soprannome</h3><div class="fila"><input class="inp" id="nuovo" maxlength="20" autocomplete="off" aria-label="Nuovo soprannome"><button class="b p" data-a="nuovoAl">Aggiungi</button></div><div aria-live="polite">${UI.msg?`<div class="msg">${esc(UI.msg)}</div>`:''}</div>${Object.keys(D.al).length>1?`<p style="margin-top:20px"><button class="b l" data-a="elimina">${UI.eli?`Sì, elimina ${esc(D.cur)} e tutti i suoi progressi`:`Elimina ${esc(D.cur)}`}</button></p>`:''}</section>`; }
-function vProg(){ const v=Object.values(A.m).length, gg=Object.keys(A.gg).length; return `${torna()}<section class="foglio"><h1>Progressi di ${esc(D.cur)}</h1><p>Parole incontrate: ${v} su ${W.length}. Turni: ${A.tu}. Giorni di lavoro: ${gg}.</p><div class="tavola"><table><tr><th>Gradino</th><th>Livello</th><th>Al primo colpo</th><th>Parole viste</th></tr>${LEZ.map((l,g)=>{ const s=A.g[g]; return `<tr><td>${g+1}. ${esc(l.t)}</td><td>${s?LIV[livello(g)-1]:'nuovo'}</td><td>${s?`${s.o} su ${s.t}`:''}</td><td>${W.filter(o=>o.g===g&&A.m[o.i]).length} su 50</td></tr>`; }).join('')}</table></div><p class="mini">Il livello non scende mai. Per salire servono 8 parole giuste in due giorni diversi, poi 20 in quattro giorni.</p></section>
-  ${A.comp?htmlComp():''}<section class="foglio"><h2>Diario</h2>${A.di.length?[...A.di].reverse().map(d=>`<div style="border-top:1px solid var(--riga);padding:10px 0"><b>${data(d.d)}</b><p>${esc(d.t)}</p>${d.n?`<p>Nota: ${esc(d.n)}</p>`:''}</div>`).join(''):'<p>Ancora vuoto. Si riempie quando si chiude una lezione o arriva un codice di ritorno.</p>'}</section>
+function vProg(){ const gg=Object.keys(A.gg).length; return `${torna()}<section class="foglio"><h1>Progressi di ${esc(D.cur)}</h1><p>Turni: ${A.tu}. Giorni di lavoro: ${gg}.</p>${Object.keys(ARG).map(t=>{ const R=ARG[t], G=dato('g',t), M=dato('m',t); return `<h2 style="margin-top:20px">${R.n}</h2><p>Incontrate ${Object.keys(M).length} ${R.cosa} su ${R.P.length}.</p><div class="tavola"><table><tr><th>Gradino</th><th>Livello</th><th>Al primo colpo</th><th>Viste</th></tr>${R.L.map((l,g)=>{ const s=G[g]; return `<tr><td>${g+1}. ${esc(l.t)}</td><td>${s?LIV[livello(g,t)-1]:'nuovo'}</td><td>${s?`${s.o} su ${s.t}`:''}</td><td>${R.P.filter(o=>o.g===g&&M[o.i]).length} su ${R.per}</td></tr>`; }).join('')}</table></div>`; }).join('')}<p class="mini">Il livello non scende mai. Per salire servono 8 risposte giuste in due giorni diversi, poi 20 in quattro giorni.</p></section>
+  ${htmlComp()}<section class="foglio"><h2>Diario</h2>${A.di.length?[...A.di].reverse().map(d=>`<div style="border-top:1px solid var(--riga);padding:10px 0"><b>${data(d.d)}</b><p>${esc(d.t)}</p>${d.n?`<p>Nota: ${esc(d.n)}</p>`:''}</div>`).join(''):'<p>Ancora vuoto. Si riempie quando si chiude una lezione o arriva un codice di ritorno.</p>'}</section>
   <section class="foglio"><h2>Spostare tutto su un altro dispositivo</h2><p>Copia il codice. Poi, sull'altro dispositivo, apri "Ho un codice" e incollalo. Questo codice contiene il soprannome e il diario: mandalo solo a te o a chi ti segue.</p>${UI.pc?`<textarea class="cod" id="cprog" readonly rows="4">${codProgressi()}</textarea><div class="fila"><button class="b p" data-a="copia" data-v="cprog">Copia il codice</button></div>`:'<div class="fila"><button class="b" data-a="mostraP">Mostra il codice</button></div>'}</section>`; }
 function vCod(){ const c=UI.imp; return `${torna()}<section class="foglio"><h1>Ho un codice</h1><textarea class="cod" id="cin" rows="3" aria-label="Codice" placeholder="Incolla qui il codice" autocapitalize="off" spellcheck="false">${esc(UI.cin||'')}</textarea><div class="fila"><button class="b p" data-a="usa">Usa il codice</button></div><div aria-live="polite">${UI.msg?`<div class="msg">${esc(UI.msg)}</div>`:''}${c?`<div class="msg"><b>Progressi di ${esc(c.n)}</b><p>${D.al[c.n]?`Qui c'è già "${esc(c.n)}". I suoi dati di adesso saranno sostituiti.`:'Saranno aggiunti a questo dispositivo.'}</p><div class="fila"><button class="b p" data-a="impOk">${D.al[c.n]?'Sostituisci':'Aggiungi'}</button><button class="b" data-a="impNo">Lascia stare</button></div></div>`:''}</div></section>
-  <section class="foglio"><h2>I tre codici</h2><h3>Compiti</h3><p>Comincia con DOP-C. Lo crea chi insegna. Il ragazzo lo incolla qui.</p><h3>Ritorno</h3><p>Comincia con DOP-R. Compare a compiti finiti. Chi insegna sceglie prima il soprannome giusto, poi lo incolla qui: finisce nel diario. Non contiene nomi.</p><h3>Progressi</h3><p>Comincia con PIP1. Sposta tutto su un altro dispositivo.</p></section>`; }
+  <section class="foglio"><h2>I tre codici</h2><h3>Compiti</h3><p>Comincia con DOP-C (doppie) o FRA-C (frasi). Lo crea chi insegna. Il ragazzo lo incolla qui.</p><h3>Ritorno</h3><p>Comincia con DOP-R o FRA-R. Compare a compiti finiti. Chi insegna sceglie prima il soprannome giusto, poi lo incolla qui: finisce nel diario. Non contiene nomi.</p><h3>Progressi</h3><p>Comincia con PIP1. Sposta tutto su un altro dispositivo.</p></section>`; }
 function vSett(){ const s=A.set, gr=(t,k,op)=>`<fieldset><legend>${t}</legend><div class="tab">${op.map(([v,l])=>`<button class="b ${String(s[k])===String(v)?'on':''}" data-a="set" data-v="${k}.${v}" aria-pressed="${String(s[k])===String(v)}">${l}</button>`).join('')}</div></fieldset>`;
   return `${torna()}<section class="foglio"><h1>Come leggo meglio</h1><p>Provane più di uno. Il carattere giusto è quello con cui ti stanchi meno.</p><div class="cor n"><div class="txt">Ernesto porta sette piatti, un cappello e la zuppa di un altro.</div></div><div class="sett">${gr('Carattere','ff',[[0,'Verdana'],[1,'Arial'],[2,'Trebuchet'],[3,'Georgia'],[4,'Comic Sans']])}${gr('Grandezza','fs',[[0,'Piccola'],[1,'Media'],[2,'Grande'],[3,'Più grande'],[4,'Enorme']])}${gr('Spazio tra lettere e parole','sp',[[0,'Normale'],[1,'Un po\' di più'],[2,'Largo'],[3,'Molto largo']])}${gr('Sfondo','sf',[['chiaro','Chiaro'],['crema','Crema'],['grigio','Grigio'],['azzurro','Azzurro'],['scuro','Scuro']])}${gr('Velocità della voce','vel',[[0,'Lenta'],[1,'Normale'],[2,'Veloce']])}</div><p class="mini">Se un carattere non è installato sul dispositivo, ne compare uno simile.</p></section>
   <section class="foglio"><h2>La voce</h2>${haVoce()?`<p>Trovate ${VOCI.length===1?'una voce italiana':VOCI.length+' voci italiane'}.</p><div class="fila"><select class="b" id="voce" aria-label="Voce">${VOCI.map(v=>`<option value="${esc(v.voiceURI)}" ${v.voiceURI===s.voce?'selected':''}>${esc(v.name)}</option>`).join('')}</select><button class="b" data-a="provaV">Prova: pala, palla</button></div><p class="mini">Se "pala" e "palla" suonano uguali, prova un'altra voce o fai dettare chi insegna.</p>`:`<p>Non ho trovato una voce italiana.</p><h3>Telefono o tablet Android</h3><p>Impostazioni, cerca "sintesi vocale", poi scarica l'italiano.</p><h3>iPhone o iPad</h3><p>Impostazioni, Accessibilità, Contenuto letto, Voci, Italiano.</p><h3>Computer</h3><p>Aggiungi l'italiano tra le lingue e le voci del sistema. Poi chiudi e riapri il browser.</p>`}</section>`; }
-const VISTE={casa:vCasa,turno:vTurno,lezione:vLezione,storia:vStoria,chi:vChi,prog:vProg,cod:vCod,sett:vSett};
+const VISTE={casa:vCasa,turno:vTurno,lezione:vLezione,storia:vStoria,storie:vStorie,chi:vChi,prog:vProg,cod:vCod,sett:vSett};
 /* ======================= AZIONI ======================= */
 const ridis=()=>{ salva(); disegna(1); }, fuoco=()=>{ const e=$('avanti')||$('inp'); if(e) e.focus({preventScroll:!!$('inp')}); };
-function dettaAuto(){ const x=curX(); if(x&&x.t==='w'&&!x.fin&&haVoce()&&(x.m===3||x.m===2)&&!leggoIo()) parla([W[x.i].f,W[x.i].w]); }
-function verOra(){ const x=curX(); if(!x||x.fin) return; zitto(); verifica(x); const w=x.fin?x.t==='w'?W[x.i].w:x.t==='e'?ERNP[x.g][x.k].si:'':''; ridis(); fuoco(); if(w) parla(w); }
+function dettaAuto(){ const x=curX(); if(x&&x.t==='w'&&!x.fin&&haVoce()&&(x.m===3||x.m===2)&&!leggoIo()) parla([W[x.i].f,W[x.i].w]); if(x&&x.t==='f'&&x.w&&!x.fin) parla(FR[x.i].s); }
+function verOra(){ const x=curX(); if(!x||x.fin) return; const pw=x.w; zitto(); verifica(x); const w=x.fin?x.t==='w'?W[x.i].w:x.t==='e'?ERNP[x.g][x.k].si:x.t==='h'?fraseH(ERNFP[x.g][x.k],ERNFP[x.g][x.k].op[0]):x.t==='f'&&FR[x.i].t!=='q'?FR[x.i].s:'':x.t==='f'&&x.w&&!pw?FR[x.i].s:''; ridis(); fuoco(); if(w) parla(w); }
 const AZ={
- casa:()=>vai('casa'), vai:v=>vai(v), turno:()=>{ apriTurno(); dettaAuto(); }, storia:()=>apriStoria(), lezione:()=>{ vai('lezione'); if(!A.lez||A.lez.fine) UI.scegli=1; disegna(); },
+ casa:()=>vai('casa'), vai:v=>vai(v), turno:()=>{ apriTurno(); dettaAuto(); }, storia:()=>vai('storie'), stoApri:v=>apriStoria(v), arg:v=>{ UI.arg=v; disegna(); }, tt:v=>{ if(A.set.tt!==v){ A.set.tt=v; if(A.tn&&!A.tn.i) A.tn=null; } ridis(); }, seg:v=>{ const x=curX(), j=+v, k=x.pk.indexOf(j); if(k<0) x.pk.push(j); else x.pk.splice(k,1); x.msg=''; ridis(); }, detta:()=>{ chiudi(curX()); ridis(); fuoco(); }, riv:()=>{ const x=curX(); x.riv=x.riv?0:1; ridis(); },
+ guardaT:()=>{ const s=A.lez.scr; s.ck=s.txt.trim().split(/\s+/).length<3?2:1; ridis(); }, leggiT:()=>parla(A.lez.scr.txt), diarioT:()=>{ const s=A.lez.scr; const t=`Testo scritto (${SCRIVI[s.k][0]})`; if(s.sal){ const v=A.di.find(d=>d.k===s.sal); if(v) v.n=st(s.txt,500); } else { s.sal='T'+progr('f')+rnd(9999); A.di.push({d:oggi(),k:s.sal,t,n:st(s.txt,500)}); } ridis(); }, lezione:()=>{ vai('lezione'); if(!A.lez||A.lez.fine) UI.scegli=1; disegna(); },
  dici:v=>parla(DET[v]), piano:()=>{ const x=curX(); if(x) parla(W[x.i].w,1); }, schermo:leggiSchermo,
  opz:v=>{ curX().pk=[v]; curX().msg=''; ridis(); }, slot:v=>{ const [i,k]=v.split('.'); curX().pk[+i]=+k; curX().msg=''; ridis(); }, cap:v=>{ curX().pk=+v; curX().msg=''; ridis(); },
  metti:v=>{ curX().pk.push(+v); curX().msg=''; ridis(); }, togli:v=>{ curX().pk.splice(+v,1); ridis(); },
  tocca:v=>{ const x=curX(); if(v==='1'){ x.st=1; x.msg=''; } else { x.n++; if(x.n>=3){ x.st=1; x.msg='Era qui. Adesso scrivila giusta.'; } else x.msg='Quella va bene. Rileggi e pensa a che cosa è successo.'; } ridis(); fuoco(); },
  ver:verOra, copri:()=>{ const x=curX(); x.cop=x.cop?0:1; x.msg=''; ridis(); fuoco(); }, passo:()=>{ const x=curX(); x.p=1; ridis(); },
- avanti:()=>{ zitto(); if(vista_==='turno'){ const t=A.tn; t.i++; if(t.i>=t.X.length){ t.fine=1; A.tu++; A.gg[oggi()]=(A.gg[oggi()]||0)+1; if(A.comp) A.comp.tu++; } }
-   else { const z=A.lez, x=z.X[z.i]; if(z.f>1){ z.tot++; if(x.ok) z.ok++; else if(x.t==='w') z.sb.push(W[x.i].w); } if(z.f===0&&z.i===z.X.length-1) sondaFine(z); else if(z.i>=z.X.length-1){ z.fine=1; if(z.f===3){ const s=A.g[z.g]; z.pre=s&&s.u; if(s) s.u=z.X.filter(q=>q.ok).length; } } else z.i++; }
+ avanti:()=>{ zitto(); if(vista_==='turno'){ const t=A.tn; t.i++; if(t.i>=t.X.length){ t.fine=1; A.tu++; A.gg[oggi()]=(A.gg[oggi()]||0)+1; for(const k of Object.keys(ARG)) if(dato('comp',k)) dato('comp',k).tu++; } }
+   else { const z=A.lez, x=z.X[z.i]; if(z.f>1){ z.tot++; if(x.ok) z.ok++; else if(x.t==='w') z.sb.push(W[x.i].w); else if(x.t==='f') z.sb.push('"'+FR[x.i].s+'"'); } if(z.f===0&&z.i===z.X.length-1) sondaFine(z); else if(z.i>=z.X.length-1){ z.fine=1; if(z.f===3){ const s=dato('g',lT())[z.g]; z.pre=s&&s.u; if(s) s.u=z.X.filter(q=>q.ok).length; } } else z.i++; }
    salva(); disegna(); scrollTo(0,0); const e=$('inp'); if(e&&matchMedia('(pointer:fine)').matches) e.focus({preventScroll:true}); dettaAuto(); },
- grad:v=>{ UI.scegli=0; if(!A.lez) lezNuova(+v); A.lez.g=+v; A.lez.m=livello(+v); faseVai(1); disegna(); scrollTo(0,0); }, sonda:()=>{ UI.scegli=0; if(!A.lez) lezNuova(A.att); faseVai(0); disegna(); scrollTo(0,0); dettaAuto(); }, scegliG:()=>{ UI.scegli=1; disegna(); scrollTo(0,0); }, riprendi:()=>{ UI.scegli=0; disegna(); },
+ grad:v=>{ v=String(v); const t=v.includes('.')?v[0]:UI.arg||lT(), g=+v.split('.').pop(); UI.scegli=0; if(!A.lez) lezNuova(g,t); A.lez.t=t; A.lez.g=g; A.lez.m=livello(g,t); faseVai(1); disegna(); scrollTo(0,0); }, sonda:()=>{ const t=UI.arg||lT(); UI.scegli=0; if(!A.lez) lezNuova(dato('att',t),t); A.lez.t=t; faseVai(0); disegna(); scrollTo(0,0); dettaAuto(); }, scegliG:()=>{ UI.scegli=1; UI.arg=lT(); disegna(); scrollTo(0,0); }, riprendi:()=>{ UI.scegli=0; disegna(); },
  fase:v=>{ zitto(); faseVai(+v); disegna(); scrollTo(0,0); dettaAuto(); }, carta:v=>{ A.lez.k=Math.max(0,Math.min(2,A.lez.k+ +v)); ridis(); }, pp:v=>{ UI.pp=+v; disegna(); parla(v==='2'?'palla':'pala'); },
  parv:v=>{ const n=A.lez.voce; if(n.ok) return; if(n.no[v]) delete n.no[v]; else n.no[v]=1; ridis(); }, voceOk:()=>{ const z=A.lez, v=z.voce, tot=v.fr.join(' ').split(' ').length; v.ok=1; z.al.push(`${tot-Object.keys(v.no).length} parole lette bene su ${tot}`); ridis(); },
- diff:v=>{ A.lez.m=+v; if(A.lez.f===3) faseVai(3); ridis(); }, io:(v,e)=>{ A.lez.io=e.checked?1:0; ridis(); }, solu:()=>{ const x=curX(); x.n=Math.max(1,x.n); chiudi(x,1); ridis(); }, salta:()=>{ const z=A.lez; if(z.i<z.X.length-1) z.X.splice(z.i,1); else if(z.X.length>1&&z.f){ z.X.pop(); z.i--; z.fine=1; } ridis(); },
- creaC:()=>{ const gs=[...document.querySelectorAll('.cg:checked')].map(e=>+e.value); $('cc').innerHTML=gs.length?`<textarea class="cod" id="ccod" readonly rows="1">${codCompiti(gs,$('cd').value)}</textarea><div class="fila"><button class="b" data-a="copia" data-v="ccod">Copia il codice</button></div>`:'<div class="msg">Scegli almeno un gradino.</div>'; },
- stampa:v=>stampa(v), chiudiLez:()=>{ const z=A.lez; const t=[`Gradini: ${z.gs.map(g=>`${g+1}. ${LEZ[g].t}`).join(', ')}.`,z.tot?`Esercizi al primo colpo: ${z.ok} su ${z.tot}.`:'',z.sb.length?`Da rivedere: ${[...new Set(z.sb)].slice(0,15).join(', ')}.`:'',z.al.length?`Ad alta voce: ${z.al.join('; ')}.`:''].filter(Boolean).join(' '); A.di.push({d:oggi(),k:'L',t,n:st(z.nota,500)}); A.lez=null; salva(); vai('prog'); },
- biv:v=>{ A.st.b=+v; A.st.f='biv'; ridis(); scrollTo(0,0); }, sto:v=>{ storiaRisposta(v===A.st.x.w); ridis(); scrollTo(0,0); }, stoAv:()=>{ const s=A.st; s.n++; s.f='t'; s.x=null; if(STORIA.nodi[s.n].fine) A.stf++; stoNodo(); disegna(); scrollTo(0,0); }, stoRic:()=>{ A.st=null; apriStoria(); },
- cambia:v=>{ if(D.al[v]){ D.cur=v; A=D.al[v]; salva(); vai('casa'); } }, nuovoAl:()=>{ const n=nomeOk($('nuovo').value); if(!n) UI.msg='Scrivi un soprannome.'; else if(D.al[n]) UI.msg='Questo soprannome c\'è già.'; else { D.al[n]=nuovoAl(); D.al[n].set={...A.set}; if(D.cur==='Io'&&!Object.keys(A.m).length&&!A.di.length&&!A.comp) delete D.al.Io; D.cur=n; A=D.al[n]; salva(); return vai('casa'); } disegna(); },
+ diff:v=>{ A.lez.m=+v; if(A.lez.f===3) faseVai(3); ridis(); }, io:(v,e)=>{ A.lez.io=e.checked?1:0; ridis(); }, solu:()=>{ const x=curX(); x.n=Math.max(1,x.n); x.w=0; chiudi(x,1); ridis(); }, salta:()=>{ const z=A.lez; if(z.i<z.X.length-1) z.X.splice(z.i,1); else if(z.X.length>1&&z.f){ z.X.pop(); z.i--; z.fine=1; } ridis(); },
+ creaC:()=>{ const gs=[...document.querySelectorAll('.cg:checked')].map(e=>+e.value); $('cc').innerHTML=gs.length?`<textarea class="cod" id="ccod" readonly rows="1">${codCompiti(gs,$('cd').value,lT())}</textarea><div class="fila"><button class="b" data-a="copia" data-v="ccod">Copia il codice</button></div>`:'<div class="msg">Scegli almeno un gradino.</div>'; },
+ stampa:v=>stampa(v), chiudiLez:()=>{ const z=A.lez; const t=[`Gradini: ${z.gs.map(k=>typeof k==='number'?'d'+k:k).map(k=>`${ARG[k[0]].n} ${+k.slice(1)+1}, ${ARG[k[0]].L[k.slice(1)].t}`).join('; ')}.`,z.tot?`Esercizi al primo colpo: ${z.ok} su ${z.tot}.`:'',z.sb.length?`Da rivedere: ${[...new Set(z.sb)].slice(0,8).join(', ')}.`:'',z.al.length?`Ad alta voce: ${z.al.join('; ')}.`:''].filter(Boolean).join(' '); A.di.push({d:oggi(),k:'L',t,n:st(z.nota,500)}); A.lez=null; salva(); vai('prog'); },
+ biv:v=>{ stoS().b=+v; stoS().f='biv'; ridis(); scrollTo(0,0); }, sto:v=>{ storiaRisposta(stoS().x.gi?v==='0':v===stoS().x.w); ridis(); scrollTo(0,0); }, stoAv:()=>{ const s=stoS(); s.n++; s.f='t'; s.x=null; if(stoN()[s.n].fine) A[ARG[quale].stf]++; stoNodo(); disegna(); scrollTo(0,0); }, stoRic:()=>{ A[ARG[quale].st]=null; apriStoria(quale); },
+ cambia:v=>{ if(D.al[v]){ D.cur=v; A=D.al[v]; salva(); vai('casa'); } }, nuovoAl:()=>{ const n=nomeOk($('nuovo').value); if(!n) UI.msg='Scrivi un soprannome.'; else if(D.al[n]) UI.msg='Questo soprannome c\'è già.'; else { D.al[n]=nuovoAl(); D.al[n].set={...A.set}; if(D.cur==='Io'&&!Object.keys(A.m).length&&!Object.keys(A.fm).length&&!A.di.length&&!A.comp&&!A.fcomp) delete D.al.Io; D.cur=n; A=D.al[n]; salva(); return vai('casa'); } disegna(); },
  elimina:()=>{ if(!UI.eli){ UI.eli=1; return disegna(); } delete D.al[D.cur]; D.cur=Object.keys(D.al)[0]; A=D.al[D.cur]; salva(); vai('chi'); },
- mostraP:()=>{ UI.pc=1; disegna(); }, usa:()=>{ UI.cin=$('cin').value; UI.imp=null; UI.msg=usaCodice(UI.cin); disegna(); }, impNo:()=>{ UI={}; disegna(); }, impOk:()=>{ const c=UI.imp; D.al[c.n]=c.a; if(D.cur==='Io'&&c.n!=='Io'&&!Object.keys(A.m).length&&!A.di.length&&!A.comp) delete D.al.Io; D.cur=c.n; A=c.a; salva(); vai('casa'); },
- togliComp:()=>{ A.comp=null; ridis(); }, copia:(v,e)=>{ const t=$(v); t.focus(); t.select(); const ok=()=>e.textContent='Copiato', ko=()=>e.textContent='Selezionato: ora copialo'; if(navigator.clipboard) navigator.clipboard.writeText(t.value).then(ok,ko); else ko(); },
+ mostraP:()=>{ UI.pc=1; disegna(); }, usa:()=>{ UI.cin=$('cin').value; UI.imp=null; UI.msg=usaCodice(UI.cin); disegna(); }, impNo:()=>{ UI={}; disegna(); }, impOk:()=>{ const c=UI.imp; D.al[c.n]=c.a; if(D.cur==='Io'&&c.n!=='Io'&&!Object.keys(A.m).length&&!Object.keys(A.fm).length&&!A.di.length&&!A.comp&&!A.fcomp) delete D.al.Io; D.cur=c.n; A=c.a; salva(); vai('casa'); },
+ togliComp:v=>{ A[ARG[v].comp]=null; ridis(); }, copia:(v,e)=>{ const t=$(v); t.focus(); t.select(); const ok=()=>e.textContent='Copiato', ko=()=>e.textContent='Selezionato: ora copialo'; if(navigator.clipboard) navigator.clipboard.writeText(t.value).then(ok,ko); else ko(); },
  set:v=>{ const i=v.indexOf('.'), k=v.slice(0,i), z=v.slice(i+1); A.set[k]=k==='sf'?z:+z; ridis(); }, provaV:()=>parla(['pala','palla','pala','palla'])
 };
 document.addEventListener('click',e=>{ const b=e.target.closest('[data-a]'); if(b&&AZ[b.dataset.a]) AZ[b.dataset.a](b.dataset.v,b); });
-document.addEventListener('input',e=>{ const k=e.target.dataset.i; if(k==='txt'){ const x=curX(); if(x) x.txt=e.target.value; } else if(k==='nota'&&A.lez){ A.lez.nota=e.target.value; salva(); } });
+document.addEventListener('input',e=>{ const k=e.target.dataset.i; if(k==='txt'){ const x=curX(); if(x) x.txt=e.target.value; } else if(k==='scr'&&A.lez&&A.lez.scr){ A.lez.scr.txt=e.target.value; salva(); } else if(k==='nota'&&A.lez){ A.lez.nota=e.target.value; salva(); } });
 document.addEventListener('change',e=>{ if(e.target.id==='voce'){ A.set.voce=e.target.value; salva(); parla('Buongiorno, il tavolo è pronto.'); } });
 document.addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.isComposing){ if(e.target.id==='inp'){ e.preventDefault(); verOra(); } else if(e.target.id==='nuovo'){ e.preventDefault(); AZ.nuovoAl(); } } });
 document.addEventListener('toggle',e=>{ if(e.target.id==='com') UI.com=e.target.open; },true);
