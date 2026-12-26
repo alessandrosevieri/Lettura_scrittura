@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Parole in Pratica</title><meta name="description" content="Allenamento alle parole per ragazzi delle medie e delle superiori. Prototipo: doppie e frasi.">
+<title>Parole in Pratica</title><meta name="description" content="Allenamento alle parole per ragazzi delle medie e delle superiori. Prototipo: doppie, frasi e testi.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d5a45'/%3E%3Ctext x='16' y='23' font-size='20' font-family='Verdana' font-weight='700' text-anchor='middle' fill='%23f5c62f'%3Ell%3C/text%3E%3C/svg%3E">
 <style>
 :root{--bg:#e6ebe8;--carta:#fdfefd;--ink:#15211c;--sec:#4a5a53;--riga:#c3cec8;--ver:#0d5a45;--vert:#fff;--soft:#dbe8e2;--gia:#f5c62f;--giat:#15211c;--av:#8a4b0b;--fs:19px;--ls:0em;--ws:0em;--lh:1.6;--ff:Verdana,"DejaVu Sans",sans-serif}
@@ -37,6 +37,20 @@ body{overflow-wrap:break-word}.b,.parole button,.grad .b span,.grad .b small,h1,
 .par.capo{flex-wrap:wrap}.par.capo>div{flex:1 1 11em}
 select{max-width:100%;min-width:0}label.b,.fila>label{max-width:100%}
 .fila>.par{max-width:100%}.fila>.par>span{min-width:0;overflow-wrap:anywhere}
+.cor.l ul{border:0!important;border-left:5px solid var(--ver)!important;border-radius:0!important;background:var(--carta)}.cor.g ul{border:0!important;border-block:2px solid var(--ink)!important;border-radius:0!important}.cor.g h3{font-size:1.25em}
+.cor li.su{background:var(--gia);color:var(--giat);box-shadow:0 0 0 6px var(--gia);border-radius:2px}
+.rigab{display:block;width:100%;text-align:left;background:none;border:1.5px dashed currentColor;border-radius:4px;padding:9px 12px;min-height:46px;cursor:pointer;line-height:1.45;overflow-wrap:anywhere}.rigab.on{background:var(--gia);color:var(--giat);border-style:solid}
+.b:disabled{opacity:.4;cursor:default}
+.mappa{margin:18px 0}.mc,.mn{border-radius:8px;padding:10px 14px;line-height:1.35;overflow-wrap:anywhere;max-width:100%}.mc{background:var(--ver);color:var(--vert);font-weight:700;font-size:1.15em;width:fit-content;margin:0 auto;text-align:center}
+.mr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11em),1fr));gap:16px 0;position:relative;padding-top:22px}.mb{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0;position:relative}
+.mr:before{content:"";position:absolute;top:0;left:50%;height:22px;border-left:3px solid var(--sec)}.mb:before{content:"";height:16px;border-left:3px solid var(--sec)}.ml{font-size:.86em;color:var(--sec);padding:2px 4px;max-width:100%;overflow-wrap:anywhere}.ml:after{content:"";display:block;height:16px;width:0;margin:2px auto 0;border-left:3px solid var(--sec)}
+.mb{padding:0 8px}.mb:after{content:"";position:absolute;top:0;left:0;right:0;border-top:3px solid var(--sec)}.mb:first-child:after{left:50%}.mb:last-child:after{right:50%}.mb:only-child:after{display:none}
+.mn{border:2px solid var(--ver);background:var(--carta);min-height:46px;min-width:5em}button.mn{cursor:pointer;background:var(--soft)}.mn.vuoto{border-style:dashed;font-weight:700}
+@media(max-width:640px){.mr{grid-template-columns:1fr;padding-top:0;margin-left:14px;border-left:3px solid var(--sec)}.mr:before,.mb:before,.ml:after{display:none}.mb:after{display:none}.mb{align-items:flex-start;text-align:left;padding:12px 0 0 14px}.mc{margin:0}}
+.ramo{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin:8px 0;align-items:end}.ramo label,.campo{display:block;font-size:.82em;color:var(--sec);min-width:0}.ramo input,.campo input{display:block;width:100%;min-height:46px;padding:8px 10px;border:1.5px solid var(--sec);border-radius:5px;background:var(--carta);color:var(--ink);font-size:1.15rem}
+@media(max-width:560px){.ramo{grid-template-columns:1fr}}
+.fila+.par,.fila+h3{margin-top:18px}.cor>h3{margin-bottom:8px}
+@media(max-width:560px){nav.tab{flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin}nav.tab .b{flex:none;max-width:none;overflow-wrap:normal}}
 /* casa */
 .turno{padding:0;overflow:hidden}.turno .scena{border-radius:0}.turno .in{padding:clamp(16px,3.5vw,28px)}
 .voci{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
@@ -100,7 +114,7 @@ details{border:1px solid var(--riga);border-radius:6px;padding:4px 16px;margin-b
 @media (prefers-reduced-motion:no-preference){.oscilla{animation:osc 2.600s ease-in-out infinite}.traballa{animation:tra 1.900s ease-in-out infinite}.vespa{animation:ves 1.400s linear infinite}.fumo{animation:fum 2.200s infinite}}
 .slo .b small{display:block;font-size:.55em;font-weight:400}
 @media(max-width:560px){.top .b{font-size:.8em;padding:6px 10px}.top{gap:6px 8px}.top .marca{width:100%;padding:2px 0}.voci{grid-template-columns:1fr}.top{padding:10px 12px}main{padding:0 10px 50px}.cor.n .txt{padding-left:40px}.b.largo{width:100%;text-align:center}}
-@media print{body{background:#fff;color:#000}body>*:not(#stampa){display:none!important}#stampa{display:block;font-size:14pt;line-height:1.9}#stampa .sol{break-before:page}#stampa li{break-inside:avoid;margin-bottom:.500em}#stampa .rg{display:block;border-bottom:1px solid #555;height:2.100em}}
+@media print{#stampa .mc{background:none;color:#000;border:2px solid #000}#stampa .mc{min-width:12em;min-height:2.6em}#stampa .mb:after,#stampa .mb:before,#stampa .ml:after,#stampa .mr:before{display:block}#stampa .mb{align-items:center;text-align:center;padding:0 8px}#stampa .mn{border:1.500px solid #000;min-height:2.600em;min-width:8em}#stampa .mr{grid-template-columns:repeat(3,1fr);margin-left:0;border-left:0}body{background:#fff;color:#000}body>*:not(#stampa){display:none!important}#stampa{display:block;font-size:14pt;line-height:1.9}#stampa .sol{break-before:page}#stampa li{break-inside:avoid;margin-bottom:.500em}#stampa .rg{display:block;border-bottom:1px solid #555;height:2.100em}}
 </style></head><body>
 <div id="def"></div><header class="top" id="top"></header><main id="main"></main><div id="stampa"></div>
 <noscript>Per usare Parole in Pratica serve JavaScript.</noscript>
@@ -616,7 +630,7 @@ const LEZ=[
      ['Fatti leggere dal telefono',['Fai leggere il tuo testo alla voce.','Se suona strano, lì c\'è qualcosa da sistemare.'],['co[m]odo','e[cc]e[z]ionale']]]}
 ];
 const FASI=['Da dove partiamo','Capire','Insieme','Da solo','Correggi Ernesto'];
-const CTX={c:'Messaggio',m:'Menu',s:'Cartello',n:'Biglietto',e:'Email',a:'Annuncio',f:'Modulo'};
+const CTX={c:'Messaggio',m:'Menu',s:'Cartello',n:'Biglietto',e:'Email',a:'Annuncio',f:'Modulo',l:'Pagina di libro',g:'Giornale'};
 /* ======================= TURNO ======================= */
 const ARRIVI=['Ernesto porge il biglietto. Una lettera è caduta nel sugo.','Il cliente aspetta. Ernesto anche. Nessuno sa chi comincia.','Ernesto ha scritto l\'ordine camminando all\'indietro.','Il cliente ha già il tovagliolo al collo. È quello di un altro.','Ernesto posa il blocco. La penna rotola sotto il tavolo.','Due ordini insieme. Ernesto li tiene uno per mano, molto dritto.','La signora parla piano. Ernesto si avvicina e urta il lampadario.','Ernesto porta l\'ordine e il tavolo. Tutti e due.','Il cliente indica il menu. Il menu sta bruciando un po\'.','Ernesto si inchina. I piatti che porta si inchinano con lui.','Il signore del tavolo tre ha fretta. La sua sedia no.','Ernesto apre la porta della cucina. La cucina apre la porta di Ernesto.','Un bambino fissa Ernesto. Ernesto fissa il bambino. Vince la zuppa.','Il foglio è bagnato. Ernesto lo asciuga con il cappello di un cliente.','Ernesto arriva puntuale, nel locale accanto.'];
 const GAG=['Ernesto annuisce. Il vassoio annuisce di più.','Ordine giusto. Ernesto fa un passo indietro e scende in cantina.','Il cliente applaude. Ernesto si inchina e resta incastrato.','Tutto bene. Ernesto chiude il blocco, con dentro la cravatta.','Servito! Il piatto arriva al tavolo. Ernesto arriva poco dopo.','Perfetto. Ernesto si appoggia al muro. Era una tenda.','Ernesto sistema la tovaglia. Il resto si sistema da solo, per terra.','Il cliente è contento. La pianta che ha ricevuto l\'acqua anche.','Ernesto alza il coperchio. Sotto c\'è un altro coperchio.','Ottimo. Ernesto esce di scena dalla porta girevole. Tre volte.','Il cuoco suona il campanello. Il campanello risponde.','Ernesto spazza via le briciole, e una forchetta, e il conto.'];
@@ -1007,6 +1021,415 @@ const STORIAF={t:'La visita dell\'ispettrice',d:'Ernesto lascia biglietti in gir
   ko:['scivola',['L\'ispettrice prende nota: per avere la zuppa calda, il cameriere deve cadere sette volte.','Chiede di vedere come si fa. Ernesto esegue. È molto preciso.'],'Cadere non scalda la zuppa. Rimonta la frase.','L\'ispettrice cancella la regola. Ernesto si rialza per l\'ottava volta.','regola']},
  {fine:1,sc:'fineisp',r:f=>['La trattoria è promossa.',f.legno?'I due clienti di legno vengono ogni giorno. Non lasciano mancia.':'Le sedie nuove sono così comode che nessuno se ne va.',f.cuoco?'Il cuoco ha vinto la corsa del quartiere, senza saperlo.':'Il cane adesso ha un tavolo suo, vicino alla cucina.',f.scivola?'Il pavimento non è mai stato così lucido. Lo hanno pulito i clienti, con la giacca.':'Il caffè ordinato lunedì è arrivato. Era giovedì.',f.regola?'Una riga del verbale è cancellata. Sotto si legge ancora "sette volte".':'Nel verbale c\'è una sola parola: "Zuppa."','Ernesto saluta sulla porta. La porta si chiude. Dentro c\'era il suo grembiule.']}
 ]};
+/* ======================= ARCHIVIO DEI TESTI =======================
+   Un blocco = un testo controllato, con otto domande: una per gradino. La risposta giusta e' sempre la prima.
+   1 contesto|titolo giusto/altri titoli        2 le frasi del testo, separate da ~
+   3 cerca: domanda|numero della frase (da 0)   4 parola o rimando: domanda|risposte|frase
+   5 non detto: domanda|risposte|frase che aiuta   6 idea principale: giusta/dettaglio/sbagliata
+   7 fatti in ordine, separati da ~             8 mappa: centro|legame>concetto (tre)|concetto di troppo      9 riassunto: giusto/altri   */
+const TESTI=`
+s|Lavori sulla linea 4/La storia della linea 4/Nuovi biglietti per la linea 4
+Da lunedì la linea 4 cambia percorso.~In via Roma ci sono dei lavori e la strada è chiusa.~L'autobus passa da via Verdi.~La fermata della stazione resta al suo posto.~La fermata del mercato invece è sospesa.~Chi va al mercato può scendere in piazza Dante e camminare cinque minuti.~Il percorso normale riprende a fine mese.
+Quale fermata non si usa più, per ora?|4
+Che cosa vuol dire "sospesa"?|Per un po' non funziona/È appesa in alto/È stata spostata alla stazione|4
+Devi andare al mercato con il 4. Quanto tempo in più devi calcolare?|Circa cinque minuti a piedi/Nessuno/Un mese|5
+La linea 4 fa un'altra strada finché durano i lavori./L'autobus passa da via Verdi./La linea 4 non passa più per la città.
+Chiudono via Roma.~L'autobus comincia a passare da via Verdi.~Finiscono i lavori.~Torna il percorso normale.
+Linea 4|cambia percorso per>lavori in via Roma|salta la fermata del>mercato|torna normale a>fine mese|corso Dante
+Per i lavori in via Roma, la linea 4 cambia strada fino a fine mese e salta la fermata del mercato./La linea 4 passa da via Verdi e ferma alla stazione./La linea 4 è stata cancellata a causa del mercato.
+
+e|Un pacco da ritirare/Un pacco da spedire/Un regalo sbagliato
+Buongiorno, il suo pacco è arrivato al punto di ritiro.~Il punto di ritiro è la cartoleria di via Mazzini.~Ha dieci giorni di tempo per ritirarlo.~Dopo, il pacco torna al mittente.~Porti un documento e il codice che trova qui sotto.~Può andare anche un'altra persona, se ha il codice e una copia del suo documento.
+Che cosa bisogna portare?|4
+Chi è il mittente?|Chi ha spedito il pacco/Chi riceve il pacco/Chi vende la carta|3
+Hai la febbre per due giorni. Rischi di perdere il pacco?|No, ho ancora tempo/Sì, torna indietro subito/Sì, perché devo andare io|2
+Il pacco va ritirato in cartoleria entro dieci giorni./La cartoleria è in via Mazzini./Il pacco arriva a casa tra dieci giorni.
+Il pacco arriva in cartoleria.~Arriva l'email con il codice.~Porti codice e documento.~Ritiri il pacco.
+Pacco|si trova in>cartoleria|si ritira entro>dieci giorni|si ritira con>codice e documento|una firma del mittente
+Il pacco è in cartoleria. Hai dieci giorni per ritirarlo, con codice e documento./Il pacco è in via Mazzini, e la cartoleria vende quaderni./Il pacco è tornato al mittente perché mancava il documento.
+
+c|Il cambio di programma/La gita al lago/Il compleanno di Nico
+Ciao a tutti, per sabato cambia tutto.~Il campo da calcetto è allagato.~Omar ha trovato posto al bowling, ma solo dalle sei alle otto.~Lui prenota per otto persone.~Chi non viene lo scriva entro giovedì.~Se siamo meno di sei, non conviene e facciamo una pizza da me.~Il bowling costa sette euro a testa.
+Entro quando bisogna avvisare?|4
+"Lui prenota per otto persone." Chi è lui?|Omar/Chi scrive il messaggio/Il padrone del campo|3
+Rispondono in cinque. Che cosa si fa?|Una pizza a casa di chi scrive/Il bowling/La partita di calcetto|5
+Sabato non si gioca a calcetto: forse si va al bowling./Il bowling costa sette euro./Sabato non ci si vede.
+Il campo si allaga.~Omar trova posto al bowling.~Gli amici rispondono entro giovedì.~Sabato si decide dove andare.
+Sabato|salta il>calcetto allagato|si può andare al>bowling|se siamo pochi,>pizza a casa|piscina
+Il campo è allagato, quindi sabato si va al bowling. Se siamo meno di sei, si mangia una pizza./Il bowling è aperto dalle sei alle otto e costa sette euro./Omar ha allagato il campo e adesso paga il bowling a tutti.
+
+a|Un lavoro per l'estate/Un corso di gelateria/Un gelato gratis
+La gelateria Polo Nord cerca due ragazzi per l'estate.~Il lavoro è dal 15 giugno al 31 agosto.~Bisogna avere almeno sedici anni.~Non serve esperienza: i primi tre giorni si impara.~Si lavora cinque sere a settimana, dalle sei alle undici.~Chi è interessato porti il curriculum in negozio.~Non rispondiamo alle email.
+Quanti anni bisogna avere?|2
+Che cosa vuol dire "chi è interessato"?|Chi vuole il lavoro/Chi vuole un gelato/Chi presta soldi|5
+Mandi il curriculum per email. Che cosa succede?|Probabilmente nessuno ti risponde/Ti chiamano in tre giorni/Ti assumono|6
+Una gelateria cerca due ragazzi per lavorare di sera in estate./I primi tre giorni si impara./Una gelateria chiude dal 15 giugno.
+Porti il curriculum in negozio.~La gelateria ti sceglie.~Per tre giorni impari.~Lavori da solo.
+Lavoro in gelateria|dura>da giugno ad agosto|si fa di>sera|richiede>almeno 16 anni|molta esperienza
+Una gelateria cerca due ragazzi di almeno sedici anni, per cinque sere a settimana, da giugno ad agosto./La gelateria si chiama Polo Nord e non legge le email./La gelateria cerca due esperti per tutto l'anno.
+
+f|Come si usa la lavatrice comune/Come si ripara una lavatrice/Come si stira una camicia
+La lavatrice è nel seminterrato.~Prima di usarla, scrivi il tuo nome sul foglio degli orari.~Ogni turno dura due ore.~Non mettere più di sette chili di panni.~Il detersivo va nel cassetto di sinistra, non dentro il cestello.~Alla fine lascia lo sportello aperto, così si asciuga.~Se perde acqua, chiudi il rubinetto e chiama il custode.
+Dove va il detersivo?|4
+Che cos'è il cestello?|La parte che gira, dove vanno i panni/Il cesto dei panni sporchi/Il cassetto di sinistra|4
+Il foglio degli orari è pieno fino alle otto di sera. Che cosa significa?|Prima delle otto la usano altri/La lavatrice è rotta/Dopo le otto è vietato|1
+Per usare la lavatrice comune bisogna rispettare i turni e alcune regole./Il detersivo va a sinistra./La lavatrice la usa solo il custode.
+Scrivi il nome sul foglio.~Metti i panni nel cestello.~Fai partire il lavaggio.~Lasci lo sportello aperto.
+Lavatrice comune|si prenota su>foglio degli orari|contiene al massimo>sette chili|se perde acqua,>chiama il custode|due chili di detersivo
+Ci si prenota sul foglio, si usa la lavatrice per due ore e alla fine si lascia aperto lo sportello./La lavatrice è nel seminterrato e ha un cassetto a sinistra./Chi usa la lavatrice deve chiamare sempre il custode.
+
+g|Il cane che prende il treno/Il cane che perde il treno/Il cane che guida i ciechi
+Ogni mattina, alla stazione di un paese, sale un cane senza padrone.~Si chiama Gino e scende sempre alla terza fermata.~Lì c'è una macelleria.~Il macellaio gli dà un osso e Gino torna indietro con il treno delle undici.~All'inizio i controllori volevano fermarlo.~Poi i passeggeri hanno raccolto i soldi per il suo abbonamento.~Adesso Gino ha una medaglietta con la sua foto.
+Con quale treno torna Gino?|3
+"I controllori volevano fermarlo." Fermare chi?|Il cane/Il macellaio/Il treno|4
+Perché Gino scende alla terza fermata?|Perché lì gli danno da mangiare/Perché abita lì/Perché lo fanno scendere|3
+Un cane prende il treno ogni giorno, e i passeggeri lo hanno aiutato./Gino scende alla terza fermata./I controllori hanno cacciato un cane dal treno.
+Gino sale sul treno.~Scende alla terza fermata.~Riceve un osso.~Torna indietro.
+Gino|viaggia in>treno|va a trovare il>macellaio|è aiutato dai>passeggeri|padrone
+Gino è un cane che va in treno dal macellaio ogni mattina. I passeggeri gli hanno pagato l'abbonamento./Gino ha una medaglietta con la foto e torna alle undici./Gino è un cane che ruba la carne ai passeggeri.
+
+n|Istruzioni per il gatto/Il gatto è scappato/Un gatto da regalare
+Grazie per tenere il gatto fino a domenica.~Mangia due volte al giorno, alle otto e alle sette di sera.~Le crocchette sono in alto, perché sa aprire i cassetti.~Se miagola a mezzanotte, non ha fame: vuole compagnia.~La finestra del bagno deve restare chiusa.~L'anno scorso è uscito da lì e lo abbiamo cercato per tre giorni.~Il numero del veterinario è sul frigorifero.
+Dov'è il numero del veterinario?|6
+"L'anno scorso è uscito da lì." Lì dove?|Dalla finestra del bagno/Dalla porta di casa/Dal cassetto|5
+Perché le crocchette sono in alto?|Perché altrimenti le mangia da solo/Perché in basso è umido/Perché il gatto è alto|2
+Il biglietto spiega come tenere il gatto fino a domenica./Il gatto miagola a mezzanotte./Il biglietto spiega come cercare un gatto perso.
+Il gatto esce dalla finestra.~Lo cercano per tre giorni.~Lo ritrovano.~Adesso la finestra resta chiusa.
+Gatto|mangia>due volte al giorno|di notte cerca>compagnia|può scappare da>finestra del bagno|porta del garage
+Il gatto resta da te fino a domenica. Mangia due volte al giorno e la finestra del bagno va tenuta chiusa./Il gatto apre i cassetti e miagola a mezzanotte./Il gatto è scappato domenica dalla finestra del bagno.
+
+s|Il regolamento della palestra di arrampicata/La storia dell'arrampicata/Gara di arrampicata
+Per arrampicare serve sempre un compagno a terra.~Il compagno tiene la corda e controlla i nodi.~Prima di salire, ognuno controlla l'imbrago dell'altro.~Le scarpe si noleggiano alla cassa.~È vietato passare sotto a chi sta salendo.~Se ti stanchi, avvisa a voce e fatti calare piano.~Chi viene per la prima volta deve seguire un corso di un'ora.
+Dove si prendono le scarpe?|3
+Che cos'è l'imbrago?|Le cinghie che ti tengono legato alla corda/Il casco/Il pavimento morbido|2
+Vai da solo e non conosci nessuno. Puoi arrampicare subito?|No, serve un compagno/Sì, se hai le scarpe/Sì, se resti in basso|0
+In palestra si arrampica in coppia, seguendo regole di sicurezza./Le scarpe si noleggiano./In palestra si arrampica da soli, senza corda.
+Segui il corso.~Il compagno controlla l'imbrago.~Sali.~Ti fai calare.
+Arrampicata|si fa con un>compagno a terra|prima si controlla>l'imbrago|la prima volta serve>un corso|un certificato di nuoto
+Si arrampica sempre in due: uno sale, l'altro tiene la corda. Prima si controllano nodi e imbrago./Le scarpe sono alla cassa e il corso dura un'ora./Chi sale tiene la corda a chi sta sotto.
+
+l|Perché il ghiaccio galleggia/Come si fa il ghiaccio/Perché il mare è salato
+Metti un cubetto di ghiaccio nell'acqua: resta a galla.~Sembra normale, ma è una cosa rara.~Quasi tutte le sostanze, quando diventano solide, occupano meno spazio.~L'acqua invece, quando gela, si allarga.~A parità di volume, il ghiaccio pesa meno dell'acqua, e quindi galleggia.~Per questo d'inverno i laghi gelano solo in superficie.~Sotto il ghiaccio l'acqua resta liquida e i pesci sopravvivono.
+Che cosa fa l'acqua quando gela?|3
+Che cosa vuol dire "in superficie"?|Nella parte di sopra/Sul fondo/In tutto il lago|5
+Una bottiglia piena d'acqua, chiusa in freezer, può rompersi. Perché?|Perché l'acqua gelando si allarga/Perché il vetro si scioglie/Perché l'acqua pesa di più|3
+Il ghiaccio galleggia perché l'acqua, gelando, si allarga./I pesci vivono sotto il ghiaccio./Il ghiaccio galleggia perché è freddo.
+L'aria diventa molto fredda.~L'acqua in superficie gela.~Il ghiaccio resta a galla.~Sotto, i pesci sopravvivono.
+Ghiaccio|si forma quando l'acqua>gela|rispetto all'acqua>pesa meno|nei laghi protegge>i pesci|il sale
+Quando gela, l'acqua si allarga e diventa più leggera. Così il ghiaccio galleggia e sotto i pesci vivono./Il cubetto resta a galla e d'inverno fa freddo./Il ghiaccio va a fondo e i pesci restano sopra.
+
+l|Perché il pane cresce/Chi ha inventato il forno/Come si coltiva il grano
+Il pane si fa con farina, acqua, sale e lievito.~Il lievito è fatto di esseri viventi piccolissimi.~Si nutrono degli zuccheri della farina.~Mentre mangiano, producono un gas.~Il gas resta intrappolato nell'impasto e forma tante bolle.~Così l'impasto si gonfia.~Nel forno il calore uccide il lievito, ma i buchi restano.
+Di che cosa si nutre il lievito?|2
+"Si nutrono degli zuccheri." Chi?|Gli esseri viventi del lievito/I fornai/Le bolle|2
+Dimentichi il lievito. Come viene il pane?|Basso e duro/Alto e morbido/Dolce|5
+Il pane cresce grazie al gas prodotto dal lievito./Nel pane c'è anche il sale./Il pane cresce perché l'acqua bolle.
+Il lievito mangia gli zuccheri.~Produce un gas.~Il gas forma delle bolle.~L'impasto si gonfia.
+Lievito|è fatto di>esseri viventi|mangia>zuccheri|produce>gas|farina
+Il lievito mangia gli zuccheri e produce gas. Il gas resta nell'impasto e lo fa gonfiare./Il pane si fa con quattro ingredienti e poi si inforna./Il forno produce il gas che uccide la farina.
+
+l|Le api e i fiori/Come si raccoglie il miele/Gli insetti pericolosi
+L'ape va sui fiori per cercare cibo.~Mentre si muove, una polvere gialla si attacca al suo corpo.~Questa polvere si chiama polline.~L'ape vola su un altro fiore e ne perde un po'.~Così il secondo fiore può produrre semi e frutti.~Questo passaggio si chiama impollinazione.~Molte piante che mangiamo, come le mele, hanno bisogno degli insetti.
+Come si chiama la polvere gialla?|2
+"Ne perde un po'." Un po' di che cosa?|Di polline/Di miele/Di cibo|3
+Se le api sparissero, che cosa succederebbe alle mele?|Ce ne sarebbero molte meno/Sarebbero più dolci/Niente|6
+Le api, spostandosi tra i fiori, aiutano le piante a fare i frutti./Il polline è giallo./Le api mangiano i frutti delle piante.
+L'ape si posa su un fiore.~Il polline si attacca al corpo.~L'ape vola su un altro fiore.~Nascono semi e frutti.
+Ape|cerca>cibo sui fiori|trasporta>polline|aiuta le piante a fare>frutti|foglie
+L'ape cerca cibo e porta il polline da un fiore all'altro. Così le piante fanno semi e frutti./Il polline è una polvere gialla che si attacca al corpo./L'ape porta i frutti da una pianta all'altra.
+
+l|Perché abbiamo bisogno di dormire/Come si fa un letto/I sogni più strani
+Quando dormiamo, il cervello non si spegne.~Durante il sonno mette in ordine quello che abbiamo imparato di giorno.~Alcune cose le conserva, altre le lascia andare.~Anche il corpo lavora: ripara i muscoli e cresce.~Gli adolescenti hanno bisogno di circa otto-dieci ore di sonno.~Chi dorme poco fa più fatica a stare attento.~La luce del telefono, la sera, può rendere più difficile addormentarsi.
+Quante ore di sonno servono agli adolescenti?|4
+Che cosa vuol dire "le lascia andare"?|Le dimentica/Le fa uscire di casa/Le ripete|2
+Domani hai una verifica. Che cosa consiglia il testo?|Studiare e poi dormire bene/Studiare tutta la notte/Non studiare|1
+Il sonno serve al cervello e al corpo./Il telefono fa luce./Quando dormiamo il cervello è spento.
+Di giorno impari cose nuove.~La sera ti addormenti.~Il cervello le mette in ordine.~Il giorno dopo ne ricordi una parte.
+Sonno|mette in ordine>i ricordi|ripara>i muscoli|se manca, cala>l'attenzione|la fame
+Mentre dormiamo il cervello ordina i ricordi e il corpo si ripara. Chi dorme poco sta meno attento./Gli adolescenti usano il telefono la sera./Il cervello si spegne di notte per non consumare energia.
+
+l|La stampa di Gutenberg/La prima biblioteca/Come si fa la carta
+Fino a metà del Quattrocento, in Europa, i libri si copiavano quasi tutti a mano.~Per copiarne uno servivano mesi.~Per questo costavano moltissimo.~Verso il 1450 un artigiano tedesco, Gutenberg, usò delle lettere di metallo mobili.~Si mettevano in fila, si coprivano di inchiostro e si premevano sulla carta.~Poi si smontavano e si usavano per un'altra pagina.~I libri diventarono più economici e le idee viaggiarono più in fretta.
+Chi usò le lettere di metallo?|3
+"Per questo costavano moltissimo." Questo che cosa?|Il tempo per copiarli/Il metallo/La carta di Gutenberg|2
+Perché le lettere dovevano essere mobili?|Per poterle usare di nuovo/Per portarle in viaggio/Perché erano leggere|5
+La stampa rese i libri più economici e più diffusi./Gutenberg era tedesco./Prima di Gutenberg i libri non esistevano.
+Si mettono in fila le lettere.~Si coprono di inchiostro.~Si preme la carta.~Si smontano le lettere.
+Stampa|usa>lettere mobili|sostituisce la>copia a mano|rende i libri>più economici|più pesanti
+Prima i libri si copiavano a mano e costavano molto. Con le lettere mobili di Gutenberg diventarono più economici./Le lettere di metallo si coprono di inchiostro e poi si smontano./Gutenberg copiava i libri a mano più in fretta degli altri.
+
+l|Le maree/Le tempeste/I pesci di fondo
+Su molte coste il mare sale e scende ogni giorno.~Questo movimento si chiama marea.~La causa principale è la Luna.~La Luna attira la Terra, e anche l'acqua degli oceani.~Dalla parte della Luna l'acqua si alza un po'.~Anche il Sole attira l'acqua, ma il suo effetto è più debole.~Nel Mediterraneo le maree sono piccole, mentre in alcuni oceani superano i dieci metri.
+Qual è la causa principale delle maree?|2
+"Il suo effetto è più debole." L'effetto di chi?|Del Sole/Della Luna/Dell'oceano|5
+Lasci l'asciugamano vicino all'acqua, su una costa dell'oceano. Che cosa rischi?|Che l'acqua salga e lo bagni/Che si asciughi troppo/Niente, il mare sta fermo|0
+Il mare sale e scende soprattutto a causa della Luna./Nel Mediterraneo le maree sono piccole./Il mare sale e scende a causa del vento.
+La Luna attira la Terra.~L'acqua dalla parte della Luna si alza.~Il mare sale sulla costa.~La spiaggia si restringe.
+Marea|è il movimento del>mare|è causata soprattutto dalla>Luna|nel Mediterraneo è>piccola|vento
+La marea è il mare che sale e scende. La causa principale è la Luna, che attira l'acqua./Negli oceani si superano i dieci metri e nel Mediterraneo no./La marea è una tempesta causata dal Sole.
+
+l|Che cos'è un vulcano/Che cos'è un terremoto/Come nasce un fiume
+Sotto la crosta terrestre c'è roccia fusa, caldissima.~Si chiama magma.~A volte il magma sale verso l'alto e trova un'apertura.~Quando esce, si chiama lava.~Insieme alla lava possono uscire gas e cenere.~La lava si raffredda e diventa roccia.~Strato dopo strato si forma una montagna: il vulcano.
+Come si chiama la roccia fusa sotto terra?|1
+Che cosa vuol dire "fusa"?|Diventata liquida per il calore/Rotta in pezzi/Molto antica|0
+Magma e lava sono la stessa roccia. Che cosa cambia?|Il posto in cui si trova/Il colore/Il peso|3
+Un vulcano si forma quando il magma esce e si raffredda./La lava è calda./Un vulcano si forma quando piove cenere.
+Il magma sale.~Esce come lava.~La lava si raffredda.~Si forma la roccia.
+Vulcano|sotto contiene>magma|fa uscire>lava|cresce con strati di>roccia|acqua salata
+Il magma sale ed esce come lava. La lava si raffredda, diventa roccia e strato dopo strato forma il vulcano./Dal vulcano escono anche gas e cenere./Il vulcano è una montagna che si scioglie e diventa magma.
+
+l|La plastica nel mare/La pesca nel mare/Come si costruisce una nave
+Ogni anno molta plastica finisce in mare.~Una parte arriva dai fiumi, una parte dalle spiagge e dalle barche.~La plastica non sparisce.~Il sole e le onde la rompono in pezzi sempre più piccoli.~Questi pezzi si chiamano microplastiche.~I pesci li scambiano per cibo e li mangiano.~Togliere le microplastiche è molto difficile: conviene fermare la plastica prima.
+Che cosa rompe la plastica in pezzi?|3
+"Li scambiano per cibo." Che cosa vuol dire?|Credono che siano cibo/Li danno in cambio di cibo/Li mangiano con il cibo|5
+Perché conviene fermare la plastica prima?|Perché dopo è quasi impossibile raccoglierla/Perché in mare diventa più grande/Perché i fiumi sono puliti|6
+La plastica in mare non sparisce, ma diventa piccola e dannosa./La plastica arriva dalle barche./La plastica in mare sparisce con il sole.
+La plastica arriva in mare.~Sole e onde la rompono.~Si formano le microplastiche.~I pesci le mangiano.
+Plastica in mare|arriva da>fiumi e spiagge|si rompe in>microplastiche|viene mangiata dai>pesci|gabbiani di plastica
+La plastica che finisce in mare si rompe in pezzi piccolissimi. I pesci li mangiano e toglierli è difficile./La plastica arriva dai fiumi, dalle spiagge e dalle barche./I pesci puliscono il mare mangiando la plastica.
+
+l|La bussola/La carta geografica/Il primo aereo
+La bussola ha un ago di metallo magnetizzato.~L'ago gira libero e si ferma sempre nella stessa direzione.~Una punta indica il nord.~Succede perché la Terra si comporta come una grande calamita.~I marinai la usarono per orientarsi anche con le nuvole.~Prima guardavano il Sole e le stelle.~Oggi i telefoni contengono una piccola bussola elettronica.
+Che cosa guardavano i marinai prima della bussola?|5
+Che cosa vuol dire "orientarsi"?|Capire in che direzione si va/Viaggiare verso l'Oriente/Guardare le nuvole|4
+Perché la bussola era utile con le nuvole?|Perché il Sole e le stelle non si vedevano/Perché segnava la pioggia/Perché faceva luce|4
+La bussola indica il nord e aiuta a orientarsi./I telefoni hanno una bussola./La bussola indica dove sono le nuvole.
+I marinai seguono le stelle.~Arrivano le nuvole.~Guardano l'ago.~Scelgono la direzione.
+Bussola|ha un>ago magnetizzato|indica>il nord|funziona perché la Terra è come>una calamita|una stella
+La bussola ha un ago che indica il nord. Funziona perché la Terra è come una grande calamita./L'ago è di metallo e gira libero./La bussola funziona solo quando si vedono le stelle.
+
+l|Le strade dei Romani/Le case dei Romani/Il cibo dei Romani
+I Romani costruirono migliaia di chilometri di strade.~Servivano prima di tutto a spostare in fretta i soldati.~Poi le usarono anche i mercanti e i messaggeri.~Sotto le pietre c'erano vari strati di ghiaia e sabbia.~La strada era un po' più alta al centro, così l'acqua scivolava ai lati.~Alcuni tratti si vedono ancora oggi.~Molte strade moderne seguono lo stesso percorso.
+Perché l'acqua non restava sulla strada?|4
+"Le usarono anche i mercanti." Che cosa usarono?|Le strade/Le pietre/I soldati|2
+Che cosa ci dice il fatto che alcuni tratti esistono ancora?|Che erano costruite molto bene/Che nessuno le usava/Che sono state rifatte ieri|5
+I Romani costruirono strade solide, utili a soldati e mercanti./Sotto le pietre c'era la sabbia./I Romani costruirono strade solo per i mercanti.
+Si scava il terreno.~Si mettono ghiaia e sabbia.~Si posano le pietre.~Passano i soldati.
+Strade romane|servivano ai>soldati|erano fatte di>vari strati|alcune si usano>ancora oggi|solo in estate
+I Romani costruirono molte strade per i soldati, usate poi dai mercanti. Erano così solide che alcune esistono ancora./Al centro la strada era più alta che ai lati./Le strade romane erano di sabbia e sono sparite.
+
+e|La garanzia del telefono/Il telefono nuovo da comprare/Come si pulisce uno schermo
+Gentile cliente, abbiamo controllato il suo telefono.~La batteria è difettosa e la garanzia copre la riparazione.~Lo schermo invece si è rotto per una caduta.~Le cadute non sono coperte.~Se vuole riparare anche lo schermo, il costo è di 90 euro.~Ci risponda entro cinque giorni.~Senza risposta, ripariamo solo la batteria.
+Quanto costa riparare lo schermo?|4
+Che cosa vuol dire "coperte"?|Pagate dalla garanzia/Nascoste/Protette da una custodia|3
+Non rispondi. Quanto paghi?|Niente/90 euro/Cinque euro|6
+La batteria si ripara gratis, lo schermo a pagamento./Lo schermo costa 90 euro./La garanzia paga la riparazione dello schermo.
+Il telefono cade.~Lo porti in negozio.~Il negozio lo controlla.~Decidi se riparare lo schermo.
+Telefono|la garanzia copre>la batteria|la garanzia non copre>lo schermo|si risponde entro>cinque giorni|due anni
+La batteria è coperta dalla garanzia, lo schermo no e costa 90 euro. Bisogna rispondere entro cinque giorni./Il telefono è caduto e la batteria è difettosa./Se non rispondi entro cinque giorni, paghi 90 euro.
+
+c|Un messaggio sospetto/Un pacco in arrivo/Un premio vinto
+Ieri mi è arrivato un messaggio strano.~Diceva: il tuo pacco è bloccato, paga due euro per sbloccarlo.~C'era un link e chiedeva i dati della carta.~Io però non avevo ordinato niente.~Ho cercato il numero su internet: era una truffa.~Con quei dati ti svuotano il conto.~L'ho cancellato e ho avvisato mia nonna, che stava per pagare.
+Quanti soldi chiedeva il messaggio?|1
+"Con quei dati ti svuotano il conto." Quali dati?|Quelli della carta/Quelli del pacco/Quelli della nonna|2
+Quale fatto ha fatto nascere il primo sospetto?|Non aveva ordinato niente/La nonna stava per pagare/Il pacco era pesante|3
+Un messaggio chiedeva pochi soldi per rubare i dati della carta./Il messaggio chiedeva due euro./Un pacco vero era rimasto bloccato.
+Arriva il messaggio.~Chi scrive si insospettisce.~Cerca il numero su internet.~Cancella il messaggio.
+Truffa|arriva con>un messaggio|chiede>i dati della carta|ha lo scopo di>svuotare il conto|consegnare il pacco
+Un messaggio falso chiedeva due euro e i dati della carta. Era una truffa per rubare i soldi dal conto./La nonna ha ricevuto un pacco e lo ha pagato./Il messaggio aveva un link e parlava di un pacco.
+
+a|Un'offerta per il telefono/Un telefono in regalo/Un corso di informatica
+Super offerta: 6 euro al mese per tutto quello che vuoi!~Minuti e messaggi senza limiti, 100 giga per navigare.~Il prezzo vale per i primi sei mesi.~Dal settimo mese il costo è di 12 euro.~L'attivazione si paga una volta sola: 10 euro.~Puoi lasciare l'offerta quando vuoi, senza penali.~Offerta solo per chi cambia operatore.
+Quanto costa l'attivazione?|4
+Che cosa sono le penali?|Soldi da pagare se smetti prima/Penne in regalo/Minuti in più|5
+Quanto paghi al mese dopo un anno?|12 euro/6 euro/10 euro|3
+L'offerta costa poco all'inizio, poi il prezzo raddoppia./Ci sono 100 giga per navigare./L'offerta costa sempre 6 euro al mese.
+Cambi operatore.~Paghi l'attivazione.~Per sei mesi paghi 6 euro.~Poi paghi 12 euro.
+Offerta|all'inizio costa>6 euro al mese|dopo sei mesi costa>12 euro al mese|è riservata a>chi cambia operatore|chi ha più di 60 anni
+L'offerta costa 6 euro al mese per sei mesi, poi 12. Vale solo per chi cambia operatore./L'offerta ha minuti e messaggi senza limiti./L'offerta costa 6 euro per sempre, ma chi la lascia paga una penale.
+
+s|Le regole del museo/La storia del museo/La mostra è finita
+Benvenuti al museo della scienza.~Gli zaini grandi vanno lasciati nel guardaroba, che è gratuito.~Si possono fare foto, ma senza flash.~Nella sala tre è tutto da toccare.~Nelle altre sale invece non si tocca niente.~L'ultimo ingresso è un'ora prima della chiusura.~Oggi si chiude alle sei.
+Dove si lasciano gli zaini?|1
+Che cos'è il guardaroba?|Il posto dove si lasciano le proprie cose/Un armadio in vendita/La guardia del museo|1
+Oggi arrivi alle cinque e mezza. Che cosa succede?|Non entri più/Entri per mezz'ora/Entri gratis|5
+Il cartello spiega che cosa si può fare nel museo./La sala tre si può toccare./Nel museo è vietato fare foto.
+Arrivi al museo.~Lasci lo zaino.~Visiti le sale.~Esci prima delle sei.
+Museo|permette>foto senza flash|si può toccare tutto nella>sala tre|chiude alle>sei|sette e mezza
+Nel museo si lasciano gli zaini all'ingresso e si fanno foto senza flash. Si tocca solo nella sala tre./Il museo è dedicato alla scienza e il guardaroba è gratuito./Nel museo si può toccare tutto, tranne nella sala tre.
+
+l|Come mangiano le piante/Come si annaffia un orto/Le piante velenose
+Le piante non mangiano come noi: si fabbricano il cibo da sole.~Le radici prendono acqua dal terreno.~Le foglie prendono dall'aria un gas, l'anidride carbonica.~Con l'energia della luce, la pianta trasforma acqua e gas in zucchero.~Lo zucchero è il suo cibo.~Durante questo lavoro libera ossigeno.~Tutto questo si chiama fotosintesi.
+Che cosa prendono le radici?|1
+"Durante questo lavoro libera ossigeno." Quale lavoro?|Fabbricare lo zucchero/Scavare il terreno/Respirare di notte|5
+Che cosa succede a una pianta chiusa al buio per settimane?|Non riesce a fabbricare il cibo/Cresce più in fretta/Produce più ossigeno|3
+Con la luce, la pianta fabbrica il proprio cibo./Le radici stanno nel terreno./La pianta mangia la terra.
+Le radici prendono l'acqua.~L'acqua arriva alle foglie.~La luce dà energia.~Si forma lo zucchero.
+Fotosintesi|usa l'energia della>luce|produce come cibo>zucchero|libera>ossigeno|sale
+La pianta usa luce, acqua e anidride carbonica per fabbricare zucchero. Intanto libera ossigeno./Le radici prendono acqua e le foglie prendono un gas./La pianta usa l'ossigeno del terreno per fabbricare la luce.
+
+l|Il viaggio dell'acqua/Il viaggio di una nave/Come si scava un pozzo
+L'acqua della Terra è sempre in viaggio.~Il Sole scalda il mare e una parte dell'acqua diventa vapore.~Il vapore è leggero e sale.~In alto fa freddo: il vapore torna goccia e si formano le nuvole.~Quando le gocce diventano pesanti, cadono come pioggia o neve.~L'acqua scorre nei fiumi oppure entra nel terreno.~Prima o poi torna al mare e il viaggio ricomincia.
+Che cosa scalda il mare?|1
+Che cosa vuol dire "torna goccia"?|Ridiventa liquido/Gira su se stesso/Cade a terra|3
+Perché questo viaggio si può chiamare "ciclo"?|Perché ricomincia sempre/Perché è molto veloce/Perché finisce in mare|6
+L'acqua passa di continuo dal mare al cielo e poi torna indietro./La neve è pesante./L'acqua della Terra finisce un po' alla volta.
+Il Sole scalda il mare.~Il vapore sale.~Si formano le nuvole.~Cade la pioggia.
+Acqua|con il calore diventa>vapore|in alto forma>le nuvole|torna al mare con>i fiumi|il vento caldo
+Il Sole trasforma l'acqua in vapore, che forma le nuvole. Poi piove e l'acqua torna al mare./Le gocce pesanti cadono come pioggia o come neve./L'acqua sale nei fiumi, diventa mare e poi sparisce.
+
+l|Perché la torre di Pisa pende/Come si arriva a Pisa/Le torri più alte d'Italia
+I lavori per la torre di Pisa cominciarono nel 1173.~Dopo pochi piani la torre cominciò a inclinarsi.~Il terreno da una parte era troppo morbido.~I lavori si fermarono per molto tempo.~Quando ripresero, i costruttori fecero i piani nuovi un po' storti, per correggere.~Per questo la torre è leggermente curva.~Alla fine del Novecento gli ingegneri tolsero un po' di terra da sotto e la raddrizzarono in parte.
+Quando cominciarono i lavori?|0
+"La raddrizzarono in parte." Che cosa?|La torre/La terra/La parte morbida|6
+Perché non l'hanno raddrizzata del tutto?|Il testo non lo dice/Perché non c'erano soldi/Perché è caduta|6
+La torre pende perché il terreno sotto è morbido./La torre fu cominciata nel 1173./La torre pende perché fu progettata storta.
+Cominciano i lavori.~La torre si inclina.~I lavori si fermano.~I costruttori provano a correggere.
+Torre di Pisa|pende a causa del>terreno morbido|è un po' curva perché provarono a>correggerla|è stata raddrizzata>in parte|un terremoto
+La torre pende perché il terreno è morbido da una parte. Alla fine del Novecento è stata raddrizzata un po'./La torre è curva e ha molti piani./La torre fu costruita storta apposta, e poi raddrizzata del tutto.
+
+l|Dal cacao al cioccolato/La merenda perfetta/Come si coltiva il caffè
+Il cacao cresce in paesi caldi e umidi.~I semi stanno dentro un frutto grande come un melone piccolo.~Appena raccolti, i semi sono amarissimi.~Si lasciano fermentare per alcuni giorni e poi si asciugano al sole.~Dopo si tostano, cioè si scaldano senza acqua.~Infine si macinano e si aggiunge lo zucchero.~Il cioccolato al latte contiene anche latte in polvere.
+Dove si asciugano i semi?|3
+Che cosa vuol dire "si tostano"?|Si scaldano senza acqua/Si bagnano/Si tagliano|4
+Perché si aggiunge lo zucchero?|Perché il cacao è amaro/Perché il cacao è umido/Perché costa poco|2
+Per fare il cioccolato i semi di cacao passano attraverso molte lavorazioni./Il frutto è grande come un melone piccolo./Il cioccolato si raccoglie già dolce dagli alberi.
+Si raccolgono i semi.~Si asciugano al sole.~Si tostano.~Si macinano.
+Cioccolato|nasce dai>semi di cacao|diventa dolce con>lo zucchero|quello al latte contiene>latte in polvere|farina di castagne
+I semi di cacao si fermentano, si asciugano, si tostano e si macinano. Poi si aggiunge lo zucchero./Il cacao cresce in paesi caldi e i suoi frutti sono grandi./I semi di cacao sono dolci e si mangiano appena raccolti.
+
+l|Come i pipistrelli trovano la strada/Perché i pipistrelli dormono di giorno/Gli uccelli notturni
+Molti pipistrelli cacciano di notte, al buio.~Non sono ciechi, ma per muoversi usano soprattutto i suoni.~Emettono gridi molto acuti, che noi di solito non sentiamo.~Il suono colpisce un oggetto e torna indietro, come un'eco.~Se l'eco torna subito, l'oggetto è vicino.~Così il pipistrello evita gli ostacoli e trova gli insetti.~Un sistema simile si usa anche sulle navi.
+Come sono i gridi dei pipistrelli?|2
+Che cosa sono gli ostacoli?|Le cose che stanno in mezzo alla strada/Gli insetti/I suoni forti|5
+L'eco ci mette molto a tornare. Che cosa capisce il pipistrello?|Che l'oggetto è lontano/Che l'oggetto è un insetto/Che è giorno|4
+I pipistrelli usano l'eco dei loro gridi per muoversi al buio./I pipistrelli mangiano insetti./I pipistrelli sono ciechi e seguono gli odori.
+Il pipistrello grida.~Il suono colpisce un oggetto.~L'eco torna indietro.~Il pipistrello cambia direzione.
+Pipistrello|caccia>di notte|emette>gridi acuti|capisce le distanze con>l'eco|la luce
+I pipistrelli gridano e ascoltano l'eco. Così sanno dove sono gli ostacoli e gli insetti./I pipistrelli cacciano di notte e non sono ciechi./I pipistrelli vedono benissimo al buio e non fanno rumore.
+
+l|La macchina a vapore/Come si cucina al vapore/La prima automobile elettrica
+Fino al Settecento il lavoro si faceva con le braccia, gli animali, l'acqua o il vento.~Poi si diffuse la macchina a vapore.~Il carbone scaldava l'acqua e il vapore spingeva un pistone.~Il pistone muoveva altre macchine.~Una fabbrica poteva stare lontano dai fiumi e lavorare anche senza vento.~Molte persone lasciarono la campagna per lavorare in città.~Le città crebbero in fretta, e spesso si viveva male.
+Che cosa scaldava l'acqua?|2
+Che cosa vuol dire "si diffuse"?|Cominciarono a usarla in tanti/Si ruppe/Si raffreddò|1
+Perché prima molte fabbriche stavano vicino ai fiumi?|Perché usavano la forza dell'acqua/Per pescare/Perché faceva fresco|4
+La macchina a vapore cambiò il lavoro e fece crescere le città./Il pistone era spinto dal vapore./La macchina a vapore riportò la gente in campagna.
+Il carbone scalda l'acqua.~Si forma il vapore.~Il vapore spinge il pistone.~Le macchine si muovono.
+Macchina a vapore|funziona con>acqua e carbone|sostituisce>braccia e animali|fa crescere>le città|i boschi
+La macchina a vapore muoveva le fabbriche senza fiumi né vento. Molti andarono a lavorare in città./Il carbone scaldava l'acqua dentro la macchina./Con la macchina a vapore le città si svuotarono.
+
+l|Prima il lampo, poi il tuono/Come nasce un arcobaleno/Il vento forte
+Durante un temporale vediamo prima il lampo e poi sentiamo il tuono.~In realtà nascono nello stesso momento.~La luce è velocissima e arriva subito.~Il suono è molto più lento: fa circa un chilometro in tre secondi.~Se conti i secondi tra lampo e tuono e dividi per tre, trovi la distanza in chilometri.~Se il numero diminuisce, il temporale si avvicina.~In quel caso bisogna mettersi al riparo, mai sotto un albero.
+Quanta strada fa il suono in tre secondi?|3
+"In quel caso bisogna mettersi al riparo." In quale caso?|Quando il temporale si avvicina/Quando si vede il sole/Quando il tuono è lontano|6
+Conti sei secondi. Quanto è lontano il fulmine?|Circa due chilometri/Circa sei chilometri/Circa tre chilometri|4
+Il tuono arriva dopo il lampo perché il suono è più lento della luce./Non bisogna stare sotto un albero./Il tuono arriva dopo perché nasce dopo.
+Cade il fulmine.~Vediamo il lampo.~Contiamo i secondi.~Sentiamo il tuono.
+Temporale|il lampo arriva>subito|il tuono arriva>dopo|contando si trova>la distanza|la temperatura
+Lampo e tuono nascono insieme, ma il suono è più lento. Contando i secondi si capisce quanto è lontano il temporale./Durante il temporale non si sta sotto gli alberi./Il tuono nasce prima, ma la luce lo supera.
+
+l|Come viaggia un messaggio/Come si scrive una lettera/La storia del telefono
+Quando mandi una foto, il telefono la trasforma in numeri.~Poi la divide in tanti pezzetti, chiamati pacchetti.~Ogni pacchetto porta scritto l'indirizzo di arrivo.~I pacchetti viaggiano su cavi e onde radio, anche per strade diverse.~All'arrivo si rimettono in ordine.~Se ne manca uno, il telefono lo chiede di nuovo.~Tutto succede di solito in pochi secondi.
+Come si chiamano i pezzetti?|1
+"Lo chiede di nuovo." Che cosa chiede?|Il pacchetto che manca/L'indirizzo/La foto intera|5
+Perché ogni pacchetto porta l'indirizzo?|Perché viaggia da solo/Perché pesa molto/Perché è una lettera|3
+Le foto viaggiano divise in pezzi e si ricompongono all'arrivo./I pacchetti usano le onde radio./Le foto viaggiano tutte intere in un cavo.
+La foto diventa numeri.~Si divide in pacchetti.~I pacchetti viaggiano.~Si rimettono in ordine.
+Messaggio|si divide in>pacchetti|viaggia su>cavi e onde radio|all'arrivo viene>ricomposto|un camion
+Il telefono divide la foto in pacchetti con l'indirizzo. All'arrivo i pacchetti tornano in ordine./Tutto succede in pochi secondi, su cavi e onde./La foto viaggia intera e all'arrivo si divide in pacchetti.
+
+l|Vivere nel deserto/Come si forma la sabbia/Le piogge tropicali
+Nel deserto piove pochissimo.~Di giorno può fare molto caldo, di notte la temperatura scende tanto.~Molti animali restano sotto terra di giorno ed escono con il buio.~Il cactus conserva l'acqua nel fusto.~Le sue spine lo proteggono e gli fanno perdere poca acqua.~Il dromedario può restare giorni senza bere.~La gobba però non contiene acqua: contiene grasso.
+Dove conserva l'acqua il cactus?|3
+"Gli fanno perdere poca acqua." A chi?|Al cactus/Al dromedario/Agli animali|4
+Perché molti animali escono di notte?|Per evitare il caldo/Per cercare la luce/Perché di notte piove|2
+Piante e animali del deserto hanno modi speciali per resistere al caldo e alla sete./Il cactus ha le spine./Nel deserto non vive nessuno.
+Sorge il sole.~Fa molto caldo.~Tramonta il sole.~Gli animali escono.
+Deserto|di giorno è>caldo|di notte diventa>freddo|il cactus conserva>acqua|sabbia
+Nel deserto piove poco. Gli animali escono di notte e il cactus conserva l'acqua nel fusto./La gobba del dromedario contiene grasso./Nel deserto gli animali escono di giorno per bere la pioggia.
+
+l|Dal latino all'italiano/Le lingue inventate/Come si impara l'inglese
+L'italiano viene dal latino.~Nell'antica Roma chi scriveva libri usava un latino curato.~La gente comune invece parlava in modo più semplice.~Con il tempo ogni zona cambiò la lingua a modo suo.~Nacquero così l'italiano, il francese, lo spagnolo e altre lingue.~Per questo alcune parole si assomigliano: notte, nuit, noche.~Le lingue cambiano ancora oggi, anche quando nessuno se ne accorge.
+Da quale lingua viene l'italiano?|0
+"Nessuno se ne accorge." Di che cosa?|Che le lingue cambiano/Che il latino è morto/Che le parole sono lunghe|6
+Perché italiani e spagnoli a volte si capiscono?|Perché le loro lingue vengono dal latino/Perché studiano insieme/Perché parlano piano|4
+L'italiano e altre lingue sono nate dal latino parlato dalla gente./In francese notte si dice nuit./L'italiano è nato dallo spagnolo.
+A Roma si parla latino.~Ogni zona cambia la lingua.~Nasce l'italiano.~L'italiano cambia ancora.
+Latino|dalla gente era parlato in modo>semplice|da lui nascono>italiano, francese, spagnolo|cambiò in ogni>zona|inglese e cinese
+Il latino parlato dalla gente cambiò in ogni zona. Così nacquero l'italiano, il francese e lo spagnolo./Chi scriveva libri a Roma usava un latino curato./Il latino nacque dall'italiano parlato dalla gente.
+`;
+/* biglietti letti male: contesto|titolo|righe|riga fraintesa (da 0)|che cosa ha fatto Ernesto|che cosa doveva fare: giusta/sbagliata/sbagliata - tre per gradino */
+const ERNT=[
+`s|Avviso|Il locale resta aperto.~Si entra dal retro.~La porta davanti è bloccata.|1|Ernesto è entrato all'indietro, con il vassoio in mano.|Passare dalla porta sul retro/Camminare all'indietro/Restare fuori
+n|Per il tavolo due|Il signore ha freddo.~Vuole una coperta.~Il menu lo ha già.|1|Ernesto ha portato una pentola con il coperchio.|Portare una coperta calda/Coprire il tavolo/Togliere il menu
+m|Dolci|Il dolce è fatto in casa.~Si serve freddo.~È finito alle due.|0|Ernesto è andato a casa sua a prepararlo.|Servire il dolce fatto in trattoria/Portare il dolce a casa del cliente/Chiudere la cucina`,
+`n|Consegne|Il pesce arriva alle sei.~Il pane arriva alle sette.~Il ghiaccio va subito in freezer.|2|Ernesto ha messo in freezer tutto: pesce, pane e fattorino.|Mettere in freezer solo il ghiaccio/Mettere in freezer il pane/Aspettare le sette
+e|Prenotazione|Siamo in dodici.~Due persone sono celiache.~Arriviamo alle nove.|1|Ernesto ha preparato due sedie speciali, molto celesti.|Preparare due pasti senza glutine/Preparare dodici sedie in più/Aprire alle due
+s|Orari del mercato|Martedì: frutta.~Giovedì: pesce.~Sabato: fiori.|1|Ernesto è andato giovedì a comprare le mele. È tornato con una trota molto rotonda.|Comprare la frutta martedì/Comprare la frutta sabato/Comprare le mele giovedì`,
+`c|Il cuoco|Il coltello è affilato.~Mettilo via.~Il tagliere lascialo lì.|1|Ernesto ha messo via il tagliere. Con sopra il coltello, il pollo e mezza cipolla.|Mettere via il coltello/Mettere via il tagliere/Affilare il coltello
+n|La signora Ada|Il cane è educato.~La borsa è sua.~Lei prende un tè.|2|Ernesto ha servito il tè al cane. Il cane ha ringraziato.|Servire il tè alla signora/Servire il tè alla borsa/Portare fuori il cane
+m|Consiglio dello chef|La zuppa è piccante.~Servirla con il pane.~Assaggiarla a piccoli sorsi.|2|Ernesto ha dato piccoli sorsi al pane.|Assaggiare la zuppa a piccoli sorsi/Bere il pane/Servire la zuppa senza pane`,
+`n|Il tavolo cinque|Hanno finito da un'ora.~Guardano l'orologio.~Il portafoglio è già sul tavolo.|2|Ernesto ha portato un altro menu. E un altro orologio.|Portare il conto/Portare il dolce/Riparare l'orologio
+c|Il cuoco|Oggi ho mal di testa.~La radio è proprio sopra di me.~È molto alta.|2|Ernesto ha preso la scala e ha abbassato la radio di dieci centimetri.|Abbassare il volume/Spostare la testa del cuoco/Comprare una radio
+s|Cartello|Il pavimento è lucido.~Ieri sono caduti in tre.~Le scarpe di cuoio scivolano.|1|Ernesto ha aggiornato il cartello: "quattro".|Camminare piano/Lucidare di più il pavimento/Cambiare il cartello`,
+`e|Dal padrone|Il locale va bene.~I clienti sono contenti, le tovaglie sono belle, i fiori profumano.~Però stiamo finendo i soldi.|2|Ernesto ha comprato altri fiori.|Spendere meno/Comprare tovaglie/Cercare clienti più contenti
+n|La ricetta|Qualunque pasta va bene.~Si può aggiungere del formaggio.~L'importante è non bruciare il sugo.|2|Ernesto ha scelto la pasta per un'ora. Il sugo ha aspettato, poi ha smesso.|Stare attento al sugo/Scegliere bene la pasta/Mettere tanto formaggio
+c|Il fattorino|Fuori piove, c'è traffico, ho incontrato mio zio.~Insomma: arrivo tra due ore.~Mio zio ti saluta.|1|Ernesto ha apparecchiato per lo zio.|Aspettare la consegna tra due ore/Cercare lo zio/Portare un ombrello`,
+`n|Il caffè|Prima metti l'acqua.~Poi il caffè.~Poi chiudi e accendi.|2|Ernesto ha acceso, poi ha chiuso. Il caffè adesso è sul soffitto.|Chiudere e poi accendere/Accendere e poi mettere l'acqua/Mettere il caffè sul soffitto
+n|La torta|Fai raffreddare la torta.~Dopo aggiungi la panna.~Alla fine le fragole.|0|Ernesto ha messo la panna sulla torta bollente. È diventata una zuppa con le fragole.|Aspettare che la torta sia fredda/Mettere prima le fragole/Scaldare la panna
+s|Uscita|Premere il pulsante.~Aspettare il segnale.~Spingere la porta.|1|Ernesto ha spinto subito. Il segnale è arrivato dopo, insieme alla porta.|Aspettare il segnale e poi spingere/Spingere due volte/Bussare`,
+`n|Chi fa che cosa|Il cuoco cucina.~Ernesto serve.~Ada tiene la cassa.|2|Ernesto ha visto Ada. Le ha tolto la cassa dalle mani: sembrava pesante.|Lasciare Ada a prendere i soldi/Portare la cassa in cantina/Cucinare con Ada
+n|Dove va|I bicchieri vanno in alto.~Le pentole vanno in basso.~I piatti vanno in mezzo.|0|Ernesto ha lanciato i bicchieri. In alto ci sono andati.|Metterli sullo scaffale in alto/Metterli con le pentole/Lanciarli più piano
+s|Il locale|La sala è al piano terra.~La cucina è sotto.~Il bagno è sopra.|1|Ernesto ha cercato la cucina sotto il tavolo. Ha trovato un cliente.|Scendere le scale/Guardare sotto il letto/Salire al bagno`,
+`e|In breve|È stata una lunga giornata.~In breve: domani si chiude.~A presto.|1|Ernesto ha riassunto così: "Lunga giornata, a presto". Domani viene al lavoro.|Restare a casa domani/Arrivare presto/Lavorare più a lungo
+c|Il vicino|La musica è bella.~Il gruppo è bravo.~Ma sono le tre di notte.|2|Ernesto ha riferito ai musicisti: "Il vicino dice che siete bravi".|Far smettere la musica/Alzare la musica/Invitare il vicino
+n|Da ricordare|I tavoli sono dodici.~Le sedie sono quaranta.~Il gas va chiuso ogni sera.|2|Ernesto ha contato le sedie fino all'alba. Sono quaranta.|Chiudere il gas/Comprare una sedia/Contare i tavoli`];
+const SEZT=[['Trovare e capire',0,3],['Ragionare sul testo',3,6],['Studiare con la mappa',6,8]];
+const LEZT=[
+{t:'Di che cosa parla',s:'Il titolo giusto vale per tutto il testo.',tr:'Prova il titolo su ogni frase. Se vale solo per una, è troppo stretto.',ps:['Quale parola torna più volte?','Il titolo vale per tutte le frasi?'],
+ c:[['Prima di leggere',['Guarda il titolo, le figure e la forma del testo.','È un avviso? Un\'email? Una pagina di libro?','Così sai già che cosa aspettarti.'],['[Avviso:] piscina chiusa.']],
+    ['La parola che torna',['L\'argomento di solito torna in molte frasi.','A volte cambia nome: il cane, l\'animale, lui.'],['[Gino] sale sul treno. [Il cane] scende.']],
+    ['Né troppo largo, né troppo stretto',['"Animali" è troppo largo.','"La medaglietta di Gino" è troppo stretto.'],['[Il cane che prende il treno]']]]},
+{t:'Trovare l\'informazione',s:'Non serve rileggere tutto.',tr:'Scegli una parola importante della domanda. Poi cerca quella parola, o una simile, nel testo.',ps:['Che cosa sto cercando: un posto, un numero, un nome?','Quale parola della domanda posso cercare?'],
+ c:[['Prima la domanda',['Leggi la domanda prima del testo.','Capisci che cosa cerchi: un orario, un prezzo, un nome.'],['[Quanto] costa? Cerco un numero.']],
+    ['Scorri con gli occhi',['Non leggere tutto da capo.','Passa sulle frasi e fermati quando trovi la parola giusta.'],['Dove si prendono le [scarpe]?']],
+    ['Attento ai sinonimi',['La domanda dice "costo", il testo dice "prezzo".','È la stessa informazione.'],['[Costo], [prezzo], [spesa].']]]},
+{t:'Parole e rimandi',s:'Che cosa vuol dire. E "lui" chi è?',tr:'Per una parola difficile leggi la frase prima e quella dopo. Per "lui" o "questo", torna indietro e mettici il nome.',ps:['Che cosa dice la frase prima?','Se metto il nome al posto di "lui", funziona?'],
+ c:[['La parola sconosciuta',['Non fermarti subito.','Spesso la frase dopo la spiega.'],['Si tostano, [cioè si scaldano].']],
+    ['Lui, lei, questo, lì',['Sono parole che stanno al posto di altre.','Torna indietro e cerca di chi o di che cosa si parla.'],['Il gatto è uscito da [lì].']],
+    ['Prova a sostituire',['Metti il nome al posto della parolina.','Se la frase funziona, hai trovato.'],['[Omar] prenota per otto.']]]},
+{t:'Quello che non è scritto',s:'Il testo lo fa capire.',tr:'Unisci due cose: quello che dice il testo e quello che sai già. Poi cerca la frase che ti dà ragione.',ps:['Quale frase mi aiuta?','Che cosa so già?','Il testo mi dà ragione?'],
+ c:[['Leggere tra le righe',['"Prendi l\'ombrello", dice la mamma.','Non ha detto che piove. Ma l\'hai capito.'],['[Prendi l\'ombrello.]']],
+    ['Serve una prova',['Non basta immaginare.','Trova la frase che ti dà ragione.'],['Le crocchette sono in alto, [perché sa aprire i cassetti].']],
+    ['A volte il testo non lo dice',['Se nessuna frase aiuta, la risposta giusta è: "Non si sa".'],['[Il testo non lo dice.]']]]},
+{t:'L\'idea principale',s:'Se dovessi dirlo in una frase.',tr:'Chiediti: se tolgo questa frase, il testo sta ancora in piedi? Se sì, era un dettaglio.',ps:['Di che cosa parla?','Che cosa dice, soprattutto, di questo argomento?','È vero per tutto il testo?'],
+ c:[['Argomento e idea',['L\'argomento è una parola: il sonno.','L\'idea è una frase: il sonno serve al cervello.'],['[Il sonno] serve al cervello.']],
+    ['Togli i dettagli',['Date, esempi e colori aiutano, ma non sono l\'idea.','Prova a toglierli: il senso resta.'],['Il polline è [giallo].']],
+    ['Attento alle frasi quasi giuste',['Alcune sembrano buone, ma dicono il contrario del testo.','Controlla ogni parola.'],['Il cervello [non] si spegne.']]]},
+{t:'Prima, dopo, perché',s:'I fatti hanno un ordine.',tr:'Cerca le parole "poi", "così", "per questo". Chiediti: che cosa doveva succedere prima?',ps:['Qual è il primo fatto?','Che cosa provoca?','Come va a finire?'],
+ c:[['Le parole del tempo',['Prima, poi, quando, infine.','Ti dicono in che ordine vanno i fatti.'],['[Prima] si asciugano, [poi] si tostano.']],
+    ['Le parole della causa',['Perché, così, per questo, quindi.','Ti dicono che cosa provoca che cosa.'],['L\'impasto ha bolle, [così] si gonfia.']],
+    ['Il testo può mescolare',['A volte racconta prima la fine.','Tu rimetti i fatti in fila.'],['La finestra resta chiusa, perché [l\'anno scorso] è scappato.']]]},
+{t:'Leggere una mappa',s:'Un centro, dei rami, poche parole.',tr:'Leggi ogni ramo come una frase: centro, legame, concetto. Se suona bene e il testo lo conferma, è giusto.',ps:['Qual è il centro?','Che cosa dice la parola sul ramo?','Il ramo, letto intero, è una frase vera?'],
+ c:[['Che cos\'è una mappa',['Al centro c\'è l\'argomento.','Da lì partono i rami, con i concetti importanti.'],['[Lievito]']],
+    ['Il segreto è il legame',['Su ogni ramo c\'è una parola che lega.','Senza quella parola la mappa è solo una lista.'],['Lievito [produce] gas']],
+    ['Leggila ad alta voce',['Ogni ramo, letto intero, deve essere una frase.','Se non fila, cambia il legame.'],['Il lievito [mangia] gli zuccheri.']]]},
+{t:'Il riassunto',s:'Poche frasi, tutte importanti.',tr:'Un buon riassunto dice l\'idea principale e due o tre fatti. Niente dettagli, niente invenzioni.',ps:['C\'è l\'idea principale?','C\'è qualcosa di falso?','È solo un dettaglio?'],
+ c:[['Dalla mappa alle frasi',['Ogni ramo della mappa diventa una frase.','Mettile in fila e hai già un riassunto.'],['Il lievito [produce] gas.']],
+    ['Con parole tue',['Non copiare il testo.','Chiudilo, guarda la mappa e scrivi.'],['[Chiudi il testo.]']],
+    ['L\'ultimo controllo',['Riapri il testo.','Controlla solo una cosa: è tutto vero?'],['[È tutto vero?]']]]}
+];
+const STORIAT={t:'Il forno nuovo',d:'Arriva un forno, con le istruzioni. Ernesto le legge a modo suo. Tu leggi meglio.',nodi:[
+ {sc:'cucina',t:['Il forno vecchio non scalda più. Fa solo fumo e rumore.','Ne arriva uno nuovo, con molti fogli.','Stasera ci sono clienti. Bisogna capire tutto in fretta.']},
+ {sc:'sala',t:['Primo foglio: la consegna.'],q:{tx:['e','Consegna del forno',['Il forno arriva martedì, tra le otto e le dieci.','Pesa novanta chili.','Il corriere lo lascia al portone: non sale le scale.','Servono due persone.']],d:'Che cosa prepara Ernesto?',g:'Due persone al portone, martedì alle otto.',s:'Un vassoio grande, in cucina.',e:2},
+  ok:['duefo',['Ernesto e il cuoco portano su il forno, un gradino alla volta.','Al terzo piano si accorgono che la cucina è al piano terra.']],
+  ko:['fornov',['Il corriere lascia il forno al portone e se ne va.','Ernesto lo porta in cucina come porta tutto. Il vassoio non sarà mai più piatto.'],'Dove lo diceva? Tocca la frase giusta.','Il cuoco scende ad aiutare. Raccoglie il vassoio e quello che resta di Ernesto.','vassoio']},
+ {sc:'cucina',t:['Secondo foglio: la prima accensione.'],q:{tx:['f','Prima accensione',['Aprire lo sportello.','Dentro ci sono i guanti e il manuale.','Toglierli prima di accendere.','Lasciare il forno acceso, vuoto, per mezz\'ora.']],d:'Che cosa fa Ernesto prima di accendere?',g:'Tira fuori guanti e manuale.',s:'Accende subito, così si scalda.',e:2},
+  ok:['cucina',['Il manuale è salvo. Ha duecento pagine.','Ernesto lo legge in piedi. Il forno lo aspetta, vuoto e caldo.']],
+  ko:['manuale',['Dopo mezz\'ora il manuale è pronto. Croccante fuori, morbido a pagina dodici.','I guanti sono diventati uno solo.'],'Quale frase avvisava?','Restano leggibili le pagine dal quaranta in poi. Per fortuna servono quelle.','manuale']},
+ {sc:'cucina',t:['Terzo foglio: i tasti. Bisogna accendere il forno, senza aria.'],q:{tx:['f','I tasti',['Il tasto verde accende la luce.','Il tasto rosso accende il forno.','Se si tiene premuto il rosso per tre secondi, parte anche la ventola.','La ventola è molto forte.']],d:'Come si accende il forno senza ventola?',g:'Un colpo breve sul tasto rosso.',s:'Si tiene premuto il rosso, per sicurezza.',e:2},
+  ok:['cucina',['Il forno si accende in silenzio.','Ernesto resta con il dito sul tasto per un po\'. Non si fida.']],
+  ko:['vento',['Parte la ventola. Volano i tovaglioli, le ricette e un cappello da cuoco.','Ernesto resta fermo al suo posto. I suoi capelli no.'],'Quale frase spiegava la ventola?','La ventola si ferma. Le ricette sono tutte in cortile, in ordine di peso.','vento']},
+ {sc:'impasto',t:['Quarto foglio: la ricetta del pane.'],q:{tx:['n','Il pane',['Mescolare farina, acqua, sale e lievito.','L\'impasto deve riposare.','Coprirlo con un panno e lasciarlo al caldo per un\'ora.','Non disturbarlo.']],d:'Chi deve riposare?',g:'L\'impasto, sotto un panno.',s:'Ernesto, sotto un panno.',e:1},
+  ok:['impasto',['L\'impasto riposa. Ernesto gli fa la guardia in punta di piedi.','Un cliente tossisce. Ernesto lo accompagna fuori.']],
+  ko:['riposo',['Ernesto riposa un\'ora, al caldo, coperto con un panno.','Quando si sveglia è lievitato un po\' anche lui.'],'Di chi parlava la ricetta? Tocca la frase.','Adesso riposa l\'impasto. Ernesto ha già dato.','riposo']},
+ {sc:'panone',t:['Il pane è cresciuto. È cresciuto molto.','Non passa dalla porta. Bisogna decidere in fretta.'],b:[['Tagliarlo in cucina','_',f=>'panone',f=>['Il cuoco lo taglia con la sega da legno.',f.vento?'La ventola riparte da sola. In sala nevica pane grattugiato.':'La prima fetta copre due tavoli. Il burro arriva con la carriola.']],
+   ['Spingerlo fuori dalla finestra','_',f=>'cortile',f=>['Il pane esce dalla finestra. La finestra esce con lui.',f.vassoio?'Ernesto lo aspetta sotto, con il vassoio piegato. Adesso è piegato anche lui.':'Rimbalza due volte e si ferma davanti al tavolo giusto.']]]},
+ {sc:'sala',t:['Ultimo foglio: un messaggio della signora Ada.'],q:{tx:['c','Ada',['Stasera siamo in dieci.','Due di noi hanno già mangiato.','Uno è il mio cane, e ha la sua ciotola.','A tutti gli altri prepari il pane.']],d:'Quante porzioni di pane servono?',g:'Sette.',s:'Dieci.',e:3},
+  ok:['fine',['Sette piatti, sette fette. Il conto torna.','Ernesto li porta tutti insieme. Ne arrivano sei e mezzo.']],
+  ko:['canetav',['Dieci posti, dieci fette. A capotavola siede il cane, con il tovagliolo.','Mangia composto. È il più educato della serata.'],'Rileggi. Quale frase dice chi mangia il pane?','Dieci meno due, meno il cane: sette. Il cane però resta a capotavola.','cane']},
+ {fine:1,sc:'fine',r:f=>['Il forno funziona. Ernesto ha capito quasi tutto.',f.vassoio?'Il vassoio piegato adesso si usa per le zuppe. È molto più comodo.':'Il forno è in cucina. La schiena del cuoco è rimasta sulle scale.',f.manuale?'Il manuale arrosto è in menu, con patate.':'Il manuale è salvo. Nessuno lo aprirà mai più.',f.vento?'Una ricetta è stata ritrovata a tre isolati. Una signora la sta già cucinando.':'La ventola aspetta. Sa essere paziente.',f.riposo?'Ernesto dice che riposare un\'ora gli ha fatto bene. Lo dice senza parlare.':'L\'impasto non è mai stato disturbato. Nemmeno per dirgli che era pronto.',f.cane?'Il cane ha prenotato per sabato.':'Il cane ha mangiato nella sua ciotola, con un certo distacco.']}
+]};
 /* ======================= DISEGNI ======================= */
 const DEFS=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <linearGradient id="gPelle" x1="0" x2="1"><stop offset="0" stop-color="#e9b893"/><stop offset=".6" stop-color="#d99f78"/><stop offset="1" stop-color="#b97c58"/></linearGradient>
@@ -1068,6 +1491,9 @@ const attacca=(cosa)=>`<path d="M330 84 H596" stroke="#4e3825" stroke-width="10"
 const sedia=(x,y,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M-18 -92 V0 M18 -46 V0 M-6 -44 V-4 M26 -40 V-4" stroke="#7d5430" stroke-width="6" stroke-linecap="round"/><path d="M-18 -88 H0 M-18 -72 H0 M0 -92 V-46" stroke="#a87443" stroke-width="6" stroke-linecap="round"/><path d="M-22 -48 L20 -52 L32 -44 L-10 -38Z" fill="#b98652"/></g>`;
 const manich=(x,y,v=1)=>`${om(x,y,34)}<g transform="translate(${x} ${y}) scale(${v} 1)">${sedia(-6,0,1.05)}<g fill="url(#gLeg)" stroke="#6b4526" stroke-width="1.5"><rect x="-17" y="-122" width="34" height="70" rx="13"/><ellipse cx="0" cy="-148" rx="17" ry="22"/><rect x="-4" y="-130" width="8" height="12"/><rect x="-6" y="-60" width="46" height="14" rx="7"/><rect x="28" y="-56" width="13" height="54" rx="6"/><path d="M4 -112 q26 14 34 34 l-9 5 q-12 -18 -30 -26Z"/></g><path d="M-14 -119 L16 -119 L2 -92Z" fill="#fff" stroke="#ccc"/><path d="M-14 -152 q14 -5 30 0 M-12 -140 q12 4 26 0" stroke="#6b4526" stroke-width="1" fill="none"/></g>`;
 const cane=(x,y)=>`${om(x,y+2,56)}<g transform="translate(${x} ${y})"><path d="M-36 -40 V0 M-24 -36 V0 M24 -36 V0 M36 -40 V0" stroke="#8a5a34" stroke-width="10" stroke-linecap="round"/><path d="M-46 -62 C-62 -72 -64 -88 -56 -94" stroke="#a8703f" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M-48 -48 C-48 -72 -20 -70 10 -70 C38 -72 48 -58 44 -42 C38 -26 -40 -24 -48 -48Z" fill="#a8703f"/><path d="M26 -62 C24 -92 40 -104 56 -100 C72 -98 72 -86 88 -82 C94 -74 84 -68 70 -68 C62 -52 40 -48 26 -62Z" fill="#b57c48"/><path d="M42 -100 C28 -100 24 -84 30 -70 C40 -72 46 -84 42 -100Z" fill="#6e4424"/><circle cx="60" cy="-88" r="3.2" fill="#191512"/><ellipse cx="88" cy="-81" rx="5" ry="4" fill="#191512"/><path d="M70 -70 q8 14 2 24 q-8 10 2 20 q10 8 2 20" stroke="#8f2f22" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="15 7"/><path d="M30 -58 q14 10 26 2" stroke="#b5322a" stroke-width="6" fill="none"/></g>`;
+const forno=(x,y,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})"><rect x="-62" y="-118" width="124" height="118" rx="5" fill="url(#gAcc)" stroke="#5c676e" stroke-width="1.5"/><rect x="-48" y="-76" width="96" height="60" rx="4" fill="#241a14"/><rect x="-42" y="-70" width="84" height="48" fill="#e08a2c" opacity=".45"/><path d="M-48 -86 H48" stroke="#4d575e" stroke-width="5" stroke-linecap="round"/><circle cx="-34" cy="-102" r="6" fill="#2f8f5b"/><circle cx="-12" cy="-102" r="6" fill="#c0392b"/><rect x="12" y="-109" width="34" height="13" rx="2" fill="#15211c"/></g>`;
+const pagnotta=(x,y,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M-60 0 C-74 -34 -40 -58 0 -58 C40 -58 74 -34 60 0 Q0 9 -60 0Z" fill="url(#gArr)"/><path d="M-34 -42 q10 8 6 22 M-8 -50 q12 10 8 26 M20 -48 q12 10 8 24" stroke="#f3cf95" stroke-width="5" fill="none" stroke-linecap="round"/></g>`;
+const foglio=(x,y,r)=>`<g transform="translate(${x} ${y}) rotate(${r})"><rect x="-13" y="-17" width="26" height="34" fill="#fffdf3" stroke="#aaa"/><path d="M-8 -9h16M-8 -2h16M-8 5h10" stroke="#789" stroke-width="1.5"/></g>`;
 const SCENE={
  sala:()=>SF.sala+O.tavolo(330,238,210)+ern(210,338,{b:'scrive',su:'<rect x="-16" y="-14" width="22" height="28" fill="#fffdf3" stroke="#999"/><path d="M-11 -7h12M-11 -1h12" stroke="#567" stroke-width="1.500"/>'}),
  palle:()=>SF.cortile+ern(230,334,{cl:'traballa',su:[[-28,-14,'gRos'],[2,-14,'gBlu'],[32,-14,'gGia'],[-12,-40,'gGia'],[18,-40,'gRos'],[3,-66,'gBlu']].map(([a,b,c])=>O.palla(68+a,-222+b,15,c).replace(/<ellipse.*?\/>/,'')).join('')})+O.palla(420,322,17,'gRos')+O.palla(486,300,14,'gBlu')+O.palla(380,290,12,'gGia'),
@@ -1096,10 +1522,19 @@ const SCENE={
  cartello:()=>SF.sala+'<ellipse cx="430" cy="322" rx="130" ry="16" fill="#bfe0ea" opacity=".45"/><path d="M400 330 L426 232 H462 L488 330Z" fill="#f4c51f" stroke="#161616" stroke-width="4"/><path d="M444 254 l18 32 h-36Z" fill="none" stroke="#161616" stroke-width="4"/><path d="M444 266v9M444 280v1" stroke="#161616" stroke-width="4"/>'+ern(230,338,{su:'<path d="M54 -224 h26 l-4 -18 h-18Z" fill="#fff" stroke="#aaa"/><path d="M80 -238 q10 2 2 10" stroke="#aaa" stroke-width="3" fill="none"/>'}),
  scivola:()=>SF.sala+'<ellipse cx="330" cy="330" rx="260" ry="20" fill="#bfe0ea" opacity=".5"/>'+sedia(545,330,1)+ern(330,330,{r:-68,om:0,b:'alto',su:'<ellipse cx="0" cy="-10" rx="44" ry="6" fill="url(#gAcc)"/>'})+'<path d="M392 226h60M410 262h70M400 296h50" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/>',
  ispettrice:()=>SF.sala+ern(210,338,{b:'scrive',sg:2})+ern(430,338,{tipo:'isp',b:'scrive',sg:-2,su:'<rect x="-20" y="-20" width="30" height="38" rx="2" fill="#8a5a33"/><rect x="-17" y="-16" width="24" height="31" fill="#fffdf3"/><path d="M-13 -9h15M-13 -3h15M-13 3h9" stroke="#567" stroke-width="1.5"/>'}),
- fineisp:()=>SF.sala+O.tavolo(400,250,190)+O.piatto(495,243,.7)+'<ellipse cx="495" cy="240" rx="30" ry="5" fill="#c9642b"/><path d="M484 226 q5 -7 0 -14 M496 224 q5 -7 0 -14 M508 226 q5 -7 0 -14" stroke="#fff" stroke-width="2.5" fill="none" class="fumo"/>'+ern(150,338,{b:'giu'})+ern(300,338,{tipo:'isp',b:'giu'})
+ fineisp:()=>SF.sala+O.tavolo(400,250,190)+O.piatto(495,243,.7)+'<ellipse cx="495" cy="240" rx="30" ry="5" fill="#c9642b"/><path d="M484 226 q5 -7 0 -14 M496 224 q5 -7 0 -14 M508 226 q5 -7 0 -14" stroke="#fff" stroke-width="2.5" fill="none" class="fumo"/>'+ern(150,338,{b:'giu'})+ern(300,338,{tipo:'isp',b:'giu'}),
+ duefo:()=>SF.sala+om(330,338,80)+forno(330,336,1.25)+ern(170,338,{b:'avanti',sg:1.5})+ern(490,338,{tipo:'cuoco',b:'avanti',g:-1}),
+ fornov:()=>SF.sala.replace(O.lamp(320),'')+ern(270,338,{cl:'traballa',su:`<g transform="translate(68 -224) scale(.66)">${forno(0,0,1)}</g>`})+O.tavolo(440,250,150),
+ manuale:()=>SF.cucina+O.tavolo(390,250,210)+O.piatto(495,238,1.1)+'<g transform="translate(495 232) rotate(-4)"><path d="M-46 -8 Q-22 -20 0 -8 Q22 -20 46 -8 V-34 Q22 -46 0 -34 Q-22 -46 -46 -34Z" fill="#7a4a22"/><path d="M-46 -34 Q-22 -46 0 -34 V-8 Q-22 -20 -46 -8Z" fill="#a8703a"/><path d="M-38 -32 q16 -6 30 0 M-38 -24 q16 -6 30 0 M8 -32 q16 -6 30 0 M8 -24 q16 -6 30 0" stroke="#3a2210" stroke-width="2" fill="none"/></g><path d="M474 184 q6 -9 0 -18 M496 180 q6 -9 0 -18 M518 184 q6 -9 0 -18" stroke="#fff" stroke-width="3" fill="none" class="fumo"/>'+ern(290,340,{b:'giu',sg:2}),
+ vento:()=>SF.cucina+ern(400,340,{b:'giu',sg:-2})+'<path d="M384 70 q30 -34 74 -26 M392 78 q34 -26 80 -14 M398 88 q30 -18 70 -4" stroke="#17191b" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M215 170 q90 -26 180 0 t190 -8 M215 205 q80 24 170 0 t210 6 M215 236 q90 -20 170 2 t180 -6" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".75"/>'+foglio(470,120,24)+foglio(560,170,-32)+foglio(300,90,12)+foglio(520,240,50)+O.capp(590,110,'#fbfbf9',1),
+ impasto:()=>SF.cucina+O.tavolo(380,250,220)+'<g transform="translate(490 240)"><path d="M-62 -34 H62 Q56 0 26 2 H-26 Q-56 0 -62 -34Z" fill="#c9d3d6"/><path d="M-68 -32 C-60 -76 60 -76 68 -32 q-10 12 -20 2 q-12 12 -24 1 q-12 11 -24 0 q-12 11 -24 0 q-12 10 -24 -1 q-10 9 -20 -2Z" fill="url(#pQua)"/></g>'+ern(290,340,{b:'giu',sg:2}),
+ riposo:()=>SF.cucina+O.tavolo(180,262,300)+ern(214,226,{r:90,om:0,b:'giu'})+'<path d="M206 258 C204 186 290 176 384 182 C402 200 402 240 396 260 q-14 12 -28 0 q-14 12 -30 0 q-16 12 -32 0 q-14 12 -30 0 q-16 12 -32 0 q-16 10 -32 -2Z" fill="url(#pQua)" stroke="#0002"/><text x="520" y="170" font-size="26" font-weight="700" fill="#33413b">z</text><text x="542" y="146" font-size="34" font-weight="700" fill="#33413b">z</text>',
+ panone:()=>SF.cucina+om(420,338,170)+pagnotta(420,334,3)+ern(180,340,{b:'giu',sg:2}),
+ canetav:()=>SF.sala+cane(470,262).replace(/<path d="M70 -70 q8 14[^>]*>/,'')+'<path d="M494 208 l34 4 l-20 34Z" fill="#fff" stroke="#ccc"/>'+O.tavolo(330,262,250)+O.piatto(520,252,.6)+pagnotta(520,248,.35)+O.piatto(410,252,.6)+pagnotta(410,248,.35)+ern(200,340,{b:'giu',sg:2})
 };
 const ALT={sala:'Ernesto, cameriere serissimo, scrive su un blocco.',palle:'Ernesto porta una pila di palle sul vassoio.',pale:'Ernesto è dentro una buca, il vassoio è in salvo. Intorno, quattro pale.',ingresso:'Ernesto mostra un cartello accanto agli appendini.',cappelli:'Cappelli appesi in fila.',capelli:'Una parrucca appesa con il numero 14.',cucina:'La cucina della trattoria.',pollo:'Ernesto porta il pollo arrosto.',polo:'Una maglietta polo arrosto, su un piatto.',cortile:'Il cortile con il tavolo e una scala.',festone:'Il festone è appeso. Ernesto è sulla scala.',cola:'Il festone è caduto addosso a Ernesto. Volano tre vespe.',torta:'Ernesto porta una torta molto alta.',tcucina:'Ernesto entra in cucina con la torta.',tbuca:'Ernesto è in una buca. La torta sul vassoio è intera.',tpalla:'Ernesto scivola su una palla, con la torta sul vassoio.',fine:'La festa: torta, festone e Ernesto sull\'attenti.',pausa:'La festa si è fermata un momento.',home:'Ernesto in sala, con una pila di piatti sul vassoio.'};
 Object.assign(ALT,{sedie:'Ernesto porta due sedie sul vassoio.',legno:'Due clienti di legno seduti a tavola. Ernesto porge il menu.',cane:'Il cane ha le salsicce in bocca. Ernesto indica.',cuoco:'Il cuoco corre in cortile. Dietro, il cane con le salsicce.',cartello:'Un cartello giallo sul pavimento bagnato.',scivola:'Ernesto scivola sul pavimento bagnato, con il vassoio in mano.',ispettrice:'L\'ispettrice prende appunti davanti a Ernesto.',fineisp:'Ernesto e l\'ispettrice sull\'attenti accanto a una zuppa che fuma.'});
+Object.assign(ALT,{duefo:'Ernesto e il cuoco accanto al forno nuovo.',fornov:'Ernesto porta il forno sul vassoio.',manuale:'Il manuale arrosto, servito su un piatto.',vento:'Il vento del forno fa volare fogli e capelli.',impasto:'L\'impasto riposa in una ciotola, sotto un panno.',riposo:'Ernesto dorme sul tavolo, sotto un panno.',panone:'Una pagnotta grande quasi come Ernesto.',canetav:'Il cane siede a tavola, con il tovagliolo.'});
 const scena=n=>`<svg class="scena" viewBox="0 0 640 360" role="img" aria-label="${ALT[n]}">${SCENE[n]()}</svg>`;
 /* ======================= ARCHIVIO: LETTURA ======================= */
 const $=id=>document.getElementById(id), esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1118,10 +1553,19 @@ ARCHF.forEach((b,g)=>b.split('\n').forEach((l,k)=>{ const p=l.split('|'), o={i:g
   else if(o.t==='o'){ o.P=p[2].split('~'); o.dx=p[3]; o.s=o.P.join(' '); }
   else { o.s=p[2].replace(/\^/g,''); o.sg=o.t==='p'?'.':','; const T=p[2].split(' '), n=T.length-1; o.T=[]; o.J=[]; T.forEach((w,j)=>{ const nome=w[0]==='^'; w=w.replace('^',''); if(o.t==='p'&&j&&o.J.includes(j-1)&&!nome) w=w.charAt(0).toLowerCase()+w.slice(1); if(j<n&&w.endsWith(o.sg)){ o.J.push(j); w=w.slice(0,-1); } o.T.push(w); }); }
   FR.push(o); }));
-/* i due argomenti: stesso motore, dati e salvataggi separati */
+/* i testi: ogni testo da' otto esercizi, uno per gradino. Numero nei salvataggi: gradino*32 + numero del testo */
+const NT=32, TX=TESTI.trim().split(/\n\n+/).map((b,k)=>{ const L=b.split('\n'), [c,t]=L[0].split('|'), op=t.split('/'); return {k,c,t:op[0],F:L[1].split('~'),L,op}; }), TI=[];
+for(let g=0;g<8;g++) TX.forEach(T=>{ const L=T.L, o={i:g*NT+T.k,g,T}, q=(l,ev)=>{ const p=l.split('|'); o.t='q'; o.d=p[0]; o.op=p[1].split('/'); if(ev) o.e=+p[2]; };
+  if(g===0){ o.t='q'; o.d='Quale titolo va bene per questo testo?'; o.op=T.op; } if(g===1){ const p=L[2].split('|'); o.t='r'; o.d=p[0]; o.e=+p[1]; } if(g===2) q(L[3],1); if(g===3) q(L[4],1);
+  if(g===4){ o.t='q'; o.d='Qual è l\'idea principale?'; o.op=L[5].split('/'); } if(g===5){ o.t='o'; o.d='In che ordine vanno questi fatti?'; o.P=L[6].split('~'); }
+  if(g===6){ const p=L[7].split('|'); o.t='m'; o.d='Completa la mappa.'; o.C=p[0]; o.R=p.slice(1,4).map(z=>z.split('>')); o.dx=p[4]; } if(g===7){ o.t='q'; o.d='Quale riassunto è fatto bene?'; o.op=L[8].split('/'); }
+  o.s=T.t+': '+LEZT[g].t.toLowerCase(); TI.push(o); });
+/* gli argomenti: stesso motore, dati e salvataggi separati */
 const ARG={
  d:{n:'Doppie',cod:'DOP',L:LEZ,SEZ,P:W,per:50,m:'m',g:'g',att:'att',comp:'comp',st:'st',stf:'stf',sto:STORIA,err:['manca','troppa','altro'],errN:['doppie dimenticate','doppie di troppo','altre lettere'],cosa:'parole'},
- f:{n:'Frasi',cod:'FRA',L:LEZF,SEZ:SEZF,P:FR,per:NF,m:'fm',g:'fg',att:'fatt',comp:'fcomp',st:'fst',stf:'fstf',sto:STORIAF,err:['ordine','segni','senso'],errN:['ordine dei pezzi','punti e virgole','legami e senso'],cosa:'frasi'}};
+ f:{n:'Frasi',cod:'FRA',L:LEZF,SEZ:SEZF,P:FR,per:NF,m:'fm',g:'fg',att:'fatt',comp:'fcomp',st:'fst',stf:'fstf',sto:STORIAF,err:['ordine','segni','senso'],errN:['ordine dei pezzi','punti e virgole','legami e senso'],cosa:'frasi'},
+ t:{n:'Testi',cod:'TES',L:LEZT,SEZ:SEZT,P:TI,per:NT,m:'tm',g:'tg',att:'tatt',comp:'tcomp',st:'tst',stf:'tstf',sto:STORIAT,err:['cerca','capisce','mappa'],errN:['informazioni da trovare','significato e idee','ordine e mappe'],cosa:'domande',q:4,sg:[4,10]}};
+const TIPO={w:'d',f:'f',t:'t'}, daCod=c=>Object.keys(ARG).find(t=>c.startsWith(ARG[t].cod));
 const dato=(k,t='d')=>A[ARG[t][k]];
 /* sillabe italiane: la doppia si spezza, s + consonante va avanti */
 function sillabe(w){ if(/(ria|polizia)$/.test(w)) return [...sillabe(w.slice(0,-1)),'a']; const V='aeiouàèéìíòóùú', forti='aeoàèéòóìù', v=c=>V.includes(c), out=[]; let cur='', i=0; const n=w.length;
@@ -1138,22 +1582,24 @@ const nodoppie=t=>t.replace(/([bcdfghlmnpqrstvz])\1+/g,'$1');
 const norm=t=>String(t||'').trim().toLowerCase().replace(/[’`]/g,"'").replace(/\s+/g,' ').replace(/[.,;!?]+$/,'');
 function diagnosi(t,w){ t=norm(t); w=norm(w); if(t===w) return 'ok'; if(nodoppie(t)===nodoppie(w)) return t.length<w.length?'manca':t.length>w.length?'troppa':'altro'; return 'altro'; }
 /* ======================= DATI SALVATI ======================= */
-const SAVE='parole-in-pratica-v1', VER=2, IV=[1,3,7,16,35], SET0={ff:0,fs:1,sp:0,sf:'chiaro',vel:1,voce:'',tt:'m'};
+const SAVE='parole-in-pratica-v1', VER=3, IV=[1,3,7,16,35], SET0={ff:0,fs:1,sp:0,sf:'chiaro',vel:1,voce:'',tt:'m'};
 const oggi=()=>{ const d=new Date(); return Math.floor((d.getTime()-d.getTimezoneOffset()*60000)/864e5); };
 const data=n=>new Date(n*864e5).toLocaleDateString('it-IT',{day:'numeric',month:'long',timeZone:'UTC'});
-const nuovoAl=()=>({m:{},g:{},x:{},di:[],tu:0,gg:{},att:0,comp:null,st:null,stf:0,fm:{},fg:{},fatt:0,fcomp:null,fst:null,fstf:0,lez:null,tn:null,set:{...SET0}});
+const nuovoAl=()=>({m:{},g:{},x:{},di:[],tu:0,gg:{},att:0,comp:null,st:null,stf:0,fm:{},fg:{},fatt:0,fcomp:null,fst:null,fstf:0,tm:{},tg:{},tatt:0,tcomp:null,tst:null,tstf:0,mp:[],lez:null,tn:null,set:{...SET0}});
 const nI=(v,a,b,d=0)=>Number.isFinite(+v)?Math.max(a,Math.min(b,Math.round(+v))):d, st=(v,n)=>String(v??'').slice(0,n), ob=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{};
-function pulisciComp(q){ if(!q) return null; const c=ob(q), G=(Array.isArray(c.g)?c.g:[]).map(z=>nI(z,0,7)); return G.length?{g:[...new Set(G)],d:nI(c.d,1,3,1),id:st(c.id,4).replace(/\W/g,''),r:Object.fromEntries(G.map(z=>[z,[nI((ob(c.r)[z]||[])[0],0,999),nI((ob(c.r)[z]||[])[1],0,999)]])),e:[0,1,2].map(i=>nI((c.e||[])[i],0,999)),tu:nI(c.tu,0,999)}:null; }
+const pulisciMappa=m=>{ m=ob(m); return {k:nI(m.k,-1,NT-1,-1),c:st(m.c,60),r:(Array.isArray(m.r)?m.r:[]).slice(0,6).map(z=>[st((z||[])[0],40),st((z||[])[1],60)]),rs:st(m.rs,900),id:st(m.id,12),d:nI(m.d,0,1e6)}; };
+function pulisciComp(q){ if(!q) return null; const c=ob(q), G=(Array.isArray(c.g)?c.g:[]).map(z=>nI(z,0,7)); return G.length?{g:[...new Set(G)],d:nI(c.d,1,3,1),id:st(c.id,4).replace(/\W/g,''),r:Object.fromEntries(G.map(z=>[z,[nI((ob(c.r)[z]||[])[0],0,999),nI((ob(c.r)[z]||[])[1],0,999)]])),e:[0,1,2].map(i=>nI((c.e||[])[i],0,999)),tu:nI(c.tu,0,999),q:nI(c.q,1,20,10)}:null; }
 /* ogni dato letto da fuori (salvataggio o codice) passa di qui: valori strani non entrano */
 function pulisciAl(o){ o=ob(o); const a=nuovoAl(), BIG=1e6; for(const t in ARG){ const R=ARG[t]; for(const [k,v] of Object.entries(ob(o[R.m]))) if(R.P[k]&&Array.isArray(v)) a[R.m][+k]=[nI(v[0],0,5),nI(v[1],0,BIG),nI(v[2],0,BIG)];
    for(const [k,v] of Object.entries(ob(o[R.g]))) if(R.L[k]) a[R.g][+k]={t:nI(ob(v).t,0,BIG),o:nI(ob(v).o,0,BIG),d:(Array.isArray(ob(v).d)?v.d:[]).slice(0,9).map(z=>nI(z,0,BIG)),e:[0,1,2].map(i=>nI((ob(v).e||[])[i],0,BIG)),u:ob(v).u===undefined?undefined:nI(v.u,0,10)};
    a[R.att]=nI(o[R.att],0,7); a[R.stf]=nI(o[R.stf],0,999); a[R.comp]=pulisciComp(o[R.comp]); }
-  for(const [k,v] of Object.entries(ob(o.x))) if(/^[coehs]\d{1,2}$/.test(k)) a.x[k]=nI(v,0,BIG);
+  for(const [k,v] of Object.entries(ob(o.x))) if(/^[coehsuk]\d{1,2}$/.test(k)) a.x[k]=nI(v,0,BIG);
   a.di=(Array.isArray(o.di)?o.di:[]).slice(-200).map(d=>{ d=ob(d); return {d:nI(d.d,0,BIG),k:st(d.k,8),t:st(d.t,600),n:st(d.n,500)}; });
   a.tu=nI(o.tu,0,BIG); for(const [k,v] of Object.entries(ob(o.gg)).slice(-400)) a.gg[nI(k,0,BIG)]=nI(v,0,999);
-  const s=ob(o.set); a.set={ff:nI(s.ff,0,4),fs:nI(s.fs,0,4,1),sp:nI(s.sp,0,3),sf:['chiaro','crema','grigio','azzurro','scuro'].includes(s.sf)?s.sf:'chiaro',vel:nI(s.vel,0,2,1),voce:st(s.voce,120),tt:['m','d','f'].includes(s.tt)?s.tt:'m'}; return a; }
+  a.mp=(Array.isArray(o.mp)?o.mp:[]).slice(-12).map(pulisciMappa);
+  const s=ob(o.set); a.set={ff:nI(s.ff,0,4),fs:nI(s.fs,0,4,1),sp:nI(s.sp,0,3),sf:['chiaro','crema','grigio','azzurro','scuro'].includes(s.sf)?s.sf:'chiaro',vel:nI(s.vel,0,2,1),voce:st(s.voce,120),tt:['m','d','f','t'].includes(s.tt)?s.tt:'m'}; return a; }
 /* se un giorno cambia il formato: qui si convertono i salvataggi vecchi, un gradino di versione alla volta */
-function migra(o){ o=ob(o); const s={v:VER,cur:'Io',al:{}}; for(const [k,v] of Object.entries(ob(o.al))){ const n=nomeOk(k); if(!n) continue; s.al[n]=pulisciAl(v); s.al[n].lez=ob(v).lez||null; s.al[n].tn=ob(v).tn||null; s.al[n].st=ob(v).st||null; s.al[n].fst=ob(v).fst||null; } if(!Object.keys(s.al).length) s.al.Io=nuovoAl(); s.cur=s.al[o.cur]?o.cur:Object.keys(s.al)[0]; return s; }
+function migra(o){ o=ob(o); const s={v:VER,cur:'Io',al:{}}; for(const [k,v] of Object.entries(ob(o.al))){ const n=nomeOk(k); if(!n) continue; s.al[n]=pulisciAl(v); s.al[n].lez=ob(v).lez||null; s.al[n].tn=ob(v).tn||null; s.al[n].st=ob(v).st||null; s.al[n].fst=ob(v).fst||null; s.al[n].tst=ob(v).tst||null; } if(!Object.keys(s.al).length) s.al.Io=nuovoAl(); s.cur=s.al[o.cur]?o.cur:Object.keys(s.al)[0]; return s; }
 const nomeOk=t=>{ const n=st(t,60).replace(/[<>&"'`\\]/g,'').trim().slice(0,20); return ['__proto__','constructor','prototype'].includes(n)?'':n; };
 let D, salvaKo=false, A;
 function carica(){ let o=null; try{ o=JSON.parse(localStorage.getItem(SAVE)); }catch(e){} D=migra(o); A=D.al[D.cur]; }
@@ -1182,7 +1628,7 @@ const progr=t=>{ const M=dato('m',t); let m=0; for(const k in M) if(M[k][2]>m) m
 const vediW=(i,t)=>{ const n=progr(t), M=dato('m',t); M[i]=M[i]?[M[i][0],M[i][1],n]:[0,0,n]; };
 function scegliX(t,n,filtro){ const L=t==='c'?CAP:ORD; return mix(L.map((_,i)=>i).filter(i=>filtro(L[i]))).sort((a,b)=>(A.x[t+a]||0)-(A.x[t+b]||0)).slice(0,n); }
 const vediX=k=>{ A.x[k]=1+Math.max(0,...Object.values(A.x)); };
-const livello=(g,t)=>{ const s=dato('g',t)[g]; return !s?1:s.o>=20&&s.d.length>=4?3:s.o>=8&&s.d.length>=2?2:1; };
+const livello=(g,t)=>{ const s=dato('g',t)[g]; const [a,b]=ARG[t||'d'].sg||[8,20]; return !s?1:s.o>=b&&s.d.length>=4?3:s.o>=a&&s.d.length>=2?2:1; };
 const LIV=['facile','medio','difficile'];
 function segna(g,i,ok,err,comp,t='d'){ const G=dato('g',t), M=dato('m',t), C=dato('comp',t), s=G[g]||(G[g]={t:0,o:0,d:[],e:[0,0,0]}), j=ARG[t].err.indexOf(err); s.t++; if(ok){ s.o++; if(!s.d.includes(oggi())&&s.d.length<9) s.d.push(oggi()); } else if(j>=0) s.e[j]++;
   const m=M[i]||[0,0,progr(t)], b=ok?Math.min(5,m[0]+1):0; M[i]=[b,oggi()+IV[ok?Math.min(4,b):0],m[2]];
@@ -1226,12 +1672,12 @@ function htmlE(x){ const e=ERNP[x.g][x.k]; if(x.fin){ const o=trovaO(e.si); retu
   if(x.st===1) return `<h3>Trovata. Come doveva scriverla?</h3>${cornice(e.c,`<div class="txt">${esc(e.a)}<span class="buco">&nbsp;</span>${esc(e.z)}</div>`)}${guaio}<div class="fila">${spkT(e.a+e.si+e.z,'Ascolta la frase giusta')}${campo(x)}</div>${messaggio(x)}<div class="fila">${pulsV()}</div>`;
   const parole=(e.a+e.no+e.z).split(' '), k=(e.a.match(/ /g)||[]).length; return `<h3>Ernesto ha scritto questo. Una parola non va: toccala.</h3><div class="cor ${e.c}"><div class="et noread">${CTX[e.c]}</div><div class="txt"><span class="parole" style="justify-content:${'ms'.includes(e.c)?'center':'flex-start'}">${parole.map((p,i)=>`<button data-a="tocca" data-v="${i===k?1:0}">${esc(p)}</button>`).join('')}</span></div></div><h3>Che cosa è successo</h3>${guaio}<div class="fila">${spkT(e.a+e.no+e.z,'Ascolta quello che ha scritto')}</div>${messaggio(x)}`; }
 const trovaO=w=>{ const o=W.find(z=>z.w===w.toLowerCase()); if(o) return evid(o); return esc(w).replace(/([bcdfglmnprstvz])\1/gi,'<mark>$&</mark>'); };
-function htmlS(x){ if(x.fin) return ''; if(x.gi) return x.P?`${pezziH(x,x.P)}${messaggio(x)}<div class="fila">${pulsV('Consegna il biglietto')}${x.pk.length?spkT(x.pk.map(k=>x.P[k]).join(' '),'Ascolta la tua frase'):''}</div>`:`<h3>Quale biglietto lascia Ernesto?</h3><div class="opz lun">${x.or.map(k=>`<div class="par"><div><button class="b" style="width:100%" data-a="sto" data-v="${k}">${esc(k?x.sb:x.gi)}</button></div>${spk(k?x.sb:x.gi)}</div>`).join('')}</div>`; const o=trovaO(x.w); return `${cornice('n',`<div class="txt">${esc(x.f).replace('___','<span class="buco">&nbsp;</span>')}</div>`)}<div class="fila noread">${spkT(x.scr?x.f.replace('___',x.w):x.f,'Ascolta la frase')}</div>${x.scr?(!haVoce()&&!x.cop?`<div class="grande">${o}</div><div class="fila"><button class="b p largo" data-a="copri">Copri e scrivi</button></div>`:`<div class="fila">${campo(x)}</div>${messaggio(x)}<div class="fila">${pulsV('Consegna il biglietto')}</div>`):`<div class="opz">${[x.w,x.no].sort((a,b)=>a.length-b.length).map(w=>`<button class="b" data-a="sto" data-v="${w}">${w}</button>`).join('')}</div>`}`; }
-const htmlX=x=>({w:htmlW,c:htmlC,o:htmlO,e:htmlE,s:htmlS,f:htmlF,h:htmlH}[x.t](x));
+function htmlS(x){ if(x.fin) return ''; if(x.tx){ const testo=testoH({c:x.tx[0],t:x.tx[1],F:x.tx[2]},{tap:x.righe,su:x.vedi?x.e:-1}); return x.righe?`${testo}${messaggio(x)}`:`${testo}<h3>${esc(x.d)}</h3><div class="opz lun">${x.or.map(k=>`<div class="par"><div><button class="b" style="width:100%" data-a="sto" data-v="${k}">${esc(k?x.sb:x.gi)}</button></div>${spk(k?x.sb:x.gi)}</div>`).join('')}</div>`; } if(x.gi) return x.P?`${pezziH(x,x.P)}${messaggio(x)}<div class="fila">${pulsV('Consegna il biglietto')}${x.pk.length?spkT(x.pk.map(k=>x.P[k]).join(' '),'Ascolta la tua frase'):''}</div>`:`<h3>Quale biglietto lascia Ernesto?</h3><div class="opz lun">${x.or.map(k=>`<div class="par"><div><button class="b" style="width:100%" data-a="sto" data-v="${k}">${esc(k?x.sb:x.gi)}</button></div>${spk(k?x.sb:x.gi)}</div>`).join('')}</div>`; const o=trovaO(x.w); return `${cornice('n',`<div class="txt">${esc(x.f).replace('___','<span class="buco">&nbsp;</span>')}</div>`)}<div class="fila noread">${spkT(x.scr?x.f.replace('___',x.w):x.f,'Ascolta la frase')}</div>${x.scr?(!haVoce()&&!x.cop?`<div class="grande">${o}</div><div class="fila"><button class="b p largo" data-a="copri">Copri e scrivi</button></div>`:`<div class="fila">${campo(x)}</div>${messaggio(x)}<div class="fila">${pulsV('Consegna il biglietto')}</div>`):`<div class="opz">${[x.w,x.no].sort((a,b)=>a.length-b.length).map(w=>`<button class="b" data-a="sto" data-v="${w}">${w}</button>`).join('')}</div>`}`; }
+const htmlX=x=>({w:htmlW,c:htmlC,o:htmlO,e:htmlE,s:htmlS,f:htmlF,h:htmlH,t:htmlT,u:htmlU}[x.t](x));
 /* controllo: restituisce true quando l'esercizio e' finito */
 const AIUTO={manca:'Quasi. Una lettera va raddoppiata. Riascolta e dividi la parola in sillabe.',troppa:'Quasi. C\'è una lettera doppia di troppo.',altro:'C\'è una lettera diversa. Riascolta la parola, un pezzo alla volta.'};
-function chiudi(x,sol){ x.fin=1; x.sol=sol?1:0; x.ok=!x.n&&!sol?1:0; x.msg=''; x.txt=''; if(x.dopo) return; const c=x.comp; if(x.t==='w') segna(W[x.i].g,x.i,x.ok,x.err,c); if(x.t==='f') segna(FR[x.i].g,x.i,x.ok,x.err,c,'f'); }
-function verifica(x){ if(x.t==='f') return verificaF(x); if(x.t==='h'){ if(x.pk===null){ x.msg='Prima scegli una risposta.'; return; } if(x.pk===0) return chiudi(x); x.or=x.or.filter(k=>k!==x.pk); x.pk=null; x.n++; if(x.or.length<2) return chiudi(x,1); x.msg='Prova a leggerla così: Ernesto capirebbe?'; return; } const sbaglia=(m,e)=>{ x.n++; if(e&&!x.err) x.err=e; if(x.n>=(x.uno?1:3)) return chiudi(x,1); x.msg=m; };
+function chiudi(x,sol){ x.fin=1; x.sol=sol?1:0; x.ok=!x.n&&!sol?1:0; x.msg=''; x.txt=''; if(x.dopo) return; const c=x.comp; if(x.t==='w') segna(W[x.i].g,x.i,x.ok,x.err,c); if(x.t==='f') segna(FR[x.i].g,x.i,x.ok,x.err,c,'f'); if(x.t==='t') segna(TI[x.i].g,x.i,x.ok,x.err,c,'t'); }
+function verifica(x){ if(x.t==='f') return verificaF(x); if(x.t==='t') return verificaT(x); if(x.t==='u'){ if(x.pk===null){ x.msg='Prima scegli una risposta.'; return; } if(x.pk===0) return chiudi(x); x.or=x.or.filter(k=>k!==x.pk); x.pk=null; x.n++; if(x.or.length<2) return chiudi(x,1); x.msg='Rileggi la frase: che cosa chiede davvero?'; return; } if(x.t==='h'){ if(x.pk===null){ x.msg='Prima scegli una risposta.'; return; } if(x.pk===0) return chiudi(x); x.or=x.or.filter(k=>k!==x.pk); x.pk=null; x.n++; if(x.or.length<2) return chiudi(x,1); x.msg='Prova a leggerla così: Ernesto capirebbe?'; return; } const sbaglia=(m,e)=>{ x.n++; if(e&&!x.err) x.err=e; if(x.n>=(x.uno?1:3)) return chiudi(x,1); x.msg=m; };
   if(x.t==='w'){ const o=W[x.i], sc=x.m===1||(x.m===0&&x.p===1);
     if(sc&&o.al){ if(!x.pk[0]){ x.msg='Prima scegli una parola.'; return; } if(x.pk[0]===o.w) return x.m===0?(x.p=2,x.msg=''):chiudi(x); const e=o.w.length>o.al.length?'manca':'troppa'; x.pk=[]; return sbaglia(x.n?tip(o.g):'Rileggi tutta la frase. Il senso torna?',e); }
     if(sc){ const Q=o.S.filter(s=>s.x); if(Q.some((_,i)=>!x.pk[i])){ x.msg='Scegli una lettera o due in ogni punto.'; return; } const ko=Q.map((s,i)=>x.pk[i]===s.x.length); if(ko.every(Boolean)) return x.m===0?(x.p=2,x.msg=''):chiudi(x); const j=ko.indexOf(false), e=Q[j].x.length===2?'manca':'troppa'; x.pk=x.pk.map((v,i)=>ko[i]?v:0); return sbaglia(x.n?tip(o.g):'Un punto non torna. Di\' la parola piano: lì la voce si ferma o corre?',e); }
@@ -1274,6 +1720,39 @@ const xH=(g,k)=>{ vediX('h'+(g*6+k)); return nX({t:'h',g,k,st:0,pk:null,or:mix([
 function htmlH(x){ const e=ERNFP[x.g][x.k], guaio=`<div class="par"><div><p>${esc(e.d)}</p></div>${spk(e.d)}</div>`; if(x.fin){ const s=fraseH(e,'\u0001').split('\u0001'); return `${cornice(e.c,`<div class="txt">${esc(s[0])}<mark>${esc(e.op[0])}</mark>${esc(s[1])}</div>`)}<div class="fila">${spkT(fraseH(e,e.op[0]),'Ascolta la frase giusta')}</div>`; }
   if(x.st===1) return `<h3>Trovato. Come lo sistemi?</h3>${cornice(e.c,`<div class="txt">${esc(fraseH(e,'___')).replace('___','<span class="buco">&nbsp;</span>')}</div>`)}${guaio}<div class="opz lun">${x.or.map(k=>`<button class="b ${x.pk===k?'on':''}" data-a="cap" data-v="${k}" aria-pressed="${x.pk===k}">${esc(e.op[k])}</button>`).join('')}</div>${messaggio(x)}<div class="fila">${pulsV()}</div>`;
   return `<h3>Ernesto ha scritto questo. Un pezzo non va: toccalo.</h3><div class="cor ${e.c}"><div class="et noread">${CTX[e.c]}</div><div class="txt"><span class="parole pz">${e.P.map((p,i)=>`<button data-a="tocca" data-v="${i===e.k?1:0}">${esc(i===e.k?p+e.att:p)}</button>`).join('')}</span></div></div><h3>Che cosa è successo</h3>${guaio}<div class="fila">${spkT(fraseH(e,e.no),'Ascolta quello che ha scritto')}</div>${messaggio(x)}`; }
+/* ======================= ESERCIZI SUI TESTI ======================= */
+/* il testo: una frase per riga, tutto insieme oppure una frase alla volta */
+function testoH(T,o={}){ const n=T.F.length, una=UI.riga!==undefined&&UI.riga!==null, r=una?Math.min(UI.riga,n-1):0, riga=(f,j)=>`<li class="${o.su===j?'su':''}">${o.tap?`<button class="rigab ${o.pk===j?'on':''}" data-a="riga" data-v="${j}" aria-pressed="${o.pk===j}">${esc(f)}</button>`:esc(f)}</li>`;
+  return `<div class="cor ${T.c} lista"><div class="et noread">${CTX[T.c]||''}</div>${o.notit?'':`<h3>${esc(T.t)}</h3>`}<ul>${una?riga(T.F[r],r):T.F.map(riga).join('')}</ul></div><div class="fila noread" style="margin-top:6px">${una?`<button class="b" data-a="unaR" data-v="${r-1}" ${r?'':'disabled'} aria-label="Frase prima">←</button><span class="mini">${r+1} di ${n}</span><button class="b" data-a="unaR" data-v="${r+1}" ${r<n-1?'':'disabled'} aria-label="Frase dopo">→</button>${spkT(T.F[r],'Ascolta questa frase')}<button class="b l" data-a="unaR" data-v="-1">Tutto il testo</button>`:`${spkT(o.notit?T.F:[T.t,...T.F],'Ascolta il testo')}<button class="b l" data-a="unaR" data-v="0">Una frase alla volta</button>`}</div>`; }
+const xT=(i,m)=>{ vediW(i,'t'); const o=TI[i], x=nX({t:'t',i,m,p:0,cp:0,ai:0,pk:o.t==='o'||o.t==='m'?[]:null}); if(o.t==='q') x.or=mix(m<2?[0,1]:[0,1,2]); if(o.t==='o') do x.or=mix([0,1,2,3]); while(x.or.every((z,j)=>z===j)); if(o.t==='m'){ x.or=mix(m>1?[0,1,2,3]:[0,1,2]); } return x; };
+/* la mappa: funziona in verticale sul telefono e in colonne sullo schermo largo */
+const mappaH=(c,R,nodo)=>`<div class="mappa"><div class="mc">${esc(c)}</div><div class="mr">${R.map(([l,n],j)=>`<div class="mb"><span class="ml">${esc(l)}</span>${nodo?nodo(j):`<span class="mn">${esc(n)}</span>`}</div>`).join('')}</div></div>`;
+const copribile=x=>x.m===3&&!['r'].includes(TI[x.i].t);
+const rispostaT=o=>o.t==='q'?`<p class="txt"><b>${esc(o.op[0])}</b></p>`:o.t==='r'?`<p class="txt"><b>${esc(o.T.F[o.e])}</b></p>`:o.t==='o'?`<ol class="guida">${o.P.map(p=>`<li>${esc(p)}</li>`).join('')}</ol>`:mappaH(o.C,o.R);
+const vociT=o=>o.t==='q'?o.op[0]:o.t==='r'?o.T.F[o.e]:o.t==='o'?o.P:o.R.map(([l,n])=>`${o.C} ${l} ${n}.`);
+function htmlT(x){ const o=TI[x.i], T=o.T, L=LEZT[o.g], notit=o.g===0&&!x.fin, dom=`<div class="par"><div><h3>${esc(o.d)}</h3></div>${spk(o.d,'Ascolta la domanda')}</div>`, card=`<div class="fatto"><div class="et noread">La risposta</div><div class="par"><div>${rispostaT(o)}</div>${spk(vociT(o))}</div>${o.e!==undefined&&o.t==='q'?`<p>Si capisce da qui: "${esc(T.F[o.e])}"</p>`:''}</div>`;
+  if(x.fin) return `${testoH(T,{su:o.e===undefined?-1:o.e})}${dom}${card}${x.n>=2||x.sol?`<p>${esc(L.tr)}</p>`:''}`;
+  let cap=''; if(x.m===0){ cap=`<p class="mini noread">${['Domande','Rispondi','Spiega'].map((p,i)=>i===x.p?`<b>${i+1}. ${p}</b>`:`${i+1}. ${p}`).join(' &nbsp; ')}</p>`; const guida=`<ol class="guida">${L.ps.map(p=>`<li>${esc(p)}</li>`).join('')}</ol>`;
+    if(x.p===0) return `${cap}${testoH(T,{notit})}${dom}<h3>Prima di rispondere, chiediti</h3>${guida}<div class="fila"><button class="b p largo" data-a="passo">Sono pronto</button></div>`;
+    if(x.p===2) return `${cap}${testoH(T,{su:o.e===undefined?-1:o.e})}${dom}${card}<p>Adesso spiega a voce: come l'hai capito? Quale frase ti ha aiutato?</p><div class="fila"><button class="b p largo" data-a="detta">Fatto</button></div>`; }
+  if(copribile(x)&&!x.cp) return `${cap}${dom}<p>Leggi con calma. Poi copri il testo e rispondi. Puoi rivederlo quando vuoi.</p>${testoH(T,{notit})}<div class="fila"><button class="b p largo" data-a="copriT">Ho letto, copri</button></div>${messaggio(x)}`;
+  const testo=copribile(x)?'<div class="fila"><button class="b" data-a="copriT">Rivedi il testo</button></div>':testoH(T,{notit,tap:o.t==='r',pk:x.pk,su:x.ai&&o.e!==undefined&&o.t==='q'?o.e:-1}); let h='';
+  if(o.t==='q') h=`<div class="opz lun">${x.or.map(k=>`<div class="par"><div><button class="b ${x.pk===k?'on':''}" style="width:100%" data-a="cap" data-v="${k}" aria-pressed="${x.pk===k}">${esc(o.op[k])}</button></div>${spk(o.op[k])}</div>`).join('')}</div>`;
+  if(o.t==='r') h=`<p>Tocca la frase del testo che risponde.</p>${x.m<2?`<p class="mini">${o.e<T.F.length/2?'Cerca nella prima metà.':'Cerca nella seconda metà.'}</p>`:''}`;
+  if(o.t==='o') h=pezziH(x,o.P);
+  if(o.t==='m'){ const N=[...o.R.map(z=>z[1]),o.dx]; h=`${mappaH(o.C,o.R,j=>x.pk[j]===undefined||x.pk[j]===null?'<span class="mn vuoto">?</span>':`<button class="mn" data-a="toglim" data-v="${j}">${esc(N[x.pk[j]])}</button>`)}<div class="fila pezzi">${x.or.filter(k=>!x.pk.includes(k)).map(k=>`<button class="b" data-a="mettim" data-v="${k}">${esc(N[k])}</button>`).join('')}</div><p class="mini">Tocca un concetto: va nel primo posto libero. Toccalo sulla mappa per toglierlo.${x.m>1?' Un concetto è di troppo.':''}</p>`; }
+  return `${cap}${o.t==='r'?dom+h+testo:testo+dom+h}${messaggio(x)}<div class="fila">${pulsV()}</div>`; }
+function verificaT(x){ const o=TI[x.i], bene=()=>{ x.msg=''; if(x.m===0){ x.p=2; return; } chiudi(x); }, sbaglia=(m,e)=>{ x.n++; if(!x.err) x.err=e; if(x.n>=(x.uno?1:3)) return chiudi(x,1); x.ai=1; x.msg=x.n>1?LEZT[o.g].tr:m; };
+  if(o.t==='q'){ if(x.pk===null){ x.msg='Prima scegli una risposta.'; return; } if(x.pk===0) return bene(); if(x.or.length>2) x.or=x.or.filter(k=>k!==x.pk); x.pk=null; return sbaglia(o.e!==undefined?`Non è questa. ${copribile(x)?'Rivedi il testo.':'Rileggi la frase evidenziata.'}`:o.g===0?'Questo titolo non va bene per tutto il testo.':'Controlla: è vero per tutto il testo, o solo per una frase?','capisce'); }
+  if(o.t==='r'){ if(x.pk===null){ x.msg='Tocca una frase del testo.'; return; } if(x.pk===o.e) return bene(); x.pk=null; return sbaglia('Questa frase dice altro. Rileggi la domanda: che cosa cerchi?','cerca'); }
+  if(o.t==='o'){ if(x.pk.length<4){ x.msg='Manca ancora qualche fatto.'; return; } if(x.pk.every((k,i)=>k===i)) return bene(); let j=0; while(x.pk[j]===j) j++; x.pk=x.pk.slice(0,j); return sbaglia(j?'Fin qui va bene. Che cosa succede dopo?':'Che cosa succede per prima cosa?','mappa'); }
+  if([0,1,2].some(j=>x.pk[j]===undefined||x.pk[j]===null)){ x.msg='Riempi tutti i posti.'; return; } if([0,1,2].every(j=>x.pk[j]===j)) return bene(); x.pk=[0,1,2].map(j=>x.pk[j]===j?j:null); return sbaglia('Ho tolto i concetti fuori posto. Leggi ogni ramo come una frase.','mappa'); }
+/* correggi Ernesto, con i testi: ha capito male una frase */
+const ERNTP=ERNT.map(b=>b.split('\n').map(l=>{ const p=l.split('|'); return {T:{c:p[0],t:p[1],F:p[2].split('~')},e:+p[3],d:p[4],op:p[5].split('/')}; }));
+const xU=(g,k)=>{ vediX('u'+(g*3+k)); return nX({t:'u',g,k,st:0,pk:null,or:mix([0,1,2])}); };
+function htmlU(x){ const e=ERNTP[x.g][x.k], guaio=`<h3>Che cosa ha fatto Ernesto</h3><div class="par"><div><p>${esc(e.d)}</p></div>${spk(e.d)}</div>`; if(x.fin) return `${testoH(e.T,{su:e.e})}<div class="fatto"><div class="et noread">Bisognava</div><div class="par"><div><p class="txt"><b>${esc(e.op[0])}</b></p></div>${spk(e.op[0])}</div></div>`;
+  if(x.st===1) return `${testoH(e.T,{su:e.e})}${guaio}<h3>E invece, che cosa bisognava fare?</h3><div class="opz lun">${x.or.map(k=>`<button class="b ${x.pk===k?'on':''}" data-a="cap" data-v="${k}" aria-pressed="${x.pk===k}">${esc(e.op[k])}</button>`).join('')}</div>${messaggio(x)}<div class="fila">${pulsV()}</div>`;
+  return `<h3>Il foglio è giusto. Ernesto lo ha letto male.</h3>${testoH(e.T,{tap:1})}${guaio}<p>Quale frase non ha capito, o ha saltato? Toccala.</p>${messaggio(x)}`; }
 document.getElementById('def').innerHTML=DEFS;
 /* ======================= CODICI ======================= */
 const LET='ABCDEFGHJKMNPQRSTUVWXYZ', contr=t=>{ let h=7; for(const c of t) h=(h*31+c.charCodeAt(0))%100003; return LET[h%23]+LET[Math.floor(h/23)%23]; };
@@ -1281,18 +1760,18 @@ const chiudiCod=t=>t+'-'+contr(t);
 const codCompiti=(gs,d,t='d')=>chiudiCod(`${ARG[t].cod}-C-${gs.map(g=>g+1).join('')}-${d}`);
 const codRitorno=(c,t='d')=>chiudiCod(`${ARG[t].cod}-R-${c.id}-${c.g.map(g=>[g+1,...c.r[g]].join('.')).join('-')}-E${c.e.join('.')}-T${c.tu}`);
 const b64=t=>{ const b=new TextEncoder().encode(t); let s=''; for(let i=0;i<b.length;i+=8192) s+=String.fromCharCode(...b.subarray(i,i+8192)); return btoa(s); }, d64=t=>new TextDecoder().decode(Uint8Array.from(atob(t),c=>c.charCodeAt(0)));
-const codProgressi=()=>{ const {lez,tn,st:s,fst:s2,...r}=A, t='PIP1.'+b64(JSON.stringify({n:D.cur,a:r})); return t+'.'+contr(t); };
+const codProgressi=()=>{ const {lez,tn,st:s,fst:s2,tst:s3,...r}=A, t='PIP1.'+b64(JSON.stringify({n:D.cur,a:r})); return t+'.'+contr(t); };
 /* legge un codice qualsiasi. Restituisce {tipo,...} oppure {errore} */
 function leggiCodice(t){ t=String(t||'').replace(/\s+/g,''); const KO={errore:'Questo codice non torna. Controlla di averlo copiato tutto.'}; if(!t) return {errore:'Prima incolla o scrivi un codice.'};
   if(/^PIP1\./i.test(t)){ const p=t.split('.'); if(p.length!==3||contr(p[0].toUpperCase()+'.'+p[1])!==p[2].toUpperCase()) return KO; try{ const o=JSON.parse(d64(p[1])), n=nomeOk(o.n); return n?{tipo:'P',n,a:pulisciAl(o.a)}:KO; }catch(e){ return KO; } }
   t=t.toUpperCase(); const k=t.lastIndexOf('-'); if(k<0||contr(t.slice(0,k))!==t.slice(k+1)) return KO; const c=t.slice(0,k); let m;
-  const a=c.startsWith('FRA')?'f':'d'; if(m=/^(?:DOP|FRA)-C-([1-8]{1,8})-([123])$/.exec(c)) return {tipo:'C',a,g:[...new Set([...m[1]].map(z=>z-1))].sort(),d:+m[2]};
-  if(m=/^(?:DOP|FRA)-R-([A-Z0-9]{4})-((?:[1-8]\.\d{1,3}\.\d{1,3}-)+)E(\d{1,3})\.(\d{1,3})\.(\d{1,3})-T(\d{1,3})$/.exec(c)) return {tipo:'R',a,id:m[1],r:m[2].slice(0,-1).split('-').map(z=>z.split('.').map(Number)),e:[+m[3],+m[4],+m[5]],tu:+m[6]};
+  const a=daCod(c); if(m=/^(?:DOP|FRA|TES)-C-([1-8]{1,8})-([123])$/.exec(c)) return {tipo:'C',a,g:[...new Set([...m[1]].map(z=>z-1))].sort(),d:+m[2]};
+  if(m=/^(?:DOP|FRA|TES)-R-([A-Z0-9]{4})-((?:[1-8]\.\d{1,3}\.\d{1,3}-)+)E(\d{1,3})\.(\d{1,3})\.(\d{1,3})-T(\d{1,3})$/.exec(c)) return {tipo:'R',a,id:m[1],r:m[2].slice(0,-1).split('-').map(z=>z.split('.').map(Number)),e:[+m[3],+m[4],+m[5]],tu:+m[6]};
   return KO; }
 const righeErr=(e,t='d')=>ARG[t].errN.map((n,i)=>[n,e[i]]).filter(z=>z[1]).map(z=>`${z[0]}: ${z[1]}`).join(', ');
-const NC=10, compAttivi=()=>Object.keys(ARG).filter(t=>dato('comp',t)&&!compFatti(dato('comp',t))); const compFatti=c=>c&&c.g.every(g=>c.r[g][0]>=NC);
+const NC=10, compAttivi=()=>Object.keys(ARG).filter(t=>dato('comp',t)&&!compFatti(dato('comp',t))); const compFatti=c=>c&&c.g.every(g=>c.r[g][0]>=(c.q||NC));
 function usaCodice(t){ const c=leggiCodice(t); if(c.errore) return c.errore;
-  if(c.tipo==='C'){ A[ARG[c.a].comp]={g:c.g,d:c.d,id:[...Array(4)].map(()=>LET[rnd(23)]).join(''),r:Object.fromEntries(c.g.map(g=>[g,[0,0]])),e:[0,0,0],tu:0}; A.tn=null; salva(); return `Compiti ricevuti (${ARG[c.a].n}): ${c.g.map(g=>ARG[c.a].L[g].t).join(', ')}. Li trovi nel turno di oggi.`; }
+  if(c.tipo==='C'){ A[ARG[c.a].comp]={g:c.g,d:c.d,id:[...Array(4)].map(()=>LET[rnd(23)]).join(''),r:Object.fromEntries(c.g.map(g=>[g,[0,0]])),e:[0,0,0],tu:0,q:ARG[c.a].q||NC}; A.tn=null; salva(); return `Compiti ricevuti (${ARG[c.a].n}): ${c.g.map(g=>ARG[c.a].L[g].t).join(', ')}. Li trovi nel turno di oggi.`; }
   if(c.tipo==='R'){ const txt=`Compiti (${ARG[c.a].n}): ${c.r.map(([g,n,o])=>`${ARG[c.a].L[g-1].t}, ${o} su ${n} al primo colpo`).join('; ')}. Turni: ${c.tu}.${righeErr(c.e,c.a)?' Errori: '+righeErr(c.e,c.a)+'.':''}`; const v=A.di.find(d=>d.k==='R'+c.id); if(v) Object.assign(v,{t:txt,d:oggi()}); else A.di.push({d:oggi(),k:'R'+c.id,t:txt,n:''}); salva(); return `Scritto nel diario di ${D.cur}. ${txt}`; }
   UI.imp=c; return ''; }
 /* ======================= STATO DELLO SCHERMO ======================= */
@@ -1303,97 +1782,121 @@ function stile(){ const s=A.set,r=document.documentElement; r.style.setProperty(
 function disegna(soffice){ if(!D) return; const f=document.activeElement&&document.activeElement.id; DET=[]; stile(); const V=VISTE[vista_]();
   $('top').innerHTML=`<button class="marca" data-a="casa">Parole in <u>Pratica</u></button>${haVoce()?'<button class="b" data-a="schermo">Ascolta la pagina</button>':''}<button class="b" data-a="vai" data-v="sett">Come leggo meglio</button>`;
   main().innerHTML=(voceNota&&!haVoce()?`<div class="avv"><b>Su questo dispositivo manca la voce italiana.</b><p>Puoi usare l'app lo stesso: al posto del dettato ci sono esercizi "guarda, copri e scrivi". Oppure detta chi insegna.</p><button class="b l" data-a="vai" data-v="sett">Come si aggiunge la voce</button></div>`:'')+(salvaKo?'<div class="avv"><b>I progressi non si stanno salvando.</b><p>Forse la navigazione è privata, o la memoria è piena.</p></div>':'')+V;
+  const nv=document.querySelector('nav.tab'), at=nv&&nv.querySelector('[aria-current]'); if(at) nv.scrollLeft=at.offsetLeft-nv.offsetLeft-24;
   if(soffice&&f&&$(f)){ $(f).focus({preventScroll:true}); } }
 const torna=(v='casa',t='Torna all\'inizio')=>`<button class="b l noread" data-a="vai" data-v="${v}">← ${t}</button>`;
 const puntini=(X,i)=>`<div class="punti" role="img" aria-label="Esercizio ${Math.min(i+1,X.length)} di ${X.length}">${X.map((x,j)=>`<i class="${x.fin&&j<=i?'f':j===i?'q':''}"></i>`).join('')}</div>`;
 const NOTA='È un allenamento. Non è una terapia e non dà diagnosi.';
 /* ======================= TURNO ======================= */
 /* parole o frasi per il turno: prima quelle da ripassare, poi le nuove */
-function perTurno(t,tot){ const R=ARG[t], M=dato('m',t), att=dato('att',t), c=compAttivi().includes(t)?dato('comp',t):null, og=oggi();
-  const rip=Object.entries(M).filter(([,m])=>m[1]&&m[1]<=og).sort((a,b)=>a[1][0]-b[1][0]||a[1][1]-b[1][1]).slice(0,Math.round(tot*(c?.2:.4))).map(([i])=>+i), n=tot-rip.length; let nuove=[];
-  if(c) nuove=scegli(c.g.filter(g=>c.r[g][0]<NC),n,rip,t); else { const giu=[...Array(att).keys()], su=[...Array(8).keys()].slice(att+1), agg=(gs,k,vecchie)=>{ const L=scegli(gs,Math.min(k,n-nuove.length),[...rip,...nuove],t); nuove.push(...(vecchie?L:L.filter(i=>!M[i]))); }; /* 6 su 10 dal gradino di adesso, le altre da quelli prima; se le nuove finiscono si va avanti, e solo alla fine si ripete */
+const NUOVO={d:(i,m)=>xW(i,m),f:(i,m)=>xF(i,m),t:(i,m)=>xT(i,m)};
+const faiX=(t,i,j)=>{ const g=ARG[t].P[i].g, c=compAttivi().includes(t)?dato('comp',t):null, inC=c&&c.g.includes(g), l=inC?c.d:livello(g,t), m=l===3?3:l+(j%2); return {...NUOVO[t](i,m),comp:inC?1:0}; };
+function perTurno(t,tot,soloNumeri,via=[]){ const R=ARG[t], M=dato('m',t), att=dato('att',t), c=compAttivi().includes(t)?dato('comp',t):null, og=oggi();
+  const rip=Object.entries(M).filter(([i,m])=>m[1]&&m[1]<=og&&!via.includes(+i)).sort((a,b)=>a[1][0]-b[1][0]||a[1][1]-b[1][1]).slice(0,Math.round(tot*(c?.2:.4))).map(([i])=>+i), n=tot-rip.length; let nuove=[];
+  if(c) nuove=scegli(c.g.filter(g=>c.r[g][0]<(c.q||NC)),n,[...rip,...via],t); else { const giu=[...Array(att).keys()], su=[...Array(8).keys()].slice(att+1), agg=(gs,k,vecchie)=>{ const L=scegli(gs,Math.min(k,n-nuove.length),[...rip,...nuove,...via],t); nuove.push(...(vecchie?L:L.filter(i=>!M[i]))); }; /* 6 su 10 dal gradino di adesso, le altre da quelli prima; se le nuove finiscono si va avanti, e solo alla fine si ripete */
     agg([att],Math.ceil(n*.6)); agg(giu,n); agg([att],n); su.forEach(g=>agg([g],n)); agg([att,...giu],n,1); }
-  return mix([...rip,...nuove]).map((i,j)=>{ const g=R.P[i].g, inC=c&&c.g.includes(g), l=inC?c.d:livello(g,t), m=l===3?3:l+(j%2); return {...(t==='d'?xW(i,m):xF(i,m)),comp:inC?1:0}; }); }
-function apriTurno(){ if(!A.tn||A.tn.fine||!Array.isArray(A.tn.X)){ const T=[...new Set([...(A.set.tt==='m'?['d','f']:[A.set.tt]),...compAttivi()])].sort(); let X;
-    if(T.length>1){ const a=perTurno('d',5), b=perTurno('f',5); X=a.flatMap((x,i)=>[x,b[i]]); } else X=perTurno(T[0],T[0]==='d'?10:8);
-    const mx=Math.max(3,Math.max(A.att,A.fatt)+2), f=z=>z[0]<=mx; X.push(A.tu%2?xO(scegliX('o',1,f)[0]):xC(scegliX('c',1,f)[0]));
+  const N=mix([...rip,...nuove]); return soloNumeri?N:N.map((i,j)=>faiX(t,i,j)); }
+/* due domande sullo stesso testo: si legge una volta e si ragiona due volte */
+function coppiaT(j=0,testi=[]){ const N=perTurno('t',2,1,TI.filter(o=>testi.includes(o.T.k)).map(o=>o.i)), a=N[0], T=TI[a], c=compAttivi().includes('t')?A.tcomp:null, gs=(c?c.g.filter(g=>c.r[g][0]<c.q):[...Array(8).keys()].filter(g=>g<=A.tatt+1)).filter(g=>g!==T.g), altra=G=>G.map(g=>g*NT+T.T.k).sort((p,q)=>vista(p,'t')-vista(q,'t'))[0]; let b=gs.length?altra(gs):N[1]; if(!c&&vista(b,'t')) b=altra([...Array(8).keys()].filter(g=>g!==T.g&&g<=A.tatt+3)); /* se le domande facili su questo testo sono finite, una un po' piu' avanti */ const P=[a,b].sort((p,q)=>p-q); return P.map((i,k)=>faiX('t',i,k+j)); }
+function apriTurno(){ if(!A.tn||A.tn.fine||!Array.isArray(A.tn.X)){ const T=[...new Set([...(A.set.tt==='m'?['d','f','t']:[A.set.tt]),...compAttivi()])].sort(); let X;
+    const con=T.includes('t'), altri=T.filter(t=>t!=='t'); if(altri.length>1){ const n=con?4:5, a=perTurno('d',n), b=perTurno('f',n); X=a.flatMap((x,i)=>[x,b[i]]); } else X=altri.length?perTurno(altri[0],con?6:altri[0]==='d'?10:8):coppiaT(); const letti=con&&!altri.length?X.map(x=>TI[x.i].T.k):[];
+    if(con) X.push(...coppiaT(1,letti)); else { const mx=Math.max(3,Math.max(A.att,A.fatt)+2), f=z=>z[0]<=mx; X.push(A.tu%2?xO(scegliX('o',1,f)[0]):xC(scegliX('c',1,f)[0])); }
     A.tn={X,i:0,ar:mix(ARRIVI).slice(0,6),ga:mix(GAG).slice(0,6)}; salva(); } vai('turno'); }
-function vTurno(){ const t=A.tn; if(!t) return vCasa(); if(t.fine){ const ok=t.X.filter(x=>x.ok).length, og=OGG[(A.tu-1)%OGG.length], sb=t.X.filter(x=>x.t==='w'&&!x.ok).map(x=>W[x.i]), sf=t.X.filter(x=>x.t==='f'&&!x.ok).map(x=>FR[x.i]);
+function vTurno(){ const t=A.tn; if(!t) return vCasa(); if(t.fine){ const ok=t.X.filter(x=>x.ok).length, og=OGG[(A.tu-1)%OGG.length], sb=t.X.filter(x=>x.t==='w'&&!x.ok).map(x=>W[x.i]), sf=t.X.filter(x=>'ft'.includes(x.t)&&!x.ok).map(x=>ARG[x.t].P[x.i]);
     return `<section class="foglio"><h1>Turno finito</h1><p>${ok===t.X.length?'Tutto giusto al primo colpo.':`Al primo colpo: ${ok} su ${t.X.length}.`} Turni fatti in tutto: ${A.tu}.</p>${sb.length+sf.length?`<h3>Queste tornano domani</h3>${daRivedere(sb,sf)}`:''}</section>
     <section class="foglio"><h2>Ufficio oggetti smarriti</h2><p>Consegnato oggi, scheda numero ${A.tu}:</p><div class="cart">${esc(og)}</div></section>${htmlComp()}<div class="fila"><button class="b p" data-a="casa">Basta per oggi</button><button class="b" data-a="turno">Un altro turno</button></div>`; }
-  const x=t.X[t.i], cl=Math.floor(t.i/2), ult=t.i===t.X.length-1, reg=t.i%2===1||ult; return `${torna()}<section class="foglio">${puntini(t.X,t.i)}<h2>${ult?'Ultimo tavolo':'Tavolo '+(cl+1)}</h2>${t.i%2===0?`<div class="noread">${par([ult?'Un cliente ha lasciato un foglio sul tavolo.':t.ar[cl]])}</div>`:''}${htmlX(x)}${x.fin?`${reg?par([t.ga[cl]]):''}${avantiB()}`:''}</section>`; }
+  const x=t.X[t.i], cl=Math.floor(t.i/2), ult=t.i===t.X.length-1&&x.t!=='t', reg=t.i%2===1||ult; return `${torna()}<section class="foglio">${puntini(t.X,t.i)}<h2>${ult?'Ultimo tavolo':'Tavolo '+(cl+1)}</h2>${t.i%2===0?`<div class="noread">${par([ult?'Un cliente ha lasciato un foglio sul tavolo.':t.ar[cl]])}</div>`:''}${htmlX(x)}${x.fin?`${reg?par([t.ga[cl]]):''}${avantiB()}`:''}</section>`; }
 const avantiB=(t='Avanti')=>`<div class="fila"><button class="b p largo" id="avanti" data-a="avanti">${t}</button></div>`;
 const daRivedere=(sb,sf)=>`${sb.length?`<div class="fila">${sb.map(o=>`<span class="grande" style="font-size:1.2em">${evid(o)}</span>${spk(o.w)}`).join('')}</div>`:''}${sf.map(o=>`<div class="par"><div><p>${esc(o.s)}</p></div>${spk(o.s)}</div>`).join('')}`;
-function htmlComp(){ return Object.keys(ARG).filter(t=>dato('comp',t)).map(t=>{ const c=dato('comp',t), R=ARG[t]; return `<section class="foglio"><h2>Compiti: ${R.n.toLowerCase()}</h2>${c.g.map(g=>`<p>${esc(R.L[g].t)}: ${Math.min(NC,c.r[g][0])} ${R.cosa} su ${NC}</p>`).join('')}${compFatti(c)?`<p><b>Compiti finiti.</b> Manda questo codice a chi ti segue. Non contiene il tuo nome.</p><textarea class="cod" id="crit${t}" readonly rows="2">${codRitorno(c,t)}</textarea><div class="fila"><button class="b p" data-a="copia" data-v="crit${t}">Copia il codice</button><button class="b" data-a="togliComp" data-v="${t}">Togli questi compiti</button></div>`:'<p class="mini">Continuano nei prossimi turni.</p>'}</section>`; }).join(''); }
+function htmlComp(){ return Object.keys(ARG).filter(t=>dato('comp',t)).map(t=>{ const c=dato('comp',t), R=ARG[t]; return `<section class="foglio"><h2>Compiti: ${R.n.toLowerCase()}</h2>${c.g.map(g=>`<p>${esc(R.L[g].t)}: ${Math.min(c.q||NC,c.r[g][0])} ${R.cosa} su ${c.q||NC}</p>`).join('')}${compFatti(c)?`<p><b>Compiti finiti.</b> Manda questo codice a chi ti segue. Non contiene il tuo nome.</p><textarea class="cod" id="crit${t}" readonly rows="2">${codRitorno(c,t)}</textarea><div class="fila"><button class="b p" data-a="copia" data-v="crit${t}">Copia il codice</button><button class="b" data-a="togliComp" data-v="${t}">Togli questi compiti</button></div>`:'<p class="mini">Continuano nei prossimi turni.</p>'}</section>`; }).join(''); }
 /* ======================= LEZIONE ======================= */
 const lT=()=>A.lez&&A.lez.t||'d';
 function lezNuova(g,t='d'){ A.lez={t,g,f:1,k:0,m:livello(g,t),io:0,X:null,i:0,gs:[t+g],tot:0,ok:0,sb:[],al:[]}; salva(); }
 function faseVai(f){ const z=A.lez; z.f=f; z.fine=0; z.i=0; z.k=0; z.X=null; z.ris=null; const g=z.g, t=lT(), sf=t==='f'; if(!z.gs.includes(t+g)&&f) z.gs.push(t+g);
-  if(f===0) z.bis=0, z.X=[...Array(8).keys()].map(q=>xSonda(q,t));
-  if(f===2) z.X=scegli([g],sf?3:4,[],t).map(i=>({...(sf?xF:xW)(i,0),dopo:1}));
-  if(f===3) z.X=sf?scegli([g],8,[],t).map(i=>xF(i,z.m)):[...scegli([g],g>5?8:10).map(i=>xW(i,z.m)),...(g>5?[xC(scegliX('c',1,q=>q[0]>=5)[0]),xO(scegliX('o',1,q=>q[0]>=5)[0])]:[])];
+  if(f===0) z.bis=0, z.X=(t==='t'?[1,3,4,6]:[...Array(8).keys()]).map(q=>xSonda(q,t));
+  if(f===2) z.X=scegli([g],{d:4,f:3,t:2}[t],[],t).map(i=>({...NUOVO[t](i,0),dopo:1}));
+  if(f===3) z.X=t==='t'?scegli([g],4,[],t).map(i=>xT(i,z.m)):sf?scegli([g],8,[],t).map(i=>xF(i,z.m)):[...scegli([g],g>5?8:10).map(i=>xW(i,z.m)),...(g>5?[xC(scegliX('c',1,q=>q[0]>=5)[0]),xO(scegliX('o',1,q=>q[0]>=5)[0])]:[])];
   if(f===4&&sf) z.X=mix([...Array(6).keys()]).sort((a,b)=>(A.x['h'+(g*6+a)]||0)-(A.x['h'+(g*6+b)]||0)).slice(0,3).map(k=>xH(g,k));
-  if(f===4&&!sf) z.X=mix([...Array(8).keys()]).sort((a,b)=>(A.x['e'+(g*8+a)]||0)-(A.x['e'+(g*8+b)]||0)).slice(0,4).map(k=>xE(g,k));
-  if(f===5) z.voce={fr:scegli([g],5,[],t).map(i=>sf?FR[i].s:W[i].f),no:{}};
-  if(f===6){ const k=[g*2,g*2+1].sort((a,b)=>(A.x['s'+a]||0)-(A.x['s'+b]||0))[0]; vediX('s'+k); z.scr={k,txt:'',ck:0}; } salva(); }
-const xSonda=(g,t)=>({...(t==='f'?xF(scegli([g],1,[],t)[0],2):xW(scegli([g],1)[0],haVoce()?2:1)),dopo:1,uno:1});
+  if(f===4&&t==='t') z.X=mix([0,1,2]).sort((a,b)=>(A.x['u'+(g*3+a)]||0)-(A.x['u'+(g*3+b)]||0)).slice(0,2).map(k=>xU(g,k));
+  if(f===4&&t==='d') z.X=mix([...Array(8).keys()]).sort((a,b)=>(A.x['e'+(g*8+a)]||0)-(A.x['e'+(g*8+b)]||0)).slice(0,4).map(k=>xE(g,k));
+  if(f===5) z.voce={fr:t==='t'?TX[pick([...Array(NT).keys()])].F:scegli([g],5,[],t).map(i=>sf?FR[i].s:W[i].f),no:{}};
+  if(f===6&&t==='t') nuovaMappa(mix([...Array(NT).keys()]).sort((a,b)=>(A.x['k'+a]||0)-(A.x['k'+b]||0))[0]);
+  else if(f===6){ const k=[g*2,g*2+1].sort((a,b)=>(A.x['s'+a]||0)-(A.x['s'+b]||0))[0]; vediX('s'+k); z.scr={k,txt:'',ck:0}; } salva(); }
+const xSonda=(g,t)=>({...(t!=='d'?NUOVO[t](scegli([g],1,[],t)[0],2):xW(scegli([g],1)[0],haVoce()?2:1)),dopo:1,uno:1});
 function sondaFine(z){ const t=lT(), R={}; z.X.forEach(x=>{ const g=ARG[t].P[x.i].g; (R[g]=R[g]||[]).push(x.ok); }); const dub=Object.keys(R).filter(g=>R[g].length===1&&!R[g][0]).map(Number); if(dub.length&&!z.bis){ z.bis=1; dub.forEach(g=>z.X.push(xSonda(g,t))); z.i++; return; } z.bis=0;
-  z.ris=[...Array(8).keys()].map(g=>R[g][0]?2:R[g][1]?1:0); const p=z.ris.findIndex(v=>v===0), q=z.ris.findIndex(v=>v===1); z.cons=p>=0?p:q>=0?q:7; A[ARG[t].att]=z.cons; z.fine=1; }
-const EPICO=['da imparare','da ripassare','per ora va'];
+  z.ris=[...Array(8).keys()].map(g=>!R[g]?3:R[g][0]?2:R[g][1]?1:0); const p=z.ris.findIndex(v=>v===0), q=z.ris.findIndex(v=>v===1); z.cons=p>=0?p:q>=0?q:7; A[ARG[t].att]=z.cons; z.fine=1; }
+const EPICO=['da imparare','da ripassare','per ora va','non provato'];
 function vLezione(){ const z=A.lez; if(!z||UI.scegli) return vScegli(); const g=z.g, t=lT(), sf=t==='f', LZ=ARG[t].L, L=LZ[g]; let h='';
-  if(z.f===5) h=vVoce(z); else if(z.f===6) h=vScrivi(z); else if(z.f===1){ const c=L.c[z.k]; h=`<div class="punti">${L.c.map((_,i)=>`<i class="${i<=z.k?'f':''}"></i>`).join('')}</div>${par([c[0],...c[1]]).replace(/<p>(.*?)<\/p>/,'<h3>$1</h3>')}<div class="fila">${c[2].map(p=>{ const o={S:segm(p),w:intera(segm(p))}; return `<span class="par" style="align-items:center"><span class="${sf?'txt':'grande'}">${evid(o)}</span>${spk(o.w,'Ascolta '+o.w)}</span>`; }).join('')}</div>${g===0&&z.k===0&&!sf?prova():''}${z.k===2?`<div class="msg"><b>Il trucco.</b> ${esc(L.tr)}</div>`:''}<div class="fila">${z.k?'<button class="b" data-a="carta" data-v="-1">Indietro</button>':''}${z.k<2?'<button class="b p" data-a="carta" data-v="1">Avanti</button>':'<button class="b p" data-a="fase" data-v="2">Proviamo insieme</button>'}</div>`; }
+  if(z.f===5) h=vVoce(z); else if(z.f===6) h=t==='t'?vMappa(z):vScrivi(z); else if(z.f===1){ const c=L.c[z.k]; h=`<div class="punti">${L.c.map((_,i)=>`<i class="${i<=z.k?'f':''}"></i>`).join('')}</div>${par([c[0],...c[1]]).replace(/<p>(.*?)<\/p>/,'<h3>$1</h3>')}<div class="fila">${c[2].map(p=>{ const o={S:segm(p),w:intera(segm(p))}; return `<span class="par" style="align-items:center"><span class="${t==='d'?'grande':'txt'}">${evid(o)}</span>${spk(o.w,'Ascolta '+o.w)}</span>`; }).join('')}</div>${g===0&&z.k===0&&t==='d'?prova():''}${z.k===2?`<div class="msg"><b>Il trucco.</b> ${esc(L.tr)}</div>`:''}<div class="fila">${z.k?'<button class="b" data-a="carta" data-v="-1">Indietro</button>':''}${z.k<2?'<button class="b p" data-a="carta" data-v="1">Avanti</button>':'<button class="b p" data-a="fase" data-v="2">Proviamo insieme</button>'}</div>`; }
   else if(z.fine&&z.f===0) h=`<h3>Ecco da dove partire</h3><p>Il consiglio è il gradino ${z.cons+1}: ${esc(LZ[z.cons].t)}.</p><div class="tavola"><table>${z.ris.map((v,i)=>`<tr><td>${i+1}. ${esc(LZ[i].t)}</td><td>${EPICO[v]}</td></tr>`).join('')}</table></div><p class="mini">Sono poche domande: è un'idea di partenza, non un voto.</p><div class="fila"><button class="b p" data-a="grad" data-v="${t}.${z.cons}">Comincia da qui</button></div>`;
-  else if(z.fine){ const ok=z.X.filter(x=>x.ok).length, sb=z.X.filter(x=>x.t==='w'&&!x.ok).map(x=>W[x.i]), sF=z.X.filter(x=>x.t==='f'&&!x.ok).map(x=>FR[x.i]); h=`<h3>${FASI[z.f]}: finito</h3><p>Al primo colpo: ${ok} su ${z.X.length}.${z.f===3&&z.pre!==undefined&&z.pre!==null?` L'altra volta erano ${z.pre}.`:''}</p>${sb.length+sF.length?`<p>Da rivedere:</p>${daRivedere(sb,sF)}`:''}<div class="fila"><button class="b" data-a="fase" data-v="${z.f}">Altri esercizi così</button>${z.f<4?`<button class="b p" data-a="fase" data-v="${z.f+1}">${FASI[z.f+1]}</button>`:g<7?`<button class="b p" data-a="grad" data-v="${t}.${g+1}">Gradino ${g+2}: ${esc(LZ[g+1].t)}</button>`:''}</div>`; }
+  else if(z.fine){ const ok=z.X.filter(x=>x.ok).length, sb=z.X.filter(x=>x.t==='w'&&!x.ok).map(x=>W[x.i]), sF=z.X.filter(x=>'ft'.includes(x.t)&&!x.ok).map(x=>ARG[x.t].P[x.i]); h=`<h3>${FASI[z.f]}: finito</h3><p>Al primo colpo: ${ok} su ${z.X.length}.${z.f===3&&z.pre!==undefined&&z.pre!==null?` L'altra volta erano ${z.pre}.`:''}</p>${sb.length+sF.length?`<p>Da rivedere:</p>${daRivedere(sb,sF)}`:''}<div class="fila"><button class="b" data-a="fase" data-v="${z.f}">Altri esercizi così</button>${z.f<4?`<button class="b p" data-a="fase" data-v="${z.f+1}">${FASI[z.f+1]}</button>`:g<7?`<button class="b p" data-a="grad" data-v="${t}.${g+1}">Gradino ${g+2}: ${esc(LZ[g+1].t)}</button>`:''}</div>`; }
   else { const x=z.X[z.i]; h=puntini(z.X,z.i)+htmlX(x)+(x.fin?avantiB():''); }
-  return `${torna()}<section class="foglio"><div class="par capo"><div><h1>${z.f?`${g+1}. ${esc(L.t)}`:FASI[0]}</h1><p>${z.f?esc(L.s):'Una domanda per gradino. Serve a scegliere, non a dare un voto.'}</p></div><button class="b noread" data-a="scegliG">Cambia gradino</button></div><nav class="tab noread" aria-label="Fasi">${[...FASI,'Ad alta voce',...(sf?['Scrivi tu']:[])].map((t,i)=>`<button class="b ${z.f===i?'on':''}" data-a="fase" data-v="${i}" ${z.f===i?'aria-current="step"':''}>${t}</button>`).join('')}</nav></section><section class="foglio">${h}</section>${vComandi(z)}`; }
+  return `${torna()}<section class="foglio"><div class="par capo"><div><h1>${z.f?`${g+1}. ${esc(L.t)}`:FASI[0]}</h1><p>${z.f?esc(L.s):'Una domanda per gradino. Serve a scegliere, non a dare un voto.'}</p></div><button class="b noread" data-a="scegliG">Cambia gradino</button></div><nav class="tab noread" aria-label="Fasi">${[...FASI,'Ad alta voce',...({f:['Scrivi tu'],t:['Fai la mappa']}[t]||[])].map((t,i)=>`<button class="b ${z.f===i?'on':''}" data-a="fase" data-v="${i}" ${z.f===i?'aria-current="step"':''}>${t}</button>`).join('')}</nav></section><section class="foglio">${h}</section>${vComandi(z)}`; }
 const prova=()=>{ const d=UI.pp===2; return `<div class="cor n"><div class="txt">Ernesto, porta una ${d?'pa<mark>ll</mark>a':'pa<mark>l</mark>a'} in cortile.</div></div><div class="slo noread"><div><button class="b ${d?'':'on'}" data-a="pp" data-v="1">l<small>una</small></button><button class="b ${d?'on':''}" data-a="pp" data-v="2">ll<small>doppia</small></button></div></div>${scena(d?'palle':'pale')}<p class="mini noread">Cambia la lettera e guarda che cosa succede nel cortile.</p>`; };
 function vScegli(){ const t=UI.arg||(UI.arg=lT()), R=ARG[t], G=dato('g',t), fatto=g=>G[g]?`${LIV[livello(g,t)-1]}, ${G[g].o} giuste al primo colpo`:'nuovo'; return `${torna()}<section class="foglio"><h1>Lezione</h1><p>Scegli l'argomento. Si lavora in due sullo stesso schermo, oppure da soli.</p><div class="tab">${Object.keys(ARG).map(k=>`<button class="b ${k===t?'on':''}" data-a="arg" data-v="${k}" aria-pressed="${k===t}">${ARG[k].n}</button>`).join('')}</div><div class="fila"><button class="b p" data-a="sonda">Da dove partiamo?</button>${A.lez?'<button class="b" data-a="riprendi">Riprendi da dove eri</button>':''}</div></section><section class="foglio">${R.SEZ.map(([n,a,b])=>`<h2>${n}</h2><div class="grad">${R.L.slice(a,b).map((l,i)=>`<button class="b" data-a="grad" data-v="${t}.${a+i}"><b>${a+i+1}</b><span>${esc(l.t)}</span><small>${esc(l.s)}<br>${fatto(a+i)}</small></button>`).join('')}</div>`).join('')}</section>`; }
 /* scrivere da soli: l'app controlla solo cose sicure, il testo lo legge chi insegna */
 function guardaTesto(txt,serve){ const t=txt.trim(), fr=t.split(/[.!?]+/).filter(z=>z.trim()), lungo=Math.max(0,...fr.map(f=>f.trim().split(/\s+/).length)); return [[/^["«]?[A-ZÀÈÉÌÒÙ0-9]/.test(t),'Comincia con la maiuscola.'],[/[.!?]["»)]?$/.test(t),'C\'è un segno alla fine.'],[!/[.!?]\s+[a-zàèéìòù]/.test(t),'Dopo ogni punto c\'è la maiuscola.'],[lungo<=20,'Nessuna frase supera le 20 parole. Se una è più lunga, cerca dove mettere un punto.'],[t.toLowerCase().includes(serve),`C'è la parola "${serve}".`]]; }
 function vScrivi(z){ const s=z.scr, [d,p]=SCRIVI[s.k], R=s.ck?guardaTesto(s.txt,p):[]; return `<h3>Scrivi tu</h3>${par([d,`Usa la parola "${p}".`])}<textarea class="cod" id="scr" data-i="scr" rows="5" maxlength="480" style="font-family:inherit;margin-top:12px" aria-label="Il tuo testo" placeholder="Bastano due o tre frasi corte">${esc(s.txt)}</textarea><div class="fila"><button class="b p" data-a="guardaT">Rileggiamo</button>${haVoce()?'<button class="b" data-a="leggiT">Fallo leggere alla voce</button>':''}</div><div aria-live="polite">${s.ck===2?'<div class="msg">Prima scrivi almeno una frase.</div>':s.ck?`<h3 style="margin-top:18px">Quello che l'app può controllare</h3><ul class="contr">${R.map(([ok,m])=>`<li><b>${ok?'A posto':'Da guardare'}</b> ${esc(m)}</li>`).join('')}</ul><h3>Quello che controlli tu</h3><ol class="guida"><li>Si capisce chi fa che cosa?</li><li>I pezzi vicini vanno davvero insieme?</li><li>Le doppie: cercale una per una.</li></ol><p class="mini">L'app non giudica il testo. Fallo leggere a chi ti segue.</p><div class="fila"><button class="b p" data-a="diarioT">${s.sal?'Salvato nel diario':'Metti nel diario'}</button><button class="b" data-a="fase" data-v="6">Un altro tema</button></div>`:''}</div>`; }
 function vVoce(z){ const v=z.voce, tot=v.fr.join(' ').split(' ').length, n=Object.keys(v.no).length; return `<h3>Lettura ad alta voce</h3><p>Chi studia legge. Chi insegna ascolta e tocca le parole da rivedere. Nessun cronometro.</p>${v.fr.map((f,i)=>`<div class="parole" style="margin:12px 0">${f.split(' ').map((p,j)=>`<button class="${v.no[i+'.'+j]?'on':''}" aria-pressed="${!!v.no[i+'.'+j]}" data-a="parv" data-v="${i}.${j}">${esc(p)}</button>`).join('')}</div>`).join('')}${v.ok?`<div class="fatto"><b>Lette bene: ${tot-n} parole su ${tot}.</b>${n?`<p>Rileggetele insieme, con calma: ${esc(Object.keys(v.no).map(k=>{ const [i,j]=k.split('.'); return v.fr[i].split(' ')[j].replace(/[.,!?:;]/g,''); }).join(', '))}.</p>`:''}</div><div class="fila"><button class="b p" data-a="fase" data-v="5">Altre frasi</button></div>`:'<div class="fila"><button class="b p" data-a="voceOk">Lettura finita</button></div>'}`; }
-const DIF={d:['Sceglie','Completa','Dettato'],f:['Con aiuti','Senza aiuti','E poi la scrive']};
+const DIF={d:['Sceglie','Completa','Dettato'],f:['Con aiuti','Senza aiuti','E poi la scrive'],t:['Con aiuti','Senza aiuti','Testo coperto']};
 function vComandi(z){ const x=curX(), t=lT(), R=ARG[t], S=[0,1,2].map(i=>Object.values(dato('g',t)).reduce((s,v)=>s+v.e[i],0)); return `<details class="noread" id="com" ${UI.com?'open':''}><summary>Comandi per chi insegna</summary>
   <p><b>Studente:</b> ${esc(D.cur)}</p><h3>Difficoltà di "Da solo"</h3><div class="tab">${DIF[t].map((n,i)=>`<button class="b ${z.m===i+1?'on':''}" data-a="diff" data-v="${i+1}" aria-pressed="${z.m===i+1}">${n}</button>`).join('')}</div>
   ${t==='d'?`<h3>Dettato</h3><label class="fila"><input type="checkbox" data-a="io" ${z.io?'checked':''} style="width:24px;height:24px"> Detto io: la frase compare in un riquadro solo per me</label>`:''}
   ${x&&!x.fin?'<div class="fila"><button class="b" data-a="solu">Mostra la soluzione</button><button class="b" data-a="salta">Salta questo esercizio</button></div>':''}
   <h3 style="margin-top:18px">Che errori fa</h3><p>${righeErr(S,t)||'Ancora nessun errore registrato.'}</p>
-  <h3 style="margin-top:18px">Dare compiti</h3><p class="mini">Dieci ${R.cosa} per ogni gradino scelto. Finiscono nel turno.</p><div class="tab">${R.L.map((l,i)=>`<label class="b"><input type="checkbox" class="cg" value="${i}" ${i===z.g?'checked':''}> ${i+1}. ${esc(l.t)}</label>`).join('')}</div><div class="fila"><label>Difficoltà <select id="cd" class="b">${DIF[t].map((n,i)=>`<option value="${i+1}">${n}</option>`).join('')}</select></label><button class="b p" data-a="creaC">Crea il codice</button></div><div id="cc"></div>
-  <h3 style="margin-top:18px">Scheda da stampare</h3><p class="mini">Usa gli stessi gradini scelti qui sopra. Le soluzioni sono su un foglio a parte.</p><div class="fila"><button class="b" data-a="stampa" data-v="1">Esercizi</button><button class="b" data-a="stampa" data-v="2">Dettato a mano</button></div>
+  <h3 style="margin-top:18px">Dare compiti</h3><p class="mini">${(R.q||NC)===4?'Quattro':'Dieci'} ${R.cosa} per ogni gradino scelto. Finiscono nel turno.</p><div class="tab">${R.L.map((l,i)=>`<label class="b"><input type="checkbox" class="cg" value="${i}" ${i===z.g?'checked':''}> ${i+1}. ${esc(l.t)}</label>`).join('')}</div><div class="fila"><label>Difficoltà <select id="cd" class="b">${DIF[t].map((n,i)=>`<option value="${i+1}">${n}</option>`).join('')}</select></label><button class="b p" data-a="creaC">Crea il codice</button></div><div id="cc"></div>
+  <h3 style="margin-top:18px">Scheda da stampare</h3><p class="mini">${t==='t'?'Un testo con le domande di tutti i gradini, oppure con una mappa da riempire a mano.':'Usa gli stessi gradini scelti qui sopra.'} Le soluzioni sono su un foglio a parte.</p><div class="fila"><button class="b" data-a="stampa" data-v="1">${t==='t'?'Testo con domande':'Esercizi'}</button><button class="b" data-a="stampa" data-v="2">${t==='t'?'Testo con mappa vuota':'Dettato a mano'}</button></div>
   <h3 style="margin-top:18px">Diario</h3><textarea class="cod" id="nota" data-i="nota" rows="3" placeholder="Una nota sulla lezione di oggi" style="font-family:inherit">${esc(z.nota||'')}</textarea><div class="fila"><button class="b p" data-a="chiudiLez">Chiudi la lezione e scrivi nel diario</button><button class="b" data-a="vai" data-v="prog">Apri il diario</button></div></details>`; }
-function stampa(tipo){ if(lT()==='f') return stampaF(tipo); const gs=[...document.querySelectorAll('.cg:checked')].map(e=>+e.value); if(!gs.length) return; const P=scegli(gs,12).map(i=>W[i]); P.forEach(o=>vediW(o.i)); salva();
+function stampa(tipo){ if(lT()==='f') return stampaF(tipo); if(lT()==='t') return stampaT(tipo); const gs=[...document.querySelectorAll('.cg:checked')].map(e=>+e.value); if(!gs.length) return; const P=scegli(gs,12).map(i=>W[i]); P.forEach(o=>vediW(o.i)); salva();
   const buco=o=>o.al?`(${[o.w,o.al].sort((a,b)=>a.length-b.length).join(' / ')})`:o.S.map(s=>s.t??`<small style="font-weight:400"> [${s.x[0]} / ${s.x[0]+s.x[0]}] </small>`).join(''); const fr=(o,h)=>{ const [a,,z]=posto(o.f,o.w); return esc(a)+h+esc(z); };
   $('stampa').innerHTML=`<h2>Parole in Pratica: le doppie</h2><p>Data ______________</p>${tipo==='1'?`<p>Scegli la forma giusta e cerchiala. Poi riscrivi la parola intera a mano.</p><ol>${P.map(o=>`<li>${fr(o,`<b>${buco(o)}</b>`)}<span class="rg"></span></li>`).join('')}</ol>`:`<p>Ascolta la frase e scrivila. Poi rileggi guardando solo le doppie.</p><ol>${P.slice(0,8).map(()=>'<li><span class="rg"></span><span class="rg"></span></li>').join('')}</ol>`}<div class="sol"><h2>${tipo==='1'?'Soluzioni':'Frasi da dettare'}</h2><ol>${(tipo==='1'?P:P.slice(0,8)).map(o=>`<li>${fr(o,`<b><u>${esc(o.w)}</u></b>`)}</li>`).join('')}</ol><p>${NOTA}</p></div>`; window.print(); }
+function stampaT(tipo){ const T=TX[scegli([4],1,[],'t')[0]%NT]; vediW(4*NT+T.k,'t'); salva(); const Q=TI.filter(o=>o.T===T), rg='<span class="rg"></span>', es=o=>o.t==='q'?`<b>${esc(o.d)}</b><br>${mix(o.op).map(z=>'▢ '+esc(z)).join('<br>')}`:o.t==='r'?`<b>${esc(o.d)}</b> Sottolinea la frase nel testo.`:o.t==='o'?`<b>${esc(o.d)}</b> Scrivi i numeri da 1 a 4.<br>${mix(o.P).map(z=>'▢ '+esc(z)).join('<br>')}`:`<b>${esc(o.d)}</b> Usa: ${mix([...o.R.map(z=>z[1]),o.dx]).map(esc).join(', ')}. Uno è di troppo.${mappaH(o.C,o.R,()=>'<span class="mn"></span>')}`;
+  const vuota=`<h3>La tua mappa</h3><p>Al centro l'argomento. Sul ramo la parola che lega. In fondo il concetto. Poi leggi ogni ramo: è una frase?</p>${mappaH(' ',[[' '],[' '],[' ']].map(()=>['____________','']),()=>'<span class="mn"></span>')}${mappaH(' ',[1,2,3].map(()=>['____________','']),()=>'<span class="mn"></span>').replace(/<div class="mc">.*?<\/div>/,'')}<h3>Il riassunto, con parole tue</h3>${rg.repeat(5)}`;
+  $('stampa').innerHTML=`<h2>Parole in Pratica: i testi</h2><p>Data ______________</p>${tipo==='1'?'':`<h3>${esc(T.t)}</h3>`}<p style="max-width:none">${T.F.map(esc).join('<br>')}</p>${tipo==='1'?`<ol>${Q.map(o=>`<li>${es(o)}</li>`).join('')}</ol><div class="sol"><h2>Soluzioni</h2><ol>${Q.map(o=>`<li>${[].concat(vociT(o)).map(esc).join('<br>')}</li>`).join('')}</ol><p>${NOTA}</p></div>`:vuota}`; window.print(); }
+/* ======================= FAI LA MAPPA ======================= */
+function nuovaMappa(k){ if(k>=0) vediX('k'+k); A.lez.mp={k,c:'',r:[['',''],['',''],['','']],rs:'',ck:0,id:'',apri:0}; }
+const pieni=m=>m.r.filter(([l,n])=>l.trim()||n.trim()), ramoF=(m,[l,n])=>`${m.c.trim()} ${l.trim()} ${n.trim()}.`.replace(/\s+/g,' '), nPar=t=>t.trim().split(/\s+/).filter(Boolean).length;
+const guardaMappa=m=>{ const R=pieni(m), N=R.map(z=>z[1].trim().toLowerCase()); return [[m.c.trim()&&nPar(m.c)<=4,'Al centro c\'è l\'argomento, in poche parole.'],[R.length>=3,'Ci sono almeno tre rami.'],[R.length>0&&R.every(z=>z[0].trim()),'Ogni ramo ha la sua parola che lega.'],[R.length>0&&R.every(z=>z[1].trim()&&nPar(z[1])<=5),'Ogni concetto è breve, al massimo cinque parole.'],[new Set(N).size===N.length,'Nessun concetto è ripetuto.']]; };
+function vMappa(z){ const m=z.mp, mio=m.k<0, T=mio?null:TX[m.k], R=pieni(m); return `<h3>Fai la mappa</h3><div class="tab noread"><button class="b ${mio?'':'on'}" data-a="mapT" data-v="app">Un testo dell'app</button><button class="b ${mio?'on':''}" data-a="mapT" data-v="mio">Un testo mio</button></div>
+  ${mio?par(['Tieni accanto il libro o gli appunti.','Leggi un paragrafo. Poi scrivi qui solo le cose importanti.']):testoH(T)}
+  <label class="campo" style="margin-top:14px">Al centro: di che cosa parla?<input data-i="mp.c" id="mpc" maxlength="60" value="${esc(m.c)}" autocomplete="off"></label>
+  ${m.r.map(([l,n],j)=>`<div class="ramo"><label>Ramo ${j+1}: parola che lega<input data-i="mp.${j}.0" id="mp${j}0" maxlength="40" value="${esc(l)}" autocomplete="off" autocapitalize="off" ${j?'':'placeholder="per esempio: produce"'}></label><label>Concetto<input data-i="mp.${j}.1" id="mp${j}1" maxlength="60" value="${esc(n)}" autocomplete="off" autocapitalize="off" ${j?'':'placeholder="per esempio: gas"'}></label>${m.r.length>3?`<button class="b" data-a="mapVia" data-v="${j}" aria-label="Togli il ramo ${j+1}">Togli</button>`:'<span></span>'}</div>`).join('')}
+  <div class="fila">${m.r.length<6?'<button class="b" data-a="mapPiu">Aggiungi un ramo</button>':''}<button class="b p" data-a="mapCk">Guardiamo la mappa</button></div>
+  ${m.ck?`<div aria-live="polite">${m.c.trim()&&R.length?mappaH(m.c,R):''}<h3>Quello che l'app può controllare</h3><ul class="contr">${guardaMappa(m).map(([ok,t])=>`<li><b>${ok?'A posto':'Da guardare'}</b> ${esc(t)}</li>`).join('')}</ul>${m.c.trim()&&R.length?`<h3>Quello che controlli tu</h3><p>Leggi ogni ramo. È una frase vera, e il testo lo dice?</p>${R.map(r=>`<div class="par" style="align-items:center"><div><p>${esc(ramoF(m,r))}</p></div>${spk(ramoF(m,r))}</div>`).join('')}
+   <h3 style="margin-top:18px">Dalla mappa al riassunto</h3><p>Chiudi il testo e scrivi con parole tue. Puoi partire dai rami.</p>${m.rs?'':'<div class="fila"><button class="b" data-a="mapRs">Metti i rami in fila</button></div>'}<textarea class="cod" id="mprs" data-i="mp.rs" rows="6" maxlength="900" style="font-family:inherit;margin-top:10px" aria-label="Il tuo riassunto" placeholder="Bastano tre o quattro frasi">${esc(m.rs)}</textarea><p class="mini">L'app non sa se il contenuto è giusto. Fallo leggere a chi ti segue.</p>
+   <div class="fila"><button class="b p" data-a="mapSalva">${m.sal?'Salvata':'Salva la mappa'}</button><button class="b" data-a="mapStampa">Stampa</button>${haVoce()&&m.rs?'<button class="b" data-a="mapLeggi">Ascolta il riassunto</button>':''}</div>`:''}</div>`:''}
+  ${A.mp.length?`<h3 style="margin-top:22px">Le mappe salvate</h3><div class="fila">${A.mp.map((q,i)=>`<button class="b" data-a="mapApri" data-v="${i}">${esc(q.c)}</button>`).join('')}<button class="b" data-a="fase" data-v="6">Mappa nuova</button></div>`:''}`; }
+function salvaMappa(m){ if(!m.id) m.id='M'+oggi().toString(36)+rnd(46656).toString(36); m.d=oggi(); const q=pulisciMappa(m), i=A.mp.findIndex(z=>z.id===m.id); if(i>=0) A.mp[i]=q; else A.mp.push(q); A.mp=A.mp.slice(-12); const t=`Mappa: ${pieni(m).map(r=>ramoF(m,r)).join(' ')}`.slice(0,600), v=A.di.find(d=>d.k===m.id); if(v){ v.t=t; v.n=st(m.rs,500); } else A.di.push({d:oggi(),k:m.id.slice(0,8),t,n:st(m.rs,500)}); m.id=m.id.slice(0,8); q.id=m.id; m.sal=1; }
 function stampaF(tipo){ const gs=[...document.querySelectorAll('.cg:checked')].map(e=>+e.value); if(!gs.length) return; let P=scegli(gs,tipo==='1'?10:8,[],'f').map(i=>FR[i]); P.forEach(o=>vediW(o.i,'f')); salva();
   const es=o=>o.t==='k'?`${esc(o.f).replace('___','_________')} &nbsp; (${mix(o.op).map(esc).join('  -  ')})`:o.t==='q'?`${o.f?esc(o.f)+'<br>':''}<b>${esc(o.d)}</b><br>${mix(o.op).map(z=>'▢ '+esc(z)).join('<br>')}`:o.t==='o'?`Rimetti in ordine: ${mix(o.P).map(z=>`<b>${esc(z)}</b>`).join('  /  ')}`:`Metti ${o.sg==='.'?'i punti e le maiuscole':'le virgole'}: ${esc(o.T.join(' '))}`;
   $('stampa').innerHTML=`<h2>Parole in Pratica: le frasi</h2><p>Data ______________</p>${tipo==='1'?`<ol>${P.map(o=>`<li>${es(o)}<span class="rg"></span></li>`).join('')}</ol>`:`<p>Ascolta la frase e scrivila. Poi rileggi: chi fa che cosa? Dove finisce l'idea?</p><ol>${P.map(()=>'<li><span class="rg"></span><span class="rg"></span></li>').join('')}</ol>`}<div class="sol"><h2>${tipo==='1'?'Soluzioni':'Frasi da dettare'}</h2><ol>${P.map(o=>`<li>${o.t==='q'&&tipo==='1'?esc(o.op[0]):esc(o.s)}</li>`).join('')}</ol><p>${NOTA}</p></div>`; window.print(); }
 /* ======================= STORIE ======================= */
 let quale='d'; const stoS=()=>dato('st',quale), stoN=()=>ARG[quale].sto.nodi;
 function apriStoria(t='d'){ quale=t; if(!stoS()||!stoN()[stoS().n]) A[ARG[t].st]={n:0,f:'t',fl:{},x:null}; stoNodo(); vai('storia'); }
-function stoNodo(){ const s=stoS(), n=stoN()[s.n]; if(s.f==='t'&&n.q&&!s.x) s.x=quale==='f'?nX({t:'s',gi:n.q[0],sb:n.q[1],or:mix([0,1])}):nX({t:'s',f:n.q[0],w:n.q[1],no:n.q[2],scr:n.q[3]||0,cop:0}); salva(); }
-function storiaRisposta(ok){ const s=stoS(), n=stoN()[s.n], x=s.x; if(s.f==='t'){ if(ok){ s.f='ok'; x.fin=1; } else { s.f='ko'; s.fl[n.ko[4]]=1; s.x=x.gi?nX({t:'s',gi:x.gi,P:n.q[2],pk:[],or:rimescola(n.q[2].length)}):nX({t:'s',f:x.f,w:x.w,scr:1,cop:0}); } } else if(ok){ s.f='rim'; x.fin=1; } else { x.n++; x.msg=x.gi?(x.n>=3?'Guarda la frase giusta, poi rimontala.':'Non ancora. I pezzi giusti sono rimasti al loro posto.'):x.n>=3?'Guarda bene la parola giusta, poi scrivila.':'Quasi. Dividi la parola in sillabe e riprova.'; if(x.n>=3) x.vedi=1; } }
+function stoNodo(){ const s=stoS(), n=stoN()[s.n]; if(s.f==='t'&&n.q&&!s.x) s.x=quale==='t'?nX({t:'s',...n.q,gi:n.q.g,sb:n.q.s,or:mix([0,1])}):quale==='f'?nX({t:'s',gi:n.q[0],sb:n.q[1],or:mix([0,1])}):nX({t:'s',f:n.q[0],w:n.q[1],no:n.q[2],scr:n.q[3]||0,cop:0}); salva(); }
+function storiaRisposta(ok){ const s=stoS(), n=stoN()[s.n], x=s.x; if(s.f==='t'){ if(ok){ s.f='ok'; x.fin=1; } else { s.f='ko'; s.fl[n.ko[4]]=1; s.x=x.tx?nX({t:'s',tx:x.tx,d:x.d,gi:x.gi,sb:x.sb,e:x.e,righe:1}):x.gi?nX({t:'s',gi:x.gi,P:n.q[2],pk:[],or:rimescola(n.q[2].length)}):nX({t:'s',f:x.f,w:x.w,scr:1,cop:0}); } } else if(ok){ s.f='rim'; x.fin=1; } else { x.n++; x.msg=x.tx?(x.n>=3?'È quella evidenziata. Toccala.':'Questa dice altro. Rileggi piano.'):x.gi?(x.n>=3?'Guarda la frase giusta, poi rimontala.':'Non ancora. I pezzi giusti sono rimasti al loro posto.'):x.n>=3?'Guarda bene la parola giusta, poi scrivila.':'Quasi. Dividi la parola in sillabe e riprova.'; if(x.n>=3) x.vedi=1; } }
 function vStoria(){ const s=stoS(); if(!s) return vCasa(); const n=stoN()[s.n], tot=stoN().length-1, x=s.x; const testa=`${torna()}<section class="foglio"><h1>${esc(ARG[quale].sto.t)}</h1><div class="punti">${[...Array(tot)].map((_,i)=>`<i class="${i<s.n?'f':i===s.n?'q':''}"></i>`).join('')}</div>`;
   if(n.fine){ const f=s.fl, R=n.r?n.r(f):['La festa finisce tardi. Il signor Bruno dice che è stata la migliore della sua vita.',f.pale?'In cortile restano sette buche. Ci pianteranno i pomodori.':'I bambini hanno perso undici palle su dodici. La dodicesima è nella zuppa.',f.parrucca?'La parrucca numero 14 ha ballato fino a mezzanotte.':'Un cappello è rimasto appeso. Nessuno lo ha mai reclamato.',f.polo?'La polo ora è sul menu. Fuori stagione non c\'è.':'Del pollo è rimasto solo il profumo, nel lampadario.',f.vespe?'Le vespe hanno lasciato una mancia.':'Ernesto ha ancora il barattolo di colla. Attaccato.','Ernesto spegne la luce. Poi cerca l\'uscita per venti minuti.']; return `${testa}${scena(n.sc)}${par(R)}<div class="fila"><button class="b p" data-a="stoRic">Ricomincia, e cambia strada</button><button class="b" data-a="casa">Torna all'inizio</button></div></section>`; }
   let sc=n.sc, h; if(s.f==='t'){ h=par(n.t)+(n.q?htmlS(x):n.b?`<div class="opz lun">${n.b.map((b,i)=>`<button class="b" data-a="biv" data-v="${i}">${esc(b[0])}</button>`).join('')}</div>`:stoAv()); }
-  else if(s.f==='biv'){ const b=n.b[s.b]; sc=quale==='f'?b[2](s.fl):b[1](s.fl); h=par(b[quale==='f'?3:2](s.fl))+stoAv(); }
-  else { const o={w:n.q[1]}, giusta=x.gi?`<div class="fatto"><div class="et noread">Sul biglietto c'è scritto</div><div class="par"><div><p class="txt">${esc(x.gi)}</p></div>${spk(x.gi)}</div></div>`:`<div class="fatto"><div class="et noread">Sul biglietto c'è scritto</div><div class="par"><div><div class="grande">${trovaO(o.w)}</div></div>${spk(n.q[0].replace('___',o.w))}</div></div>`;
+  else if(s.f==='biv'){ const b=n.b[s.b]; sc=quale!=='d'?b[2](s.fl):b[1](s.fl); h=par(b[quale!=='d'?3:2](s.fl))+stoAv(); }
+  else { const o={w:n.q[1]}, giusta=x.gi?`<div class="fatto"><div class="et noread">${x.tx?'Letto bene':'Sul biglietto c\'è scritto'}</div><div class="par"><div><p class="txt">${esc(x.gi)}</p></div>${spk(x.gi)}</div></div>`:`<div class="fatto"><div class="et noread">Sul biglietto c'è scritto</div><div class="par"><div><div class="grande">${trovaO(o.w)}</div></div>${spk(n.q[0].replace('___',o.w))}</div></div>`;
     if(s.f==='ok'){ sc=n.ok[0]; h=par(n.ok[1])+giusta+stoAv(); } else if(s.f==='rim'){ sc=n.ok[0]; h=par([n.ko[3]])+giusta+stoAv(); }
-    else { sc=SCENE[n.ko[0]]?n.ko[0]:'sala'; h=par(n.ko[1])+`<div class="msg">${esc(n.ko[2])}</div>${x.vedi?x.gi?`<p class="txt">${esc(x.gi)}</p>`:`<div class="grande">${trovaO(x.w)}</div>`:''}`+htmlS(x); } }
+    else { sc=SCENE[n.ko[0]]?n.ko[0]:'sala'; h=par(n.ko[1])+`<div class="msg">${esc(n.ko[2])}</div>${x.vedi&&!x.tx?x.gi?`<p class="txt">${esc(x.gi)}</p>`:`<div class="grande">${trovaO(x.w)}</div>`:''}`+htmlS(x); } }
   return `${testa}${scena(sc)}${h}</section>`; }
 const rimescola=n=>{ let o; do o=mix([...Array(n).keys()]); while(o.every((z,j)=>z===j)); return o; };
-function vStorie(){ return `${torna()}<section class="foglio"><h1>Le storie di Ernesto</h1><p>Decidi tu che cosa c'è scritto sui biglietti. Gli altri obbediscono.</p></section>${Object.keys(ARG).map(t=>`<section class="foglio">${scena(t==='d'?'pale':'legno')}<h2 style="margin-top:14px">${esc(ARG[t].sto.t)}</h2>${par([ARG[t].sto.d])}<div class="fila"><button class="b p" data-a="stoApri" data-v="${t}">${dato('st',t)&&dato('st',t).n?'Riprendi':'Comincia'}</button></div></section>`).join('')}`; }
+function vStorie(){ return `${torna()}<section class="foglio"><h1>Le storie di Ernesto</h1><p>Decidi tu che cosa c'è scritto sui biglietti. Gli altri obbediscono.</p></section>${Object.keys(ARG).map(t=>`<section class="foglio">${scena({d:'pale',f:'legno',t:'vento'}[t])}<h2 style="margin-top:14px">${esc(ARG[t].sto.t)}</h2>${par([ARG[t].sto.d])}<div class="fila"><button class="b p" data-a="stoApri" data-v="${t}">${dato('st',t)&&dato('st',t).n?'Riprendi':'Comincia'}</button></div></section>`).join('')}`; }
 const stoAv=()=>'<div class="fila"><button class="b p largo" id="avanti" data-a="stoAv">Avanti</button></div>';
 /* ======================= CASA, PROGRESSI, CODICI, IMPOSTAZIONI ======================= */
-function vCasa(){ const inC=A.tn&&!A.tn.fine; return `<section class="foglio turno">${scena('home')}<div class="in"><h1>Il turno di oggi</h1><p>Ernesto scrive gli ordini. Una lettera o una virgola fuori posto, e cambia tutto.</p>${compAttivi().map(t=>`<p><b>Compiti, ${ARG[t].n.toLowerCase()}:</b> ${dato('comp',t).g.map(g=>esc(ARG[t].L[g].t)).join(', ')}.</p>`).join('')}<p class="mini" style="margin-top:12px">Che cosa alleno:</p><div class="tab" style="margin-top:4px">${[['m','Tutte e due'],['d','Doppie'],['f','Frasi']].map(([k,n])=>`<button class="b ${A.set.tt===k?'on':''}" data-a="tt" data-v="${k}" aria-pressed="${A.set.tt===k}">${n}</button>`).join('')}</div><div class="fila"><button class="b p" data-a="turno">${inC?'Riprendi il turno':'Comincia il turno'}</button>${A.gg[oggi()]?`<span class="mini">Oggi hai già fatto ${A.gg[oggi()]===1?'un turno':A.gg[oggi()]+' turni'}.</span>`:''}</div></div></section>
-  <div class="voci"><button class="foglio voce" data-a="lezione"><h2>Lezione</h2><p>Doppie e frasi, otto gradini ciascuna. In due o da soli.</p></button><button class="foglio voce" data-a="storia"><h2>Storie</h2><p>Due storie a bivi. Ernesto consegna quello che scrivi tu.</p></button></div>
+function vCasa(){ const inC=A.tn&&!A.tn.fine; return `<section class="foglio turno">${scena('home')}<div class="in"><h1>Il turno di oggi</h1><p>Ernesto scrive gli ordini. Basta una lettera, una virgola o una riga letta male, e cambia tutto.</p>${compAttivi().map(t=>`<p><b>Compiti, ${ARG[t].n.toLowerCase()}:</b> ${dato('comp',t).g.map(g=>esc(ARG[t].L[g].t)).join(', ')}.</p>`).join('')}<p class="mini" style="margin-top:12px">Che cosa alleno:</p><div class="tab" style="margin-top:4px">${[['m','Tutto'],['d','Doppie'],['f','Frasi'],['t','Testi']].map(([k,n])=>`<button class="b ${A.set.tt===k?'on':''}" data-a="tt" data-v="${k}" aria-pressed="${A.set.tt===k}">${n}</button>`).join('')}</div><div class="fila"><button class="b p" data-a="turno">${inC?'Riprendi il turno':'Comincia il turno'}</button>${A.gg[oggi()]?`<span class="mini">Oggi hai già fatto ${A.gg[oggi()]===1?'un turno':A.gg[oggi()]+' turni'}.</span>`:''}</div></div></section>
+  <div class="voci"><button class="foglio voce" data-a="lezione"><h2>Lezione</h2><p>Doppie, frasi, testi e mappe. In due o da soli.</p></button><button class="foglio voce" data-a="storia"><h2>Storie</h2><p>Tre storie a bivi. Ernesto consegna quello che scrivi tu.</p></button></div>
   <section class="foglio"><p>Chi lavora adesso: <b>${esc(D.cur)}</b></p><div class="fila"><button class="b" data-a="vai" data-v="chi">Cambia</button><button class="b" data-a="vai" data-v="cod">Ho un codice</button><button class="b" data-a="vai" data-v="prog">Progressi e diario</button></div></section>
-  <p class="pie">${NOTA} I dati restano in questo browser. Prototipo: per ora ci sono le doppie e le frasi.</p>`; }
+  <p class="pie">${NOTA} I dati restano in questo browser. Prototipo: per ora ci sono doppie, frasi e testi.</p>`; }
 function vChi(){ return `${torna()}<section class="foglio"><h1>Chi lavora adesso?</h1><p>Usa un soprannome. Mai nome e cognome.</p><div class="opz">${Object.keys(D.al).map(n=>`<button class="b ${n===D.cur?'on':''}" data-a="cambia" data-v="${esc(n)}">${esc(n)}</button>`).join('')}</div><h3 style="margin-top:18px">Nuovo soprannome</h3><div class="fila"><input class="inp" id="nuovo" maxlength="20" autocomplete="off" aria-label="Nuovo soprannome"><button class="b p" data-a="nuovoAl">Aggiungi</button></div><div aria-live="polite">${UI.msg?`<div class="msg">${esc(UI.msg)}</div>`:''}</div>${Object.keys(D.al).length>1?`<p style="margin-top:20px"><button class="b l" data-a="elimina">${UI.eli?`Sì, elimina ${esc(D.cur)} e tutti i suoi progressi`:`Elimina ${esc(D.cur)}`}</button></p>`:''}</section>`; }
-function vProg(){ const gg=Object.keys(A.gg).length; return `${torna()}<section class="foglio"><h1>Progressi di ${esc(D.cur)}</h1><p>Turni: ${A.tu}. Giorni di lavoro: ${gg}.</p>${Object.keys(ARG).map(t=>{ const R=ARG[t], G=dato('g',t), M=dato('m',t); return `<h2 style="margin-top:20px">${R.n}</h2><p>Incontrate ${Object.keys(M).length} ${R.cosa} su ${R.P.length}.</p><div class="tavola"><table><tr><th>Gradino</th><th>Livello</th><th>Al primo colpo</th><th>Viste</th></tr>${R.L.map((l,g)=>{ const s=G[g]; return `<tr><td>${g+1}. ${esc(l.t)}</td><td>${s?LIV[livello(g,t)-1]:'nuovo'}</td><td>${s?`${s.o} su ${s.t}`:''}</td><td>${R.P.filter(o=>o.g===g&&M[o.i]).length} su ${R.per}</td></tr>`; }).join('')}</table></div>`; }).join('')}<p class="mini">Il livello non scende mai. Per salire servono 8 risposte giuste in due giorni diversi, poi 20 in quattro giorni.</p></section>
+function vProg(){ const gg=Object.keys(A.gg).length; return `${torna()}<section class="foglio"><h1>Progressi di ${esc(D.cur)}</h1><p>Turni: ${A.tu}. Giorni di lavoro: ${gg}.</p>${Object.keys(ARG).map(t=>{ const R=ARG[t], G=dato('g',t), M=dato('m',t); return `<h2 style="margin-top:20px">${R.n}</h2><p>Incontrate ${Object.keys(M).length} ${R.cosa} su ${R.P.length}.</p><div class="tavola"><table><tr><th>Gradino</th><th>Livello</th><th>Al primo colpo</th><th>Viste</th></tr>${R.L.map((l,g)=>{ const s=G[g]; return `<tr><td>${g+1}. ${esc(l.t)}</td><td>${s?LIV[livello(g,t)-1]:'nuovo'}</td><td>${s?`${s.o} su ${s.t}`:''}</td><td>${R.P.filter(o=>o.g===g&&M[o.i]).length} su ${R.per}</td></tr>`; }).join('')}</table></div>`; }).join('')}<p class="mini">Il livello non scende mai. Per salire servono 8 risposte giuste in due giorni diversi, poi 20 in quattro giorni. Per i testi bastano 4, poi 10.</p></section>
   ${htmlComp()}<section class="foglio"><h2>Diario</h2>${A.di.length?[...A.di].reverse().map(d=>`<div style="border-top:1px solid var(--riga);padding:10px 0"><b>${data(d.d)}</b><p>${esc(d.t)}</p>${d.n?`<p>Nota: ${esc(d.n)}</p>`:''}</div>`).join(''):'<p>Ancora vuoto. Si riempie quando si chiude una lezione o arriva un codice di ritorno.</p>'}</section>
   <section class="foglio"><h2>Spostare tutto su un altro dispositivo</h2><p>Copia il codice. Poi, sull'altro dispositivo, apri "Ho un codice" e incollalo. Questo codice contiene il soprannome e il diario: mandalo solo a te o a chi ti segue.</p>${UI.pc?`<textarea class="cod" id="cprog" readonly rows="4">${codProgressi()}</textarea><div class="fila"><button class="b p" data-a="copia" data-v="cprog">Copia il codice</button></div>`:'<div class="fila"><button class="b" data-a="mostraP">Mostra il codice</button></div>'}</section>`; }
 function vCod(){ const c=UI.imp; return `${torna()}<section class="foglio"><h1>Ho un codice</h1><textarea class="cod" id="cin" rows="3" aria-label="Codice" placeholder="Incolla qui il codice" autocapitalize="off" spellcheck="false">${esc(UI.cin||'')}</textarea><div class="fila"><button class="b p" data-a="usa">Usa il codice</button></div><div aria-live="polite">${UI.msg?`<div class="msg">${esc(UI.msg)}</div>`:''}${c?`<div class="msg"><b>Progressi di ${esc(c.n)}</b><p>${D.al[c.n]?`Qui c'è già "${esc(c.n)}". I suoi dati di adesso saranno sostituiti.`:'Saranno aggiunti a questo dispositivo.'}</p><div class="fila"><button class="b p" data-a="impOk">${D.al[c.n]?'Sostituisci':'Aggiungi'}</button><button class="b" data-a="impNo">Lascia stare</button></div></div>`:''}</div></section>
-  <section class="foglio"><h2>I tre codici</h2><h3>Compiti</h3><p>Comincia con DOP-C (doppie) o FRA-C (frasi). Lo crea chi insegna. Il ragazzo lo incolla qui.</p><h3>Ritorno</h3><p>Comincia con DOP-R o FRA-R. Compare a compiti finiti. Chi insegna sceglie prima il soprannome giusto, poi lo incolla qui: finisce nel diario. Non contiene nomi.</p><h3>Progressi</h3><p>Comincia con PIP1. Sposta tutto su un altro dispositivo.</p></section>`; }
+  <section class="foglio"><h2>I tre codici</h2><h3>Compiti</h3><p>Comincia con DOP-C (doppie), FRA-C (frasi) o TES-C (testi). Lo crea chi insegna. Il ragazzo lo incolla qui.</p><h3>Ritorno</h3><p>Comincia con DOP-R, FRA-R o TES-R. Compare a compiti finiti. Chi insegna sceglie prima il soprannome giusto, poi lo incolla qui: finisce nel diario. Non contiene nomi.</p><h3>Progressi</h3><p>Comincia con PIP1. Sposta tutto su un altro dispositivo.</p></section>`; }
 function vSett(){ const s=A.set, gr=(t,k,op)=>`<fieldset><legend>${t}</legend><div class="tab">${op.map(([v,l])=>`<button class="b ${String(s[k])===String(v)?'on':''}" data-a="set" data-v="${k}.${v}" aria-pressed="${String(s[k])===String(v)}">${l}</button>`).join('')}</div></fieldset>`;
   return `${torna()}<section class="foglio"><h1>Come leggo meglio</h1><p>Provane più di uno. Il carattere giusto è quello con cui ti stanchi meno.</p><div class="cor n"><div class="txt">Ernesto porta sette piatti, un cappello e la zuppa di un altro.</div></div><div class="sett">${gr('Carattere','ff',[[0,'Verdana'],[1,'Arial'],[2,'Trebuchet'],[3,'Georgia'],[4,'Comic Sans']])}${gr('Grandezza','fs',[[0,'Piccola'],[1,'Media'],[2,'Grande'],[3,'Più grande'],[4,'Enorme']])}${gr('Spazio tra lettere e parole','sp',[[0,'Normale'],[1,'Un po\' di più'],[2,'Largo'],[3,'Molto largo']])}${gr('Sfondo','sf',[['chiaro','Chiaro'],['crema','Crema'],['grigio','Grigio'],['azzurro','Azzurro'],['scuro','Scuro']])}${gr('Velocità della voce','vel',[[0,'Lenta'],[1,'Normale'],[2,'Veloce']])}</div><p class="mini">Se un carattere non è installato sul dispositivo, ne compare uno simile.</p></section>
   <section class="foglio"><h2>La voce</h2>${haVoce()?`<p>Trovate ${VOCI.length===1?'una voce italiana':VOCI.length+' voci italiane'}.</p><div class="fila"><select class="b" id="voce" aria-label="Voce">${VOCI.map(v=>`<option value="${esc(v.voiceURI)}" ${v.voiceURI===s.voce?'selected':''}>${esc(v.name)}</option>`).join('')}</select><button class="b" data-a="provaV">Prova: pala, palla</button></div><p class="mini">Se "pala" e "palla" suonano uguali, prova un'altra voce o fai dettare chi insegna.</p>`:`<p>Non ho trovato una voce italiana.</p><h3>Telefono o tablet Android</h3><p>Impostazioni, cerca "sintesi vocale", poi scarica l'italiano.</p><h3>iPhone o iPad</h3><p>Impostazioni, Accessibilità, Contenuto letto, Voci, Italiano.</p><h3>Computer</h3><p>Aggiungi l'italiano tra le lingue e le voci del sistema. Poi chiudi e riapri il browser.</p>`}</section>`; }
@@ -1403,15 +1906,18 @@ const ridis=()=>{ salva(); disegna(1); }, fuoco=()=>{ const e=$('avanti')||$('in
 function dettaAuto(){ const x=curX(); if(x&&x.t==='w'&&!x.fin&&haVoce()&&(x.m===3||x.m===2)&&!leggoIo()) parla([W[x.i].f,W[x.i].w]); if(x&&x.t==='f'&&x.w&&!x.fin) parla(FR[x.i].s); }
 function verOra(){ const x=curX(); if(!x||x.fin) return; const pw=x.w; zitto(); verifica(x); const w=x.fin?x.t==='w'?W[x.i].w:x.t==='e'?ERNP[x.g][x.k].si:x.t==='h'?fraseH(ERNFP[x.g][x.k],ERNFP[x.g][x.k].op[0]):x.t==='f'&&FR[x.i].t!=='q'?FR[x.i].s:'':x.t==='f'&&x.w&&!pw?FR[x.i].s:''; ridis(); fuoco(); if(w) parla(w); }
 const AZ={
- casa:()=>vai('casa'), vai:v=>vai(v), turno:()=>{ apriTurno(); dettaAuto(); }, storia:()=>vai('storie'), stoApri:v=>apriStoria(v), arg:v=>{ UI.arg=v; disegna(); }, tt:v=>{ if(A.set.tt!==v){ A.set.tt=v; if(A.tn&&!A.tn.i) A.tn=null; } ridis(); }, seg:v=>{ const x=curX(), j=+v, k=x.pk.indexOf(j); if(k<0) x.pk.push(j); else x.pk.splice(k,1); x.msg=''; ridis(); }, detta:()=>{ chiudi(curX()); ridis(); fuoco(); }, riv:()=>{ const x=curX(); x.riv=x.riv?0:1; ridis(); },
+ casa:()=>vai('casa'), vai:v=>vai(v), turno:()=>{ apriTurno(); dettaAuto(); }, storia:()=>vai('storie'), unaR:v=>{ UI.riga=+v<0?null:+v; disegna(1); }, riga:v=>{ const x=curX(), j=+v; if(x.t==='s'){ storiaRisposta(j===x.e); ridis(); if(x.fin) scrollTo(0,0); return; } if(x.t==='u'){ const e=ERNTP[x.g][x.k]; if(j===e.e){ x.st=1; x.msg=''; } else { x.n++; if(x.n>=3){ x.st=1; x.msg='Era quella evidenziata.'; } else x.msg='Questa l\'ha capita. Guarda che cosa ha fatto, e cercane un\'altra.'; } UI.riga=null; return ridis(); } x.pk=j; x.msg=''; ridis(); },
+ copriT:()=>{ const x=curX(); x.cp=x.cp?0:1; UI.riga=null; ridis(); }, mettim:v=>{ const x=curX(); let j=[0,1,2].find(j=>x.pk[j]===undefined||x.pk[j]===null); if(j===undefined){ x.msg='I posti sono pieni. Togli prima un concetto.'; return ridis(); } x.pk[j]=+v; x.msg=''; ridis(); }, toglim:v=>{ curX().pk[+v]=null; ridis(); },
+ mapT:v=>{ nuovaMappa(v==='mio'?-1:mix([...Array(NT).keys()]).sort((a,b)=>(A.x['k'+a]||0)-(A.x['k'+b]||0))[0]); UI.riga=null; ridis(); }, mapPiu:()=>{ A.lez.mp.r.push(['','']); ridis(); }, mapVia:v=>{ A.lez.mp.r.splice(+v,1); ridis(); }, mapCk:()=>{ A.lez.mp.ck=1; ridis(); }, mapRs:()=>{ const m=A.lez.mp; m.rs=pieni(m).map(r=>maiu(ramoF(m,r))).join(' '); ridis(); }, mapSalva:()=>{ salvaMappa(A.lez.mp); ridis(); }, mapLeggi:()=>parla(A.lez.mp.rs), mapApri:v=>{ A.lez.mp={...JSON.parse(JSON.stringify(A.mp[+v])),ck:1,sal:1}; ridis(); scrollTo(0,0); },
+ mapStampa:()=>{ const m=A.lez.mp; $('stampa').innerHTML=`<h2>${esc(m.c)}</h2>${mappaH(m.c,pieni(m))}<h3>Riassunto</h3><p style="max-width:none">${esc(m.rs)}</p>`; window.print(); }, stoApri:v=>apriStoria(v), arg:v=>{ UI.arg=v; disegna(); }, tt:v=>{ if(A.set.tt!==v){ A.set.tt=v; if(A.tn&&!A.tn.i) A.tn=null; } ridis(); }, seg:v=>{ const x=curX(), j=+v, k=x.pk.indexOf(j); if(k<0) x.pk.push(j); else x.pk.splice(k,1); x.msg=''; ridis(); }, detta:()=>{ chiudi(curX()); ridis(); fuoco(); }, riv:()=>{ const x=curX(); x.riv=x.riv?0:1; ridis(); },
  guardaT:()=>{ const s=A.lez.scr; s.ck=s.txt.trim().split(/\s+/).length<3?2:1; ridis(); }, leggiT:()=>parla(A.lez.scr.txt), diarioT:()=>{ const s=A.lez.scr; const t=`Testo scritto (${SCRIVI[s.k][0]})`; if(s.sal){ const v=A.di.find(d=>d.k===s.sal); if(v) v.n=st(s.txt,500); } else { s.sal='T'+progr('f')+rnd(9999); A.di.push({d:oggi(),k:s.sal,t,n:st(s.txt,500)}); } ridis(); }, lezione:()=>{ vai('lezione'); if(!A.lez||A.lez.fine) UI.scegli=1; disegna(); },
  dici:v=>parla(DET[v]), piano:()=>{ const x=curX(); if(x) parla(W[x.i].w,1); }, schermo:leggiSchermo,
  opz:v=>{ curX().pk=[v]; curX().msg=''; ridis(); }, slot:v=>{ const [i,k]=v.split('.'); curX().pk[+i]=+k; curX().msg=''; ridis(); }, cap:v=>{ curX().pk=+v; curX().msg=''; ridis(); },
  metti:v=>{ curX().pk.push(+v); curX().msg=''; ridis(); }, togli:v=>{ curX().pk.splice(+v,1); ridis(); },
  tocca:v=>{ const x=curX(); if(v==='1'){ x.st=1; x.msg=''; } else { x.n++; if(x.n>=3){ x.st=1; x.msg='Era qui. Adesso scrivila giusta.'; } else x.msg='Quella va bene. Rileggi e pensa a che cosa è successo.'; } ridis(); fuoco(); },
  ver:verOra, copri:()=>{ const x=curX(); x.cop=x.cop?0:1; x.msg=''; ridis(); fuoco(); }, passo:()=>{ const x=curX(); x.p=1; ridis(); },
- avanti:()=>{ zitto(); if(vista_==='turno'){ const t=A.tn; t.i++; if(t.i>=t.X.length){ t.fine=1; A.tu++; A.gg[oggi()]=(A.gg[oggi()]||0)+1; for(const k of Object.keys(ARG)) if(dato('comp',k)) dato('comp',k).tu++; } }
-   else { const z=A.lez, x=z.X[z.i]; if(z.f>1){ z.tot++; if(x.ok) z.ok++; else if(x.t==='w') z.sb.push(W[x.i].w); else if(x.t==='f') z.sb.push('"'+FR[x.i].s+'"'); } if(z.f===0&&z.i===z.X.length-1) sondaFine(z); else if(z.i>=z.X.length-1){ z.fine=1; if(z.f===3){ const s=dato('g',lT())[z.g]; z.pre=s&&s.u; if(s) s.u=z.X.filter(q=>q.ok).length; } } else z.i++; }
+ avanti:()=>{ zitto(); UI.riga=null; if(vista_==='turno'){ const t=A.tn; t.i++; if(t.i>=t.X.length){ t.fine=1; A.tu++; A.gg[oggi()]=(A.gg[oggi()]||0)+1; for(const k of Object.keys(ARG)) if(dato('comp',k)) dato('comp',k).tu++; } }
+   else { const z=A.lez, x=z.X[z.i]; if(z.f>1){ z.tot++; if(x.ok) z.ok++; else if(x.t==='w') z.sb.push(W[x.i].w); else if('ft'.includes(x.t)) z.sb.push('"'+ARG[x.t].P[x.i].s+'"'); } if(z.f===0&&z.i===z.X.length-1) sondaFine(z); else if(z.i>=z.X.length-1){ z.fine=1; if(z.f===3){ const s=dato('g',lT())[z.g]; z.pre=s&&s.u; if(s) s.u=z.X.filter(q=>q.ok).length; } } else z.i++; }
    salva(); disegna(); scrollTo(0,0); const e=$('inp'); if(e&&matchMedia('(pointer:fine)').matches) e.focus({preventScroll:true}); dettaAuto(); },
  grad:v=>{ v=String(v); const t=v.includes('.')?v[0]:UI.arg||lT(), g=+v.split('.').pop(); UI.scegli=0; if(!A.lez) lezNuova(g,t); A.lez.t=t; A.lez.g=g; A.lez.m=livello(g,t); faseVai(1); disegna(); scrollTo(0,0); }, sonda:()=>{ const t=UI.arg||lT(); UI.scegli=0; if(!A.lez) lezNuova(dato('att',t),t); A.lez.t=t; faseVai(0); disegna(); scrollTo(0,0); dettaAuto(); }, scegliG:()=>{ UI.scegli=1; UI.arg=lT(); disegna(); scrollTo(0,0); }, riprendi:()=>{ UI.scegli=0; disegna(); },
  fase:v=>{ zitto(); faseVai(+v); disegna(); scrollTo(0,0); dettaAuto(); }, carta:v=>{ A.lez.k=Math.max(0,Math.min(2,A.lez.k+ +v)); ridis(); }, pp:v=>{ UI.pp=+v; disegna(); parla(v==='2'?'palla':'pala'); },
@@ -1420,14 +1926,14 @@ const AZ={
  creaC:()=>{ const gs=[...document.querySelectorAll('.cg:checked')].map(e=>+e.value); $('cc').innerHTML=gs.length?`<textarea class="cod" id="ccod" readonly rows="1">${codCompiti(gs,$('cd').value,lT())}</textarea><div class="fila"><button class="b" data-a="copia" data-v="ccod">Copia il codice</button></div>`:'<div class="msg">Scegli almeno un gradino.</div>'; },
  stampa:v=>stampa(v), chiudiLez:()=>{ const z=A.lez; const t=[`Gradini: ${z.gs.map(k=>typeof k==='number'?'d'+k:k).map(k=>`${ARG[k[0]].n} ${+k.slice(1)+1}, ${ARG[k[0]].L[k.slice(1)].t}`).join('; ')}.`,z.tot?`Esercizi al primo colpo: ${z.ok} su ${z.tot}.`:'',z.sb.length?`Da rivedere: ${[...new Set(z.sb)].slice(0,8).join(', ')}.`:'',z.al.length?`Ad alta voce: ${z.al.join('; ')}.`:''].filter(Boolean).join(' '); A.di.push({d:oggi(),k:'L',t,n:st(z.nota,500)}); A.lez=null; salva(); vai('prog'); },
  biv:v=>{ stoS().b=+v; stoS().f='biv'; ridis(); scrollTo(0,0); }, sto:v=>{ storiaRisposta(stoS().x.gi?v==='0':v===stoS().x.w); ridis(); scrollTo(0,0); }, stoAv:()=>{ const s=stoS(); s.n++; s.f='t'; s.x=null; if(stoN()[s.n].fine) A[ARG[quale].stf]++; stoNodo(); disegna(); scrollTo(0,0); }, stoRic:()=>{ A[ARG[quale].st]=null; apriStoria(quale); },
- cambia:v=>{ if(D.al[v]){ D.cur=v; A=D.al[v]; salva(); vai('casa'); } }, nuovoAl:()=>{ const n=nomeOk($('nuovo').value); if(!n) UI.msg='Scrivi un soprannome.'; else if(D.al[n]) UI.msg='Questo soprannome c\'è già.'; else { D.al[n]=nuovoAl(); D.al[n].set={...A.set}; if(D.cur==='Io'&&!Object.keys(A.m).length&&!Object.keys(A.fm).length&&!A.di.length&&!A.comp&&!A.fcomp) delete D.al.Io; D.cur=n; A=D.al[n]; salva(); return vai('casa'); } disegna(); },
+ cambia:v=>{ if(D.al[v]){ D.cur=v; A=D.al[v]; salva(); vai('casa'); } }, nuovoAl:()=>{ const n=nomeOk($('nuovo').value); if(!n) UI.msg='Scrivi un soprannome.'; else if(D.al[n]) UI.msg='Questo soprannome c\'è già.'; else { D.al[n]=nuovoAl(); D.al[n].set={...A.set}; if(D.cur==='Io'&&!Object.keys(A.m).length&&!Object.keys(A.fm).length&&!Object.keys(A.tm).length&&!A.di.length&&!A.mp.length&&!compAttivi().length) delete D.al.Io; D.cur=n; A=D.al[n]; salva(); return vai('casa'); } disegna(); },
  elimina:()=>{ if(!UI.eli){ UI.eli=1; return disegna(); } delete D.al[D.cur]; D.cur=Object.keys(D.al)[0]; A=D.al[D.cur]; salva(); vai('chi'); },
- mostraP:()=>{ UI.pc=1; disegna(); }, usa:()=>{ UI.cin=$('cin').value; UI.imp=null; UI.msg=usaCodice(UI.cin); disegna(); }, impNo:()=>{ UI={}; disegna(); }, impOk:()=>{ const c=UI.imp; D.al[c.n]=c.a; if(D.cur==='Io'&&c.n!=='Io'&&!Object.keys(A.m).length&&!Object.keys(A.fm).length&&!A.di.length&&!A.comp&&!A.fcomp) delete D.al.Io; D.cur=c.n; A=c.a; salva(); vai('casa'); },
+ mostraP:()=>{ UI.pc=1; disegna(); }, usa:()=>{ UI.cin=$('cin').value; UI.imp=null; UI.msg=usaCodice(UI.cin); disegna(); }, impNo:()=>{ UI={}; disegna(); }, impOk:()=>{ const c=UI.imp; D.al[c.n]=c.a; if(D.cur==='Io'&&c.n!=='Io'&&!Object.keys(A.m).length&&!Object.keys(A.fm).length&&!Object.keys(A.tm).length&&!A.di.length&&!A.mp.length&&!compAttivi().length) delete D.al.Io; D.cur=c.n; A=c.a; salva(); vai('casa'); },
  togliComp:v=>{ A[ARG[v].comp]=null; ridis(); }, copia:(v,e)=>{ const t=$(v); t.focus(); t.select(); const ok=()=>e.textContent='Copiato', ko=()=>e.textContent='Selezionato: ora copialo'; if(navigator.clipboard) navigator.clipboard.writeText(t.value).then(ok,ko); else ko(); },
  set:v=>{ const i=v.indexOf('.'), k=v.slice(0,i), z=v.slice(i+1); A.set[k]=k==='sf'?z:+z; ridis(); }, provaV:()=>parla(['pala','palla','pala','palla'])
 };
 document.addEventListener('click',e=>{ const b=e.target.closest('[data-a]'); if(b&&AZ[b.dataset.a]) AZ[b.dataset.a](b.dataset.v,b); });
-document.addEventListener('input',e=>{ const k=e.target.dataset.i; if(k==='txt'){ const x=curX(); if(x) x.txt=e.target.value; } else if(k==='scr'&&A.lez&&A.lez.scr){ A.lez.scr.txt=e.target.value; salva(); } else if(k==='nota'&&A.lez){ A.lez.nota=e.target.value; salva(); } });
+document.addEventListener('input',e=>{ const k=e.target.dataset.i; if(k==='txt'){ const x=curX(); if(x) x.txt=e.target.value; } else if(k&&k.startsWith('mp.')&&A.lez&&A.lez.mp){ const p=k.split('.'), m=A.lez.mp; if(p[1]==='c'||p[1]==='rs') m[p[1]]=e.target.value; else m.r[+p[1]][+p[2]]=e.target.value; m.sal=0; salva(); } else if(k==='scr'&&A.lez&&A.lez.scr){ A.lez.scr.txt=e.target.value; salva(); } else if(k==='nota'&&A.lez){ A.lez.nota=e.target.value; salva(); } });
 document.addEventListener('change',e=>{ if(e.target.id==='voce'){ A.set.voce=e.target.value; salva(); parla('Buongiorno, il tavolo è pronto.'); } });
 document.addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.isComposing){ if(e.target.id==='inp'){ e.preventDefault(); verOra(); } else if(e.target.id==='nuovo'){ e.preventDefault(); AZ.nuovoAl(); } } });
 document.addEventListener('toggle',e=>{ if(e.target.id==='com') UI.com=e.target.open; },true);
